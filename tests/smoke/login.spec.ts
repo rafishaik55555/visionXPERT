@@ -1,9 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { LoginPage } from "../../pages/login-page";
 
-test("VisionX Login Verification with Valid Credentials", async ({ page }, testInfo) => {
-  testInfo.annotations.push({ type: 'zephyr', description: 'GEM-T44524'})
-  
+test("User should be able to log in successfully", async ({ page }) => {
   const loginPage = new LoginPage(page);
   await loginPage.navigate();
   await loginPage.login();
@@ -11,9 +9,7 @@ test("VisionX Login Verification with Valid Credentials", async ({ page }, testI
   await expect(page).toHaveURL(/dashboard/);
 });
 
-test("VisionX Login Restriction with Invalid Credentials ", async ({ page }, testInfo) => {
-  testInfo.annotations.push({ type: 'zephyr', description: 'GEM-T44525'})
-
+test("User should see an error message for invalid login", async ({ page }) => {
   const loginPage = new LoginPage(page);
   await loginPage.navigate();
   await loginPage.login("invalid_user", "wrong_password");
