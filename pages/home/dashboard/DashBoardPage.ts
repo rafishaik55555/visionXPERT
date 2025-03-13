@@ -7,7 +7,7 @@ export class DashBoardPage {
   private todaysOrder_widget: Locator;
   private orderAndExam_widget: Locator;
   private ordersAndInvoice_widget: Locator;
-  private task_button: Locator; 
+  private task_button: Locator;
   private message_button: Locator;
   private order_button: Locator;
   private invoince_button: Locator;

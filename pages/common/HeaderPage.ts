@@ -17,6 +17,5 @@ export class HeaderPage {
     this.location_link = page.locator('//div[@class="css-1i6dedk e1j1iwdn5"]//span');
     this.searchPatient_link = page.locator('//header[contains(@class,"css-15gwnu8")]//span[contains(text(),"Search patient")]');
     this.searchPatient_textBox = page.locator('//header[contains(@class,"css-15gwnu8")]//input[@placeholder="Insert patient name"]');
-   }
-   
+  }
 }

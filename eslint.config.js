@@ -42,6 +42,7 @@ export default [
       'no-debugger': 'error',
       'no-multiple-empty-lines': ['error', { max: 1, maxEOF: 1 }],
       semi: ['error', 'always'],
+      'quotes': ['error', 'single', { avoidEscape: true, allowTemplateLiterals: true }],
       'import/order': [
         'error',
         { groups: ['index', 'sibling', 'parent', 'internal', 'external', 'builtin'] },
