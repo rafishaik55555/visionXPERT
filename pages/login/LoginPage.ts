@@ -1,19 +1,19 @@
-import { type Page, type Locator } from "@playwright/test";
-import { CONFIG } from "../../config/env";
+import { CONFIG } from '../../config/env';
+import { type Page, type Locator } from '@playwright/test';
 
 export class LoginPage {
   private page: Page;
   private userName_field: Locator;
   private password_field: Locator;
   private login_button: Locator;
-  private error_message: Locator; 
+  private error_message: Locator;
 
   constructor(page: Page) {
     this.page = page;
-    this.userName_field = page.locator("#username");
-    this.password_field = page.locator("#password");
-    this.login_button = page.locator("button[type='submit']");
-    this.error_message = page.locator(".MuiAlert-message");
+    this.userName_field = page.locator('#username');
+    this.password_field = page.locator('#password');
+    this.login_button = page.locator('button[type=\'submit\']');
+    this.error_message = page.locator('.MuiAlert-message');
   }
 
   // Navigate to the login page using environment variable for BASE_URL
