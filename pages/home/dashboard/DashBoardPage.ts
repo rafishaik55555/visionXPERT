@@ -15,11 +15,11 @@ export class DashBoardPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.appointment_widget = page.locator('//span[contains(@class,"MuiTypography-root ") and contains(text(),\"Appointments\")]');
-    this.examYTD_widget = page.locator('//h2[contains(@class,"MuiTypography-root ") and contains(text(),\"Current Exams\")]');
-    this.todaysOrder_widget = page.locator('//h2[contains(@class,"MuiTypography-root ") and contains(text(),\"Today"s Orders\")]');
-    this.orderAndExam_widget = page.locator('//span[contains(@class,"MuiTypography-root ")]/div[text()=\"Orders & Exams\"]');
-    this.ordersAndInvoice_widget = page.locator('//span[contains(@class,"MuiTypography-root ") and contains(text(),\"Orders and Invoices\")]');
+    this.appointment_widget = page.locator('//span[contains(@class,"MuiTypography-root ") and contains(text(),"Appointments")]');
+    this.examYTD_widget = page.locator('//h2[contains(@class,"MuiTypography-root ") and contains(text(),"Current Exams")]');
+    this.todaysOrder_widget = page.locator('//h2[contains(@class,"MuiTypography-root ") and contains(text(),"Today"s Orders")]');
+    this.orderAndExam_widget = page.locator('//span[contains(@class,"MuiTypography-root ")]/div[text()="Orders & Exams"]');
+    this.ordersAndInvoice_widget = page.locator('//span[contains(@class,"MuiTypography-root ") and contains(text(),"Orders and Invoices")]');
     this.task_button = page.locator('//div[contains(@class,"css-v3z1wi")]//h3[contains(text(), "Task")]');
     this.message_button = page.locator('//div[contains(@class,"css-v3z1wi")]//h3[contains(text(), "Message")]');
     this.order_button = page.locator('//div[contains(@class,"css-v3z1wi")]//h3[contains(text(), "Order")]');
