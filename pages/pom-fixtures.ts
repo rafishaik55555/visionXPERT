@@ -48,8 +48,8 @@ export const test = base.extend<pomFixtures>({
 
   patientViewPage: async ({ page }, use) => {
     await use(new PatientViewPage(page));
-  },
-  
+  }
+
 });
 
 export const expect = test.expect;
