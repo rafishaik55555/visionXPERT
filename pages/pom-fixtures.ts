@@ -9,18 +9,27 @@ import { PatientCreatePage } from '@pages/patient/PatientCreatePage';
 import { PatientSearchPage } from '@pages/patient/PatientSearchPage';
 import { PatientViewPage } from '@pages/patient/PatientViewPage';
 
-type pomFixtures = {
-  headerPage: HeaderPage;
-  leftPanelPage: LeftPanelPage;
-  loaderPage: LoaderPage;
-  dashBoardPage: DashBoardPage;
-  loginPage: LoginPage;
+type patientPomFixtures = {
   patientCreatePage: PatientCreatePage;
   patientSearchPage: PatientSearchPage;
   patientViewPage: PatientViewPage;
 };
 
-export const test = base.extend<pomFixtures>({
+type commonPomFixtures = {
+  headerPage: HeaderPage;
+  leftPanelPage: LeftPanelPage;
+  loaderPage: LoaderPage;
+};
+
+type dashBoardPomFixtures = {
+  dashBoardPage: DashBoardPage;
+};
+
+type loginPomFixtures = {
+  loginPage: LoginPage;
+};
+
+export const test = base.extend<patientPomFixtures & commonPomFixtures & dashBoardPomFixtures & loginPomFixtures>({
   // Page object fixtures
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
