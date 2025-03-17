@@ -1,4 +1,4 @@
-import { test } from '@pages/pom-fixtures';
+import { test } from '@pages/pom-fixture';
 
 test('User should be able to log in successfully', async ({ loginPage }) => {
   await loginPage.navigate();
