@@ -1,7 +1,7 @@
-import { LoginPage } from '../../pages/login/LoginPage';
-import { test, expect } from '@playwright/test';
+import { test, expect } from "@playwright/test";
+import { LoginPage } from "../../pages/login-page";
 
-test('User should be able to log in successfully', async ({ page }) => {
+test("User should be able to log in successfully", async ({ page }) => {
   const loginPage = new LoginPage(page);
   await loginPage.navigate();
   await loginPage.login();
@@ -9,12 +9,12 @@ test('User should be able to log in successfully', async ({ page }) => {
   await expect(page).toHaveURL(/dashboard/);
 });
 
-test('User should see an error message for invalid login', async ({ page }) => {
+test("User should see an error message for invalid login", async ({ page }) => {
   const loginPage = new LoginPage(page);
   await loginPage.navigate();
-  await loginPage.login('invalid_user', 'wrong_password');
+  await loginPage.login("invalid_user", "wrong_password");
 
   // Verify error message
   const errorMessage = await loginPage.getErrorMessage();
-  expect(errorMessage).toContain('Invalid username or password');
+  expect(errorMessage).toContain("Invalid username or password");
 });
