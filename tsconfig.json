@@ -40,8 +40,7 @@
     "baseUrl": ".",                       /* Base directory to resolve non-absolute module names. */
     "paths": {
       "@pages/*": ["pages/*"],
-      "@test-setup/*": ["test-setup/*"], 
-      "@hooks-fixtures": ["tests/fixtures/testFixtures"]
+      "@test-setup/*": ["test-setup/*"]
     }, // Sets up custom path mappings, enabling to import modules with convenient shorter paths                           
     // "rootDirs": [],                        /* List of root folders whose combined content represents the structure of the project at runtime. */
     // "typeRoots": [],                       /* List of folders to include type definitions from. */

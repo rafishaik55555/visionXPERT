@@ -1,4 +1,4 @@
-import { test as baseTest } from '@test-setup/hooks-fixtures';
+import { test as baseTest } from '@test-setup/hooks-fixture';
 
 import { LoginPage } from '@pages/login/LoginPage';
 import { HeaderPage } from '@pages/common/HeaderPage';
