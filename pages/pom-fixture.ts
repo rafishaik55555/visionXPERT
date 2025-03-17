@@ -8,32 +8,38 @@ import { DashBoardPage } from '@pages/home/dashboard/DashBoardPage';
 import { PatientCreatePage } from '@pages/patient/PatientCreatePage';
 import { PatientSearchPage } from '@pages/patient/PatientSearchPage';
 import { PatientViewPage } from '@pages/patient/PatientViewPage';
+import { RecallSearchPage } from '@pages/recall/RecallSearchPage';
 
-type patientPomFixtures = {
+type patientPomFixture = {
   patientCreatePage: PatientCreatePage;
   patientSearchPage: PatientSearchPage;
   patientViewPage: PatientViewPage;
 };
 
-type commonPomFixtures = {
+type commonPomFixture = {
   headerPage: HeaderPage;
   leftPanelPage: LeftPanelPage;
   loaderPage: LoaderPage;
 };
 
-type dashBoardPomFixtures = {
+type dashBoardPomFixture = {
   dashBoardPage: DashBoardPage;
 };
 
-type loginPomFixtures = {
+type loginPomFixture = {
   loginPage: LoginPage;
 };
 
+type recallPomFixture = {
+  recallSearchPage: RecallSearchPage;
+};
+
 export const test = baseTest.extend<
-  patientPomFixtures &
-  commonPomFixtures &
-  dashBoardPomFixtures &
-  loginPomFixtures
+  patientPomFixture &
+  commonPomFixture &
+  dashBoardPomFixture &
+  loginPomFixture &
+  recallPomFixture
 >({
   // login POM
   loginPage: async ({ page }, use) => {
@@ -64,5 +70,11 @@ export const test = baseTest.extend<
 
   patientViewPage: async ({ page }, use) => {
     await use(new PatientViewPage(page));
+  },
+
+  // recall POM
+  recallSearchPage: async ({ page }, use) => {
+    await use(new RecallSearchPage(page));
   }
+
 });
