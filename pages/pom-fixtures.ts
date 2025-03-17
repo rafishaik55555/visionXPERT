@@ -1,4 +1,4 @@
-import { test as base } from '@playwright/test';
+import { test as baseTest } from '@test-setup/hooks-fixtures';
 
 import { LoginPage } from '@pages/login/LoginPage';
 import { HeaderPage } from '@pages/common/HeaderPage';
@@ -29,12 +29,18 @@ type loginPomFixtures = {
   loginPage: LoginPage;
 };
 
-export const test = base.extend<patientPomFixtures & commonPomFixtures & dashBoardPomFixtures & loginPomFixtures>({
-  // Page object fixtures
+export const test = baseTest.extend<
+  patientPomFixtures &
+  commonPomFixtures &
+  dashBoardPomFixtures &
+  loginPomFixtures
+>({
+  // login POM
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
   },
 
+  // common POM
   headerPage: async ({ page }, use) => {
     await use(new HeaderPage(page));
   },
@@ -47,6 +53,7 @@ export const test = base.extend<patientPomFixtures & commonPomFixtures & dashBoa
     await use(new DashBoardPage(page));
   },
 
+  // patient POM
   patientCreatePage: async ({ page }, use) => {
     await use(new PatientCreatePage(page));
   },
@@ -58,7 +65,4 @@ export const test = base.extend<patientPomFixtures & commonPomFixtures & dashBoa
   patientViewPage: async ({ page }, use) => {
     await use(new PatientViewPage(page));
   }
-
 });
-
-export const expect = test.expect;
