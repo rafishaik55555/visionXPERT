@@ -30,12 +30,11 @@ type loginPomFixtures = {
 };
 
 export const test = baseTest.extend<
-patientPomFixtures & 
-commonPomFixtures & 
-dashBoardPomFixtures & 
-loginPomFixtures>({
-
-
+  patientPomFixtures &
+  commonPomFixtures &
+  dashBoardPomFixtures &
+  loginPomFixtures
+>({
   // login POM
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
@@ -45,7 +44,7 @@ loginPomFixtures>({
   headerPage: async ({ page }, use) => {
     await use(new HeaderPage(page));
   },
-  
+
   loaderPage: async ({ page }, use) => {
     await use(new LoaderPage(page));
   },
@@ -66,5 +65,4 @@ loginPomFixtures>({
   patientViewPage: async ({ page }, use) => {
     await use(new PatientViewPage(page));
   }
-
 });

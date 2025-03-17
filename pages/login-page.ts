@@ -1,12 +1,12 @@
-import { Page } from "@playwright/test";
-import { CONFIG } from "../config/env";
+import { CONFIG } from '../config/env';
+import { Page } from '@playwright/test';
 
 export class LoginPage {
   private page: Page;
-  private usernameInput = "#username";
-  private passwordInput = "#password";
-  private loginButton = "button[type='submit']";
-  private errorMessage = ".MuiAlert-message";
+  private usernameInput = '#username';
+  private passwordInput = '#password';
+  private loginButton = 'button[type=\'submit\']';
+  private errorMessage = '.MuiAlert-message';
 
   constructor(page: Page) {
     this.page = page;

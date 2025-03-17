@@ -1,7 +1,6 @@
 import { test } from '@pages/pom-fixtures';
 
 test('User should be able to log in successfully', async ({ loginPage }) => {
-  console.log('INSIDE TEST');
   await loginPage.navigate();
   await loginPage.login();
 });
