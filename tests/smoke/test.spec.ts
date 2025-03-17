@@ -13,3 +13,8 @@ test('User should be able to log in successfully', async ({ loginPage }) => {
 //   const errorMessage = await loginPage.getErrorMessage();
 //   expect(errorMessage).toContain('Invalid username or password');
 // });
+
+test('2nd User should be able to log in successfully', async ({ loginPage }) => {
+  await loginPage.navigate();
+  await loginPage.login();
+});
