@@ -13,12 +13,17 @@ export class LoginPage {
     this.userName_field = page.locator('#username');
     this.password_field = page.locator('#password');
     this.login_button = page.locator('button[type=\'submit\']');
-    this.error_message = page.locator('.MuiAlert-message');
+    this.error_message = page.locator('span.MuiTypography-root:has-text(\'Invalid username or password.\')');
   }
 
   // Navigate to the login page using environment variable for BASE_URL
   async navigate() {
     await this.page.goto(`${CONFIG.BASE_URL}/`);
+  }
+
+  async keycloakLogin(username = CONFIG.ADMIN_USER) {
+    await this.userName_field.fill(username);
+    await this.login_button.click();
   }
 
   // Perform login using credentials from environment variables
@@ -29,7 +34,8 @@ export class LoginPage {
   }
 
   // Get error message after failed login attempt
-  async getErrorMessage() {
-    await this.error_message.textContent();
+  async getErrorMessage(): Promise<string | null> {
+    await this.error_message.waitFor();
+    return await this.error_message.textContent();
   }
 }

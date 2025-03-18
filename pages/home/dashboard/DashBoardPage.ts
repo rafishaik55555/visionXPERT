@@ -26,4 +26,9 @@ export class DashBoardPage {
     this.invoince_button = page.locator('//div[contains(@class,"css-v3z1wi")]//h3[contains(text(), "Invoice")]');
     this.appt_button = page.locator('//div[contains(@class,"css-v3z1wi")]//h3[contains(text(), "Appt.")]');
   }
+
+  async clickOrderButton() {
+    await this.order_button.waitFor();
+    await this.order_button.click();
+  }
 }
