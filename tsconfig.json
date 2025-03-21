@@ -39,8 +39,10 @@
     "moduleResolution": "Bundler" /* Specify module resolution strategy: 'node' (Node.js) or 'classic' (TypeScript pre-1.6). */,
     "baseUrl": ".",                       /* Base directory to resolve non-absolute module names. */
     "paths": {
-      "@pages/*": ["pages/*"],
+      "@pages/*": ["pages/*","pages/common/*","pages/login/*","pages/home/dashboard/*","pages/home/*","pages/invoice/*","pages/patient/*","pages/recall/*"],
+      "@fixtures/*": ["fixtures/*","fixtures/types/*"],
       "@test-setup/*": ["test-setup/*"]
+
     }, // Sets up custom path mappings, enabling to import modules with convenient shorter paths                           
     // "rootDirs": [],                        /* List of root folders whose combined content represents the structure of the project at runtime. */
     // "typeRoots": [],                       /* List of folders to include type definitions from. */
