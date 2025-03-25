@@ -1,4 +1,4 @@
-import { PatientApiHelper} from '@helpers/api/create-patient.api';
+import { PatientApiHelper } from '@helpers/api/create-patient.api';
 
 export interface ApiFixtures {
   patientApiHelper: PatientApiHelper;

@@ -22,4 +22,3 @@ export const test = baseTest.extend<HookFixture>({
     await page.close();
   }
 });
-

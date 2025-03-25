@@ -15,7 +15,6 @@ import { RecallSearchPage } from '@pages/recall/recall-search.page';
 
 import { PatientApiHelper } from '@helpers/api/create-patient.api';
 
-
 const pomFixtures = base.extend<PomType>({
 
   loginPage: async ({ page }, use) => {
@@ -61,8 +60,7 @@ const pomFixtures = base.extend<PomType>({
 export const helperFixtures = base.extend<ApiType>({
   patientApiHelper: async ({ request }, use) => {
     await use(new PatientApiHelper(request));
-  },
+  }
 });
 
-
-export const test = mergeTests(pomFixtures,helperFixtures);
+export const test = mergeTests(pomFixtures, helperFixtures);
