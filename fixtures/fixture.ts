@@ -1,6 +1,7 @@
 import { test as base, mergeTests } from '@playwright/test';
 
 import { PomType } from 'types/pom/page.type';
+import { ApiType } from 'types/api/api.type';
 
 import { LoginPage } from '@pages/login/login.page';
 import { HeaderPage } from '@pages/common/header.page';
@@ -11,6 +12,9 @@ import { PatientCreatePage } from '@pages/patient/patient-create.page';
 import { PatientSearchPage } from '@pages/patient/patient-search.page';
 import { PatientViewPage } from '@pages/patient/patient-view.page';
 import { RecallSearchPage } from '@pages/recall/recall-search.page';
+
+import { PatientAPI } from '@helpers/api/create-patient.api';
+
 
 const pomFixtures = base.extend<PomType>({
 
@@ -54,4 +58,11 @@ const pomFixtures = base.extend<PomType>({
 
 });
 
-export const test = mergeTests(pomFixtures);
+export const helperFixtures = base.extend<ApiType>({
+  patientAPI: async ({ request }, use) => {
+    await use(new PatientAPI(request));
+  },
+});
+
+
+export const test = mergeTests(pomFixtures,helperFixtures);

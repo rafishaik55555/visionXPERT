@@ -3,7 +3,6 @@ import { faker } from '@faker-js/faker';
 // Return 10 digit phone number pattern ###-###-####
 export const generateHumanPhoneNumber = async (): Promise<string> => {
   const phoneNo = faker.phone.number({style: 'national'});
-  console.log (phoneNo);
   const digits = phoneNo.replace(/\D/g, '');
   const formattedPhoneNumber = `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
   return formattedPhoneNumber;

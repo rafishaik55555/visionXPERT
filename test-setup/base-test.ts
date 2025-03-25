@@ -1,4 +1,4 @@
-import { test as baseTest } from '@fixtures/pom-fixture';
+import { test as baseTest } from '@fixtures/fixture';
 import { BrowserContext, Page } from '@playwright/test';
 
 type HookFixture = {
@@ -22,3 +22,4 @@ export const test = baseTest.extend<HookFixture>({
     await page.close();
   }
 });
+

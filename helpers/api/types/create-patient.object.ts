@@ -38,5 +38,3 @@ interface ContactPhoneNumber {
   phoneType: string;
   displayOrder: number;
 }
-
-//export interface CreatePatientPayload extends PatientData {}
