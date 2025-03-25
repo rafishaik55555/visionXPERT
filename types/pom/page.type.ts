@@ -9,18 +9,22 @@ import { PatientViewPage } from '@pages/patient/patient-view.page';
 import { RecallSearchPage } from '@pages/recall/recall-search.page';
 
 export interface PageFixtures {
+  //patient POM
   patientCreatePage: PatientCreatePage;
   patientSearchPage: PatientSearchPage;
   patientViewPage: PatientViewPage;
 
+  //common POM
   headerPage: HeaderPage;
   leftPanelPage: LeftPanelPage;
   loaderPage: LoaderPage;
 
+  //home POM
   dashBoardPage: DashBoardPage;
-
+  //login POM
   loginPage: LoginPage;
 
+  //recall POM
   recallSearchPage: RecallSearchPage;
 }
 

@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker';
 
-// Return 10 digit phone number pattern ###-###-####
+// Return 10 digit phone number with pattern ###-###-####
 export const generateHumanPhoneNumber = async (): Promise <string> => {
   const phoneNo = faker.phone.number({ style: 'national' });
   const digits = phoneNo.replace(/\D/g, '');
@@ -26,12 +26,13 @@ export const generateIsoTimestampUtcNow = async (): Promise<string> => {
   return now.toISOString();
 };
 
-// Function to generate an ISO timestamp for the current time in UTC
+// Function to generate an ISO timestamp for the current time (UTC)
 export const generate = async (): Promise<string> => {
   const now = new Date();
   return now.toISOString();
 };
 
+// Function to generate a random street address
 export const generateRandomStreetAddress = async (): Promise<string> => {
   return faker.location.streetAddress();
 };
