@@ -39,4 +39,4 @@ interface ContactPhoneNumber {
   displayOrder: number;
 }
 
-export interface CreatePatientPayload extends PatientData {}
+//export interface CreatePatientPayload extends PatientData {}

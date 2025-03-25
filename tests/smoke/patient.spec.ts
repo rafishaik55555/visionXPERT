@@ -1,5 +1,5 @@
 import { test, APIRequestContext } from '@playwright/test';
-import { CreatePatientPayload } from '@fixtures/api-type/patient-api-type';
+import { PatientData } from 'types/api/patient.type';
 import * as dataGenerator from '@utilities/test-data/data-generator';
 
 type TestContext = { request: APIRequestContext };
@@ -82,7 +82,6 @@ test('Create Patient-Data', async ({ request }: TestContext) => {
 
   // EmergencyNumber
   const emergencyNum = await dataGenerator.generateHumanPhoneNumber();
-  console.log(emergencyNum + " Tessstttttt");
   const emergencyParts = emergencyNum.split("-");
   const emergencyAreaCode = emergencyParts[0];
   const emergencyContactNumber = `${emergencyParts[1]}-${emergencyParts[2]}`;
@@ -93,7 +92,7 @@ test('Create Patient-Data', async ({ request }: TestContext) => {
   }
 
   // Create patient request body
-  const requestBody: CreatePatientPayload = {
+  const requestBody: PatientData = {
     currentLocationId: locationIdParam,
     firstName: await dataGenerator.generateRandomFirstName(),
     lastName: await dataGenerator.generateRandomLastNameWithUUID(),
@@ -134,7 +133,7 @@ test('Create Patient-Data', async ({ request }: TestContext) => {
     ]
   };
 
-  request.post(`${baseUrl}/patient/Patient/${orgId}`, {
+  await request.post(`${baseUrl}/patient/Patient/${orgId}`, {
     headers,
     data: requestBody
   });

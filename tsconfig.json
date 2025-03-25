@@ -50,8 +50,8 @@
         "pages/recall/*"],
       "@fixtures/*": ["fixtures/*","fixtures/types/*"],
       "@test-setup/*": ["test-setup/*"],
-      "@utilities/*":["utilities/*"]
-
+      "@utilities/*":["utilities/*"],
+      "@helpers/*":["helpers/*"]
     }, // Sets up custom path mappings, enabling to impor""t modules with convenient shorter paths                           
     // "rootDirs": [],                        /* List of root folders whose combined content represents the structure of the project at runtime. */
     // "typeRoots": [],                       /* List of folders to include type definitions from. */

@@ -1,16 +1,16 @@
 import { test as base, mergeTests } from '@playwright/test';
 
-import { PomType } from '@fixtures/types/pom-type/page-type';
+import { PomType } from 'types/pom/page.type';
 
-import { LoginPage } from '@pages/login/LoginPage';
-import { HeaderPage } from '@pages/HeaderPage';
-import { LeftPanelPage } from '@pages/LeftPanelPage';
-import { LoaderPage } from '@pages/LoaderPage';
-import { DashBoardPage } from '@pages/DashBoardPage';
-import { PatientCreatePage } from '@pages/PatientCreatePage';
-import { PatientSearchPage } from '@pages/PatientSearchPage';
-import { PatientViewPage } from '@pages/PatientViewPage';
-import { RecallSearchPage } from '@pages/RecallSearchPage';
+import { LoginPage } from '@pages/login/login.page';
+import { HeaderPage } from '@pages/common/header.page';
+import { LeftPanelPage } from '@pages/common/left-panel.page';
+import { LoaderPage } from '@pages/common/loader.page';
+import { DashBoardPage } from '@pages/home/dashboard/dash-board.page';
+import { PatientCreatePage } from '@pages/patient/patient-create.page';
+import { PatientSearchPage } from '@pages/patient/patient-search.page';
+import { PatientViewPage } from '@pages/patient/patient-view.page';
+import { RecallSearchPage } from '@pages/recall/recall-search.page';
 
 const pomFixtures = base.extend<PomType>({
 
