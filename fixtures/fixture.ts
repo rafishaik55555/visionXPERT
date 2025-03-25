@@ -13,7 +13,7 @@ import { PatientSearchPage } from '@pages/patient/patient-search.page';
 import { PatientViewPage } from '@pages/patient/patient-view.page';
 import { RecallSearchPage } from '@pages/recall/recall-search.page';
 
-import { PatientAPI } from '@helpers/api/create-patient.api';
+import { PatientApiHelper } from '@helpers/api/create-patient.api';
 
 
 const pomFixtures = base.extend<PomType>({
@@ -59,8 +59,8 @@ const pomFixtures = base.extend<PomType>({
 });
 
 export const helperFixtures = base.extend<ApiType>({
-  patientAPI: async ({ request }, use) => {
-    await use(new PatientAPI(request));
+  patientApiHelper: async ({ request }, use) => {
+    await use(new PatientApiHelper(request));
   },
 });
 

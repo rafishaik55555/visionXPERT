@@ -3,11 +3,11 @@ import { PatientData } from '@helpers/api/types/create-patient.object';
 import * as dataGenerator from '@utilities/test-data/data-generator';
 
 
-export class PatientAPI {
+export class PatientApiHelper {
 
   constructor(private request: APIRequestContext) {}
     
-    async generateUser() {
+    async generateUser(): Promise<number> {
               
     const baseUrl = "https://pp1-gmnupr-api.visionx.solutions"; // process.env.baseURL;
     const orgId = "200201"; // process.env.OrgId;
@@ -131,9 +131,11 @@ export class PatientAPI {
         ]
       };
 
-      await this.request.post(`${baseUrl}/patient/Patient/${orgId}`, {
+      const response = await this.request.post(`${baseUrl}/patient/Patient/${orgId}`, {
         headers,
         data: requestBody
       });
+
+      return response.json();
   }
 }
