@@ -33,7 +33,7 @@ export class LoginPage {
     // Wait for the API call to complete before clicking the login button
     await Promise.all([
       this.page.waitForResponse(
-        (response) =>
+        response =>
           response.url().includes('/dashboard/exams/ytd?locationId') && response.status() === 200
       ),
       await this.signIn_button.click() // Trigger the API call
