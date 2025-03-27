@@ -1,12 +1,13 @@
-import { CONFIG } from '../../config/env';
+// import { CONFIG } from '../../config/env';
 import { type Page, type Locator } from '@playwright/test';
 
 export class LoginPage {
-  private page: Page;
-  private userName_field: Locator;
-  private password_field: Locator;
-  private login_button: Locator;
-  private error_message: Locator;
+  readonly page: Page;
+  readonly userName_field: Locator;
+  readonly password_field: Locator;
+  readonly login_button: Locator;
+  readonly error_message: Locator;
+  readonly signIn_button: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -14,18 +15,21 @@ export class LoginPage {
     this.password_field = page.locator('#password');
     this.login_button = page.locator('button[type=\'submit\']');
     this.error_message = page.locator('.MuiAlert-message');
+    this.signIn_button = page.locator('button:has-text("Sign In")');
   }
 
   // Navigate to the login page using environment variable for BASE_URL
   async navigate() {
-    await this.page.goto(`${CONFIG.BASE_URL}/`);
+    await this.page.goto('https://stg.visionx.solutions/dashboard');/* `${CONFIG.BASE_URL}/` */
   }
 
   // Perform login using credentials from environment variables
-  async login(username = CONFIG.ADMIN_USER, password = CONFIG.ADMIN_PASS) {
+  async login(username = 'aweather@helix'/* CONFIG.ADMIN_USER */, password = 'kju%sZLG?gJ7rRFf'/* CONFIG.ADMIN_PASS */) {
+    await this.userName_field.fill(username);
+    await this.signIn_button.click();
     await this.userName_field.fill(username);
     await this.password_field.fill(password);
-    await this.login_button.click();
+    await this.signIn_button.click();
   }
 
   // Get error message after failed login attempt

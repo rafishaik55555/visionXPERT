@@ -1,31 +1,29 @@
-import { LoginPage } from '@pages/login/login.page';
+import { LoginPage } from '@pages/login/LoginPage';
 import { HeaderPage } from '@pages/common/header.page';
 import { LeftPanelPage } from '@pages/common/left-panel.page';
 import { LoaderPage } from '@pages/common/loader.page';
 import { DashBoardPage } from '@pages/home/dashboard/dash-board.page';
-import { PatientCreatePage } from '@pages/patient/patient-create.page';
+import { PatientModalPage } from '@pages/patient/patient-modal.page';
 import { PatientSearchPage } from '@pages/patient/patient-search.page';
 import { PatientViewPage } from '@pages/patient/patient-view.page';
 import { RecallSearchPage } from '@pages/recall/recall-search.page';
 
 export interface PageFixtures {
-  //patient POM
-  patientCreatePage: PatientCreatePage;
+  // patient POM
+  patientModalPage: PatientModalPage;
   patientSearchPage: PatientSearchPage;
   patientViewPage: PatientViewPage;
-
-  //common POM
+  // common POM
   headerPage: HeaderPage;
   leftPanelPage: LeftPanelPage;
   loaderPage: LoaderPage;
-
-  //home POM
+  // home POM
   dashBoardPage: DashBoardPage;
-  //login POM
+  // login POM
   loginPage: LoginPage;
-
-  //recall POM
+  // recall POM
   recallSearchPage: RecallSearchPage;
+
 }
 
 export interface PomType extends PageFixtures {}

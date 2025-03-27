@@ -1,9 +1,9 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class LoaderPage {
-  private page: Page;
-  private hompage_lazyLoad: Locator;
-  private delete_recall_lazyLoad: Locator;
+  readonly page: Page;
+  readonly hompage_lazyLoad: Locator;
+  readonly delete_recall_lazyLoad: Locator;
 
   constructor(page: Page) {
     this.page = page;
