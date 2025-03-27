@@ -24,12 +24,20 @@ export class LoginPage {
   }
 
   // Perform login using credentials from environment variables
-  async login(username = 'aweather@helix'/* CONFIG.ADMIN_USER */, password = 'kju%sZLG?gJ7rRFf'/* CONFIG.ADMIN_PASS */) {
+  async login(username = 'geminisituser1@outlook.com'/* CONFIG.ADMIN_USER */, password = 'C7!4IMj6'/* CONFIG.ADMIN_PASS */) {
     await this.userName_field.fill(username);
     await this.signIn_button.click();
     await this.userName_field.fill(username);
     await this.password_field.fill(password);
-    await this.signIn_button.click();
+
+    // Wait for the API call to complete before clicking the login button
+    await Promise.all([
+      this.page.waitForResponse(
+        (response) =>
+          response.url().includes('/dashboard/exams/ytd?locationId') && response.status() === 200
+      ),
+      await this.signIn_button.click() // Trigger the API call
+    ]);
   }
 
   // Get error message after failed login attempt

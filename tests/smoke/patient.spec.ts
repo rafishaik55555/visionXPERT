@@ -16,15 +16,13 @@ test.describe('GEM-T42625', { tag: '@smoke' }, () => {
     const patientLastNme = await dataGenerator.generateRandomLastNameWithUUID();
     const emergencyContactName = await dataGenerator.generateRandomFirstName();
     const emergencyContactNumber = await dataGenerator.generateHumanPhoneNumber();
-    const patientAddress = await dataGenerator.generateRandomStreetAddress();
-    const patientCity = await dataGenerator.generateRandomCity();
     const patientDob = await dataGenerator.generateRandomBirthday();
-    const patientZipCode = await dataGenerator.generateRandomZipCode();
     const updatedPatientFirstName = await dataGenerator.generateRandomFirstName();
     const updatedPatientLastName = await dataGenerator.generateRandomLastNameWithUUID();
 
     await loginPage.navigate();
     await loginPage.login();
+
     await leftPanelPage.patient_button.click();
     await headerPage.searchPatient_link.click();
     await headerPage.searchPatient_textBox.fill('test');
@@ -36,11 +34,8 @@ test.describe('GEM-T42625', { tag: '@smoke' }, () => {
     await patientModalPage.dob_field.fill(patientDob);
     await patientModalPage.preferred_provider_name_cmb.click();
     await patientModalPage.preferred_provider_name_dropDown.click();
-    await patientModalPage.address1_field.fill(patientAddress);
-    await patientModalPage.city_field.fill(patientCity);
-    await patientModalPage.state_cmb.click();
-    await patientModalPage.state_dropDown.click();
-    await patientModalPage.zip_field.fill(patientZipCode);
+    await patientModalPage.sex_cmb.click();
+    await patientModalPage.sex_dropDown.click();
     await patientModalPage.relation_cmb.click();
     await patientModalPage.relation_dropDown.click();
     await patientModalPage.emergency_contact_first_name_field.fill(emergencyContactName);
@@ -71,56 +66,8 @@ test.describe('GEM-T42625', { tag: '@smoke' }, () => {
     await patientViewPage.patientName_link.waitFor({ state: 'attached' });
     await patientViewPage.patientName_link.waitFor({ state: 'visible' });
     const extractedUpdatedPatientFN = await patientViewPage.patientName_link.textContent();
+    await patientViewPage.patientName_link.click();
+
     expect(extractedUpdatedPatientFN).toContain(updatedPatientFirstName);
   });
-
-  // test('E2E> Patients > Search Patient > Verify searching for an existing patient works correctly', async (
-  //   {
-  //     loginPage,
-  //     headerPage,
-  //     patientSearchPage,
-  //     patientCreatePage,
-  //     leftPanelPage,
-  //     patientViewPage }
-  // ) => {
-
-  //   const patientFirstName = await dataGenerator.generateRandomFirstName();
-  //   const patientLastNme = await dataGenerator.generateRandomLastNameWithUUID();
-  //   const emergencyContactName = await dataGenerator.generateRandomFirstName();
-  //   const emergencyContactNumber = await dataGenerator.generateHumanPhoneNumber();
-  //   const patientAddress = await dataGenerator.generateRandomStreetAddress();
-  //   const patientCity = await dataGenerator.generateRandomCity();
-  //   const patientDob = await dataGenerator.generateRandomBirthday();
-  //   const patientZipCode = await dataGenerator.generateRandomZipCode();
-
-  //   await loginPage.navigate();
-  //   await loginPage.login();
-  //   await leftPanelPage.patient_button.click();
-  //   await headerPage.searchPatient_link.click();
-  //   await headerPage.searchPatient_textBox.fill('test');
-  //   await headerPage.searchPatient_textBox.press('Enter');
-  //   await patientSearchPage.newPatient_button.click();
-
-  //   await patientCreatePage.firstname_field.fill(patientFirstName);
-  //   await patientCreatePage.lastname_field.fill(patientLastNme);
-  //   await patientCreatePage.dob_field.fill(patientDob);
-  //   await patientCreatePage.preferred_provider_name_cmb.click();
-  //   await patientCreatePage.preferred_provider_name_dropDown.click();
-  //   await patientCreatePage.address1_field.fill(patientAddress);
-  //   await patientCreatePage.city_field.fill(patientCity);
-  //   await patientCreatePage.state_cmb.click();
-  //   await patientCreatePage.state_dropDown.click();
-  //   await patientCreatePage.zip_field.fill(patientZipCode);
-  //   await patientCreatePage.relation_cmb.click();
-  //   await patientCreatePage.relation_dropDown.click();
-  //   await patientCreatePage.emergency_contact_first_name_field.fill(emergencyContactName);
-  //   await patientCreatePage.emergency_contact_phone_field.fill(emergencyContactNumber);
-  //   await patientCreatePage.save_button.click()
-
-  //   await patientViewPage.patientName_link.waitFor({state: 'attached'});
-  //   await patientViewPage.patientName_link.waitFor({state: 'visible'});
-  //   const extractedPatientFullName = await patientViewPage.patientName_link.textContent();
-  //   expect(extractedPatientFullName).toContain(patientFirstName);
-
-  // });
 });

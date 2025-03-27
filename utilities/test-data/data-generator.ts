@@ -15,7 +15,7 @@ export const generateRandomFirstName = async (): Promise <string> => {
 
 // Function to generate a random last name with a unique identifier
 export const generateRandomLastNameWithUUID = async (): Promise <string> => {
-  const lastName = faker.person.lastName();
+  const lastName = faker.person.lastName().replace(',', '');
   const uuid = faker.string.uuid().slice(0, 7);
   return `${lastName}-${uuid}`;
 };

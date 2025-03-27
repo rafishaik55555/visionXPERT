@@ -1,4 +1,5 @@
 import { type Locator, type Page } from '@playwright/test';
+import { LoadFnOutput } from 'module';
 
 export class PatientModalPage {
   readonly page: Page;
@@ -23,6 +24,8 @@ export class PatientModalPage {
   readonly carrier_dropDown: Locator;
   readonly insuranceId_field: Locator;
   readonly insurance_add_button: Locator;
+  readonly sex_cmb: Locator;
+  readonly sex_dropDown: Locator;
 
   // create and edit page object
   constructor(page: Page) {
@@ -45,6 +48,9 @@ export class PatientModalPage {
     this.carrier_dropDown = page.locator('//label[@id="carrierDropDown"]//ancestor::div/following-sibling::div//ul[contains(@class, "css-1vr2y97")]//em').first();
     this.insuranceId_field = page.locator('//input[@id="insurance-insuredId"]');
     this.insurance_add_button = page.locator('//heading4[text()="Insurance"]/parent::div/following-sibling::div//button');
+    this.sex_cmb = page.locator('//div[@id="mui-component-select-sex"]');
+    this.sex_dropDown = page.locator('//label[@id="sex"]//ancestor::div/following-sibling::div//ul[contains(@class, "css-1vr2y97")]//em').first();
+
 
     this.save_button = page.locator('//heading4[text()="Add"]/ancestor::div//button[text()="Save"]');
     this.edit_button = page.locator('//div[@class="css-i2t9cf"]/button[text()="Save"]');
