@@ -22,10 +22,16 @@ export class BaseOrder {
   // Footer Buttons
   protected toolbarButton = (label: string): Locator =>
     this.frame.locator(
-      `//div[contains(@id, 'patientorderentrymaintoolbar') and contains(@class, 'x-toolbar-default') and not(contains(@style, 'display: none'))]` +
       `//a[.//span[normalize-space(.)='${label}'] and not(contains(@style, 'display: none'))]`
     );
-  
+
+  // Calendar
+  protected calendar!: Locator;
+  protected calendarTodayButton!: Locator;
+  protected prescriptionDateTrigger!: Locator;
+  protected expirationDateTrigger!: Locator;
+  protected dateOfServiceTrigger!: Locator;
+
 
   constructor(page: Page) {
     this.page = page;
@@ -33,7 +39,7 @@ export class BaseOrder {
   }
 
   async init() {
-    // Resolve the actual <iframe> element
+
     const frameElement = await this.page.locator('iframe').first().elementHandle();
     const frame = frameElement ? await frameElement.contentFrame() : null;
 
@@ -67,6 +73,21 @@ export class BaseOrder {
     this.prescriptionDateInput = this.frame.locator("//label[contains(text(), 'Prescription Date') and contains(@class, 'x-form-item-label-top')]/ancestor::td/table/descendant::input");
     this.expirationDateInput = this.frame.locator("//label[contains(text(), 'Expiration Date') and contains(@class, 'x-form-item-label-top')]/ancestor::td/table/descendant::input");
     this.addOrderNoteButton = this.frame.locator("//a[contains(text(), 'Add new')]");
+    this.prescriptionDateTrigger = this.frame.locator(
+      "//label[contains(text(), 'Prescription Date') and contains(@class, 'x-form-item-label-top')]/ancestor::td/table/descendant::div[contains(@class, 'x-form-date-trigger')]"
+    );
+
+    this.expirationDateTrigger = this.frame.locator(
+      "//label[contains(text(), 'Expiration Date') and contains(@class, 'x-form-item-label-top')]/ancestor::td/table/descendant::div[contains(@class, 'x-form-date-trigger')]"
+    );
+
+    this.dateOfServiceTrigger = this.frame.locator(
+      "//label[contains(text(), 'Date of Service') and contains(@class, 'x-form-item-label-top')]/ancestor::td/table/descendant::div[contains(@class, 'x-form-date-trigger')]"
+    );
+
+    this.calendar = this.frame.locator('//div[contains(@id, \'datepicker\') and contains(@class, \'x-datepicker-default\') and not(contains(@style, \'display: none\'))]');
+    this.calendarTodayButton = this.frame.locator('//div[contains(@id, \'datepicker\') and contains(@class, \'x-datepicker-default\') and not(contains(@style, \'display: none\'))]//div[contains(@class, \'x-datepicker-footer\')]/a');
+
   }
 
   private getDropdownLocator(dropdownName: string): Locator {
@@ -119,6 +140,26 @@ export class BaseOrder {
     return await this.prescriptionDateInput.inputValue();
   }
 
+  async openPrescriptionDateCalendar() {
+    await this.prescriptionDateTrigger.click();
+  }
+  
+  async openExpirationDateCalendar() {
+    await this.expirationDateTrigger.click();
+  }
+  
+  async openDateOfServiceCalendar() {
+    await this.dateOfServiceTrigger.click();
+  }  
+
+  async verifyCalendarIsVisible() {
+    await this.calendar.waitFor();
+  }
+
+  async clickTodayButton() {
+    await this.calendarTodayButton.click();
+  }
+
   async setPrescriptionDateToToday() {
     const today = new Date().toLocaleDateString('en-US'); // MM/DD/YYYY format
     await this.setPrescriptionDate(today);
@@ -133,10 +174,9 @@ export class BaseOrder {
     return new OrderNoteModal(this.frame);
   }
 
-  async clickRxOrderActionButton(label: 'Import Order' | 'Print Order' | 'Post to Invoice' | 'Save') { // TODO: Refactor the options
+  async clickRxOrderActionButton(label: 'Import Order' | 'Print Order' | 'Post to Invoice' | 'Save') { // TODO: Refactor the options?
     const button = this.toolbarButton(label);
     await button.waitFor({ state: 'visible' });
     await button.click();
   }
-  
 }
