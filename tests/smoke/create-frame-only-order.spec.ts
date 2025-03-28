@@ -1,7 +1,7 @@
-import { LoginPage } from '../../pages/login/LoginPage';
-import { DashBoardPage } from '../../pages/home/dashboard/DashBoardPage';
-import { PatientSearchModal } from '../../pages/patient/PatientSearchModal';
-import { PrescriptionOrderModal } from '../../pages/order/PrescriptionOrderModal';
+import { LoginPage } from '@pages/login/login.page';
+import { DashBoardPage } from '@pages/home/dashboard/dash-board.page';
+import { PatientSearchModal } from '@pages/patient/PatientSearchModal';
+import { PrescriptionOrderModal } from '@pages/order/PrescriptionOrderModal';
 import { test, expect } from '@playwright/test';
 import { FrameOnlyOrder } from '@pages/order/FrameOnly';
 

@@ -1,8 +1,8 @@
-import { LoginPage } from '../../pages/login/LoginPage';
-import { DashBoardPage } from '../../pages/home/dashboard/DashBoardPage';
-import { PatientSearchModal } from '../../pages/patient/PatientSearchModal';
-import { PrescriptionOrderModal } from '../../pages/order/PrescriptionOrderModal';
-import { EyeglassesOrder } from '../../pages/order/Eyeglasses';
+import { LoginPage } from '@pages/login/login.page';
+import { DashBoardPage } from '@pages/home/dashboard/dash-board.page';
+import { PatientSearchModal } from '@pages/patient/PatientSearchModal';
+import { PrescriptionOrderModal } from '@pages/order/PrescriptionOrderModal';
+import { EyeglassesOrder } from '@pages/order/Eyeglasses';
 import { test, expect } from '@playwright/test';
 
 test('User can create and edit an Eyeglasses order', async ({ page }) => {

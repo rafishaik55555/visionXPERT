@@ -1,5 +1,5 @@
-import { DropdownHelper } from '../common/DropdownHelper';
-import { OrderNoteModal } from '../order/OrderNoteModal';
+import { DropdownHelper } from '@pages/common/DropdownHelper';
+import { OrderNoteModal } from '@pages/order/OrderNoteModal';
 import { Page, Frame, FrameLocator, Locator } from '@playwright/test';
 
 export class BaseOrder {

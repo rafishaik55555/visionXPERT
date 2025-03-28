@@ -1,6 +1,6 @@
-import { BaseOrder } from './BaseOrder';
+import { BaseOrder } from '@pages/order/BaseOrder';
 import { Locator, Page } from '@playwright/test';
-import { FrameDropdowns } from '../common/FrameDropdowns';
+import { FrameDropdowns } from '@pages/common/FrameDropdowns';
 
 // Need to refactor these types:
 type Eye = 'OD' | 'OS' | 'OU';

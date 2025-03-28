@@ -1,4 +1,4 @@
-import { BaseOrder } from './BaseOrder';
+import { BaseOrder } from '@pages/order/BaseOrder';
 import { Locator, Page } from '@playwright/test';
 
 export class StandardContactsOrder extends BaseOrder {
