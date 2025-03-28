@@ -7,7 +7,7 @@ export class PatientApiHelper {
 
   async generateUser(): Promise<number> {
     const baseUrl = 'https://pp1-gmnupr-api.visionx.solutions'; // process.env.baseURL;
-    const orgId = '200201'; // process.env.OrgId;
+    const orgId = '200813963'; // process.env.OrgId;
     const basicAuthUser = 'UpriseClient'; // process.env.BasicAuthUser;
     const basicAuthPwd = 'b8RQNiXLBdi3UOIrfT0JseNfY7PfJAwi'; // process.env.BasicAuthPwd;
 
@@ -132,7 +132,6 @@ export class PatientApiHelper {
       headers,
       data: requestBody
     });
-
     return response.json();
   }
 }

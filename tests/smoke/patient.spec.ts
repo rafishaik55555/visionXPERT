@@ -76,6 +76,7 @@ import { report } from 'process';
 test.describe('GEM-T42638', { tag: '@smoke' }, () => {
   test('E2E > Reports >Patient statement Report > Verify report is generated successfully and Downloaded', async (
     {
+      page,
       loginPage,
       leftPanelPage,
       reportPage,
@@ -91,6 +92,7 @@ test.describe('GEM-T42638', { tag: '@smoke' }, () => {
     await transactionsModalPage.location_dropdown.click();
     await transactionsModalPage.location_dropdown.press('Escape');
     await transactionsModalPage.search_button.click();
-    await transactionsModalPage.download_button.click();
+    await transactionsModalPage.click_download();
+
   });
 });

@@ -1,4 +1,5 @@
 import { type Locator, type Page } from '@playwright/test';
+import * as path from 'path';
 
 export class TransactionsModalPage {
   readonly page: Page;
@@ -14,6 +15,25 @@ export class TransactionsModalPage {
     this.search_button = page.locator('//button[text()="Search"]');
     this.download_button = page.locator('//button[text()="Download"]');
   }
+
+  async click_download() {
+
+    // Wait for the download to start
+    const [download] = await Promise.all([
+      this.page.waitForEvent('download'),
+      await this.download_button.click()
+    ]);
+
+    // Save the downloaded file to a specific location
+    const filePath = path.join(__dirname, '@downloads/patient_statement_report.pdf');
+    await download.saveAs(filePath);
+
+    // // Assert the file name (optional)
+    // const fileName = download.suggestedFilename();
+    // console.log(`Downloaded file: ${fileName}`);
+    // expect(fileName).toContain('patient_statement_report')
+  }
+
 }
 
 
