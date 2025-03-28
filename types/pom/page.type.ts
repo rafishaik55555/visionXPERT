@@ -7,6 +7,8 @@ import { PatientModalPage } from '@pages/patient/patient-modal.page';
 import { PatientSearchPage } from '@pages/patient/patient-search.page';
 import { PatientViewPage } from '@pages/patient/patient-view.page';
 import { RecallSearchPage } from '@pages/recall/recall-search.page';
+import { ReportPage } from '@pages/report/report.page';
+import { TransactionsModalPage } from '@pages/report/report-modals/transactions.modal';
 
 export interface PageFixtures {
   // patient POM
@@ -23,7 +25,10 @@ export interface PageFixtures {
   loginPage: LoginPage;
   // recall POM
   recallSearchPage: RecallSearchPage;
-
+  // report POM
+  reportPage: ReportPage;
+  // report modals POM
+  transactionsModalPage: TransactionsModalPage;
 }
 
 export interface PomType extends PageFixtures {}

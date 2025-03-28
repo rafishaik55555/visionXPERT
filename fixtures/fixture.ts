@@ -14,6 +14,8 @@ import { PatientViewPage } from '@pages/patient/patient-view.page';
 import { RecallSearchPage } from '@pages/recall/recall-search.page';
 
 import { PatientApiHelper } from '@helpers/api/create-patient.api';
+import { ReportPage } from '@pages/report/report.page';
+import { TransactionsModalPage } from '@pages/report/report-modals/transactions.modal';
 
 const pomFixtures = base.extend<PomType>({
 
@@ -53,6 +55,15 @@ const pomFixtures = base.extend<PomType>({
   // recall POM
   recallSearchPage: async ({ page }, use) => {
     await use(new RecallSearchPage(page));
+  },
+
+  // report POM
+  reportPage: async ({ page }, use) => {
+    await use(new ReportPage(page));
+  },
+
+  transactionsModalPage: async ({ page }, use) => {
+    await use(new TransactionsModalPage(page));
   }
 
 });
