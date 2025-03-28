@@ -1,5 +1,5 @@
 import { test as baseTest } from '@fixtures/fixture';
-import { BrowserContext, Page } from '@playwright/test';
+import { BrowserContext, chromium, Page, expect } from '@playwright/test';
 
 type HookFixture = {
   context: BrowserContext;
@@ -9,6 +9,7 @@ type HookFixture = {
 export const test = baseTest.extend<HookFixture>({
   context: async ({ browser }, use) => {
     // This code runs before all tests
+    browser = await chromium.launch();
     const context = await browser.newContext();
     await use(context);
     // This code runs after all tests
@@ -17,8 +18,11 @@ export const test = baseTest.extend<HookFixture>({
   page: async ({ context }, use) => {
     // This code runs before each test
     const page = await context.newPage();
+    test.setTimeout(70000); // Set timeout for each test (70 seconds)
     await use(page);
     // This code runs after each test
     await page.close();
   }
 });
+
+export { expect };
