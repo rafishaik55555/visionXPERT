@@ -1,9 +1,9 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class PatientViewPage {
-  private page: Page;
-  private patientName_link: Locator;
-  private invoice_button: Locator;
+  readonly page: Page;
+  readonly patientName_link: Locator;
+  readonly invoice_button: Locator;
 
   constructor(page: Page) {
     this.page = page;

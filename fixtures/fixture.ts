@@ -3,12 +3,12 @@ import { test as base, mergeTests } from '@playwright/test';
 import { PomType } from 'types/pom/page.type';
 import { ApiType } from 'types/api/api.type';
 
-import { LoginPage } from '@pages/login/login.page';
+import { LoginPage } from '@pages/login/LoginPage';
 import { HeaderPage } from '@pages/common/header.page';
 import { LeftPanelPage } from '@pages/common/left-panel.page';
 import { LoaderPage } from '@pages/common/loader.page';
 import { DashBoardPage } from '@pages/home/dashboard/dash-board.page';
-import { PatientCreatePage } from '@pages/patient/patient-create.page';
+import { PatientModalPage } from '@pages/patient/patient-modal.page';
 import { PatientSearchPage } from '@pages/patient/patient-search.page';
 import { PatientViewPage } from '@pages/patient/patient-view.page';
 import { RecallSearchPage } from '@pages/recall/recall-search.page';
@@ -38,8 +38,8 @@ const pomFixtures = base.extend<PomType>({
   },
 
   // patient POM
-  patientCreatePage: async ({ page }, use) => {
-    await use(new PatientCreatePage(page));
+  patientModalPage: async ({ page }, use) => {
+    await use(new PatientModalPage(page));
   },
 
   patientSearchPage: async ({ page }, use) => {

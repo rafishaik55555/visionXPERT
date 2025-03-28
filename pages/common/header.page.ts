@@ -1,13 +1,13 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class HeaderPage {
-  private page: Page;
-  private userIcon_dropDown: Locator;
-  private userIconMessage_link: Locator;
-  private userIconUsername_label: Locator;
-  private location_link: Locator;
-  private searchPatient_link: Locator;
-  private searchPatient_textBox: Locator;
+  readonly page: Page;
+  readonly userIcon_dropDown: Locator;
+  readonly userIconMessage_link: Locator;
+  readonly userIconUsername_label: Locator;
+  readonly location_link: Locator;
+  readonly searchPatient_link: Locator;
+  readonly searchPatient_textBox: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -15,7 +15,7 @@ export class HeaderPage {
     this.userIconMessage_link = page.locator('//div[@class="css-txnsmm"]//span[contains(@class, "MuiTypography-root") and contains(text(),"Message")]');
     this.userIconUsername_label = page.locator('//div[@class="css-txnsmm"]//span[contains(@class, "css-13nq1t3")]');
     this.location_link = page.locator('//div[@class="css-1i6dedk e1j1iwdn5"]//span');
-    this.searchPatient_link = page.locator('//header[contains(@class,"css-15gwnu8")]//span[contains(text(),"Search patient")]');
-    this.searchPatient_textBox = page.locator('//header[contains(@class,"css-15gwnu8")]//input[@placeholder="Insert patient name"]');
+    this.searchPatient_link = page.locator('//div[contains(@class,"e1jt0kyb9")]//span[contains(text(),"Search patient")]');
+    this.searchPatient_textBox = page.locator('//input[@placeholder="Insert patient name"]');
   }
 }
