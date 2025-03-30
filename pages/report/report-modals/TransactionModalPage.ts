@@ -16,8 +16,7 @@ export class TransactionsModalPage {
     this.download_button = page.locator('//button[text()="Download"]');
   }
 
-  async get_downloaded_file_path(): Promise< string > {
-
+  async get_downloaded_file_path(): Promise<string> {
     // Wait for the download to start
     const [download] = await Promise.all([
       this.page.waitForEvent('download'),
@@ -30,7 +29,4 @@ export class TransactionsModalPage {
 
     return filePath;
   }
-
 }
-
-
