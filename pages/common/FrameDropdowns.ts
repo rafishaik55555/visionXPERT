@@ -18,7 +18,7 @@ export class FrameDropdowns {
   constructor(frame: Frame) {
     const inputFor = (label: string) =>
       frame.locator(`//label[contains(text(), '${label}') and contains(@class, 'x-form-item-label-top')]/ancestor::td/table/descendant::input`);
-    
+
     const triggerFor = (input: Locator) =>
       input.locator('xpath=./ancestor::td//div[contains(@class, "x-form-arrow-trigger")]');
 

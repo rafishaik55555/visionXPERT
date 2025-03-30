@@ -13,7 +13,7 @@ export class DropdownHelper {
   }
 
   async selectDropdownOption(optionText: string) {
-    const activeDropdownList = this.frame.locator("//div[contains(@class, 'x-boundlist-default') and not(contains(@style, 'display: none'))]//ul");
+    const activeDropdownList = this.frame.locator('//div[contains(@class, \'x-boundlist-default\') and not(contains(@style, \'display: none\'))]//ul');
     await activeDropdownList.waitFor({ state: 'visible' });
     const optionLocator = this.frame.locator(`//div[contains(@class, 'x-boundlist-default') and not(contains(@style, 'display: none'))]//li[contains(@class, 'x-boundlist-item')][normalize-space(text())='${optionText}']`);
     await optionLocator.waitFor({ state: 'visible', timeout: 3000 });
@@ -21,7 +21,7 @@ export class DropdownHelper {
   }
 
   async selectRandomDropdownOption() {
-    const activeDropdownList = this.frame.locator("//div[contains(@class, 'x-boundlist-default') and not(contains(@style, 'display: none'))]//ul/li");
+    const activeDropdownList = this.frame.locator('//div[contains(@class, \'x-boundlist-default\') and not(contains(@style, \'display: none\'))]//ul/li');
     await activeDropdownList.first().waitFor({ state: 'visible' });
     const optionCount = await activeDropdownList.count();
 

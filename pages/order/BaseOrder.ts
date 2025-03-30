@@ -32,14 +32,12 @@ export class BaseOrder {
   protected expirationDateTrigger!: Locator;
   protected dateOfServiceTrigger!: Locator;
 
-
   constructor(page: Page) {
     this.page = page;
     this.frameLocator = page.frameLocator('iframe');
   }
 
   async init() {
-
     const frameElement = await this.page.locator('iframe').first().elementHandle();
     const frame = frameElement ? await frameElement.contentFrame() : null;
 
@@ -51,13 +49,13 @@ export class BaseOrder {
     this.dropdownHelper = new DropdownHelper(this.frame);
 
     const DROPDOWN_NAMES = [
-      "Optician",
-      "Insurance",
-      "Provider",
-      "Medical Necessity",
-      "Usage",
-      "Prescribed By",
-      "Location"
+      'Optician',
+      'Insurance',
+      'Provider',
+      'Medical Necessity',
+      'Usage',
+      'Prescribed By',
+      'Location'
     ];
 
     this.dropdownInputs = {};
@@ -68,26 +66,25 @@ export class BaseOrder {
       this.dropdownTriggers[dropdownName] = this.getDropdownTriggerLocator(dropdownName);
     }
 
-    this.dateOfServiceInput = this.frame.locator("//label[contains(text(), 'Date of Service') and contains(@class, 'x-form-item-label-top')]/ancestor::td/table/descendant::input");
-    this.authorizationInput = this.frame.locator("//label[contains(text(), 'Authorization') and contains(@class, 'x-form-item-label-top')]/ancestor::td/table/descendant::input");
-    this.prescriptionDateInput = this.frame.locator("//label[contains(text(), 'Prescription Date') and contains(@class, 'x-form-item-label-top')]/ancestor::td/table/descendant::input");
-    this.expirationDateInput = this.frame.locator("//label[contains(text(), 'Expiration Date') and contains(@class, 'x-form-item-label-top')]/ancestor::td/table/descendant::input");
-    this.addOrderNoteButton = this.frame.locator("//a[contains(text(), 'Add new')]");
+    this.dateOfServiceInput = this.frame.locator('//label[contains(text(), \'Date of Service\') and contains(@class, \'x-form-item-label-top\')]/ancestor::td/table/descendant::input');
+    this.authorizationInput = this.frame.locator('//label[contains(text(), \'Authorization\') and contains(@class, \'x-form-item-label-top\')]/ancestor::td/table/descendant::input');
+    this.prescriptionDateInput = this.frame.locator('//label[contains(text(), \'Prescription Date\') and contains(@class, \'x-form-item-label-top\')]/ancestor::td/table/descendant::input');
+    this.expirationDateInput = this.frame.locator('//label[contains(text(), \'Expiration Date\') and contains(@class, \'x-form-item-label-top\')]/ancestor::td/table/descendant::input');
+    this.addOrderNoteButton = this.frame.locator('//a[contains(text(), \'Add new\')]');
     this.prescriptionDateTrigger = this.frame.locator(
-      "//label[contains(text(), 'Prescription Date') and contains(@class, 'x-form-item-label-top')]/ancestor::td/table/descendant::div[contains(@class, 'x-form-date-trigger')]"
+      '//label[contains(text(), \'Prescription Date\') and contains(@class, \'x-form-item-label-top\')]/ancestor::td/table/descendant::div[contains(@class, \'x-form-date-trigger\')]'
     );
 
     this.expirationDateTrigger = this.frame.locator(
-      "//label[contains(text(), 'Expiration Date') and contains(@class, 'x-form-item-label-top')]/ancestor::td/table/descendant::div[contains(@class, 'x-form-date-trigger')]"
+      '//label[contains(text(), \'Expiration Date\') and contains(@class, \'x-form-item-label-top\')]/ancestor::td/table/descendant::div[contains(@class, \'x-form-date-trigger\')]'
     );
 
     this.dateOfServiceTrigger = this.frame.locator(
-      "//label[contains(text(), 'Date of Service') and contains(@class, 'x-form-item-label-top')]/ancestor::td/table/descendant::div[contains(@class, 'x-form-date-trigger')]"
+      '//label[contains(text(), \'Date of Service\') and contains(@class, \'x-form-item-label-top\')]/ancestor::td/table/descendant::div[contains(@class, \'x-form-date-trigger\')]'
     );
 
     this.calendar = this.frame.locator('//div[contains(@id, \'datepicker\') and contains(@class, \'x-datepicker-default\') and not(contains(@style, \'display: none\'))]');
     this.calendarTodayButton = this.frame.locator('//div[contains(@id, \'datepicker\') and contains(@class, \'x-datepicker-default\') and not(contains(@style, \'display: none\'))]//div[contains(@class, \'x-datepicker-footer\')]/a');
-
   }
 
   private getDropdownLocator(dropdownName: string): Locator {
@@ -143,14 +140,14 @@ export class BaseOrder {
   async openPrescriptionDateCalendar() {
     await this.prescriptionDateTrigger.click();
   }
-  
+
   async openExpirationDateCalendar() {
     await this.expirationDateTrigger.click();
   }
-  
+
   async openDateOfServiceCalendar() {
     await this.dateOfServiceTrigger.click();
-  }  
+  }
 
   async verifyCalendarIsVisible() {
     await this.calendar.waitFor();

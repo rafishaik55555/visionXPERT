@@ -17,13 +17,13 @@ export class StandardContactsOrder extends BaseOrder {
 
     this.standardContactsHeader = this.frame.locator('div[role="textbox"].x-form-display-field:has-text("Standard Contacts")');
     this.trialDiagnosticCheckbox = this.frame.locator('input[type="checkbox"]');
-    this.eligibleBenefitsButton = this.frame.locator("button:has-text('Eligible Benefits')");
-    this.importRxButton = this.frame.locator("button:has-text('Import Rx')");
+    this.eligibleBenefitsButton = this.frame.locator('button:has-text(\'Eligible Benefits\')');
+    this.importRxButton = this.frame.locator('button:has-text(\'Import Rx\')');
     this.medicalNecessityInput = this.frame.locator('//label[contains(text(), \'Medical Necessity\') and contains(@class, \'x-form-item-label-top\')]/ancestor::td/table/descendant::input');
 
-    const OD_OS_DROPDOWN_NAMES = ["Lens Product", "UPC", "Series", "Unit/Pack", "Base Curve", "Diameter", "Sphere", "Color"];
+    const OD_OS_DROPDOWN_NAMES = ['Lens Product', 'UPC', 'Series', 'Unit/Pack', 'Base Curve', 'Diameter', 'Sphere', 'Color'];
 
-    for (const eye of ["OD", "OS"]) {
+    for (const eye of ['OD', 'OS']) {
       for (const dropdownName of OD_OS_DROPDOWN_NAMES) {
         const key = `${eye}_${dropdownName}`;
         this.dropdownInputs[key] = this.getPrescriptionContactsDropdownInput(eye, dropdownName);
@@ -41,7 +41,7 @@ export class StandardContactsOrder extends BaseOrder {
       //div[contains(@class, 'x-form-trigger')]
     `);
   }
-  
+
   private getPrescriptionContactsDropdownInput(eye: string, dropdownName: string): Locator {
     return this.frame.locator(`
       //label[contains(text(), '${eye}')]
@@ -61,12 +61,12 @@ export class StandardContactsOrder extends BaseOrder {
       //input
     `);
   }
-  
+
   async setPrescriptionContactsInputValue(eye: string, field: string, value: string) {
     const input = this.getPrescriptionContactsTextInput(eye, field);
     await input.fill(value);
   }
-  
+
   async getPrescriptionContactsInputValue(eye: string, field: string): Promise<string> {
     const input = this.getPrescriptionContactsTextInput(eye, field);
     return await input.inputValue();

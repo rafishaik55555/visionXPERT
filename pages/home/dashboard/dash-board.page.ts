@@ -10,7 +10,7 @@ export class DashBoardPage {
   private task_button: Locator;
   private message_button: Locator;
   private order_button: Locator;
-  private invoince_button: Locator;
+  private invoice_button: Locator;
   private appt_button: Locator;
 
   constructor(page: Page) {
@@ -23,7 +23,7 @@ export class DashBoardPage {
     this.task_button = page.locator('//div[contains(@class,"css-v3z1wi")]//h3[contains(text(), "Task")]');
     this.message_button = page.locator('//div[contains(@class,"css-v3z1wi")]//h3[contains(text(), "Message")]');
     this.order_button = page.locator('//div[contains(@class,"css-v3z1wi")]//h3[contains(text(), "Order")]');
-    this.invoince_button = page.locator('//div[contains(@class,"css-v3z1wi")]//h3[contains(text(), "Invoice")]');
+    this.invoice_button = page.locator('//div[contains(@class,"css-v3z1wi")]//h3[contains(text(), "Invoice")]');
     this.appt_button = page.locator('//div[contains(@class,"css-v3z1wi")]//h3[contains(text(), "Appt.")]');
   }
 

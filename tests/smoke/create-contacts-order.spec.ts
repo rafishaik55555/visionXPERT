@@ -36,12 +36,12 @@ test('User can open modals for all order types: Eyeglasses, Standard/Custom Cont
   await standardContactsOrder.clickTodayButton();
 
   await standardContactsOrder.selectDropdownOption('OD_Lens Product', 'Air Optix Colors 2pk - Box of 2');
-  await page.waitForTimeout(3000); //Need to change wait
+  await page.waitForTimeout(3000); // Need to change wait
   await standardContactsOrder.selectDropdownOption('OD_UPC', '033362006779');
   await standardContactsOrder.setPrescriptionContactsInputValue('OD', 'Qty', '1');
 
   await standardContactsOrder.selectDropdownOption('OS_Lens Product', 'Air Optix Colors 2pk - Box of 2');
-  await page.waitForTimeout(3000); //Need to change wait
+  await page.waitForTimeout(3000); // Need to change wait
   await standardContactsOrder.selectDropdownOption('OS_UPC', '033362006779');
   await standardContactsOrder.setPrescriptionContactsInputValue('OS', 'Qty', '1');
   await standardContactsOrder.clickRxOrderActionButton('Save');

@@ -32,7 +32,7 @@ export class EyeglassesOrder extends BaseOrder {
   public inputs: Record<Eye, Partial<Record<EyeglassField, Locator>>> = {
     OD: {},
     OS: {},
-    OU: {},
+    OU: {}
   };
 
   // Header
@@ -120,31 +120,31 @@ export class EyeglassesOrder extends BaseOrder {
 
     // Frame
     this.frameInventoryTab = this.frame.locator(
-      '//div[starts-with(@id, "patientorderentrycontentcontainer")]' +
-      '//div[contains(@class, "orderSectionTitle") and normalize-space(.)="Frame"]' +
-      '/parent::div//a[normalize-space(.)="Inventory"]'
+      '//div[starts-with(@id, "patientorderentrycontentcontainer")]'
+      + '//div[contains(@class, "orderSectionTitle") and normalize-space(.)="Frame"]'
+      + '/parent::div//a[normalize-space(.)="Inventory"]'
     );
     this.frameSupplierTab = this.frame.locator(
-      '//div[starts-with(@id, "patientorderentrycontentcontainer")]' +
-      '//div[contains(@class, "orderSectionTitle") and normalize-space(.)="Frame"]' +
-      '/parent::div//a[normalize-space(.)="Frame Supplier"]'
+      '//div[starts-with(@id, "patientorderentrycontentcontainer")]'
+      + '//div[contains(@class, "orderSectionTitle") and normalize-space(.)="Frame"]'
+      + '/parent::div//a[normalize-space(.)="Frame Supplier"]'
     );
     this.framePatientsOwnTab = this.frame.locator(
-      '//div[starts-with(@id, "patientorderentrycontentcontainer")]' +
-      '//div[contains(@class, "orderSectionTitle") and normalize-space(.)="Frame"]' +
-      '/parent::div//a[normalize-space(.)="Patient\'s Own"]'
+      '//div[starts-with(@id, "patientorderentrycontentcontainer")]'
+      + '//div[contains(@class, "orderSectionTitle") and normalize-space(.)="Frame"]'
+      + '/parent::div//a[normalize-space(.)="Patient\'s Own"]'
     );
     this.frameLaboratoryTab = this.frame.locator(
-      '//div[starts-with(@id, "patientorderentrycontentcontainer")]' +
-      '//div[contains(@class, "orderSectionTitle") and normalize-space(.)="Frame"]' +
-      '/parent::div//a[normalize-space(.)="Laboratory"]'
+      '//div[starts-with(@id, "patientorderentrycontentcontainer")]'
+      + '//div[contains(@class, "orderSectionTitle") and normalize-space(.)="Frame"]'
+      + '/parent::div//a[normalize-space(.)="Laboratory"]'
     );
     this.frameSkuInput = this.frame.locator('#Eyeglasses_FPC');
     this.frameSearchButton = this.frame.locator(''); // TODO
     this.clearFrameSearchLink = this.frame.locator(''); // TODO
     this.inventoryOnHandText = this.frame.locator(''); // TODO
 
-    // Source 
+    // Source
     this.visionWebOrderButton = this.frame.locator('//div[starts-with(@id, "ordersource-")]/descendant::a[normalize-space(.)="VisionWeb Order"]');
     this.manualOrderButton = this.frame.locator('//div[starts-with(@id, "ordersource-")]/descendant::a[normalize-space(.)="Manual Order"]');
     this.supplierDropdown = this.frame.locator('#Eyeglasses_Lab_Location__c');
@@ -170,7 +170,7 @@ export class EyeglassesOrder extends BaseOrder {
       'NearPD',
       'SegHt',
       'OC',
-      'BC',
+      'BC'
     ];
 
     const eyes: Eye[] = ['OD', 'OS', 'OU'];
@@ -222,7 +222,7 @@ export class EyeglassesOrder extends BaseOrder {
       model: this.frameDropdowns.modelTrigger,
       frameColor: this.frameDropdowns.frameColorTrigger,
       lensColor: this.frameDropdowns.lensColorTrigger,
-      size: this.frameDropdowns.sizeTrigger,
+      size: this.frameDropdowns.sizeTrigger
     };
 
     const trigger = triggerMap[field];
@@ -237,7 +237,7 @@ export class EyeglassesOrder extends BaseOrder {
       model: this.frameDropdowns.modelTrigger,
       frameColor: this.frameDropdowns.frameColorTrigger,
       lensColor: this.frameDropdowns.lensColorTrigger,
-      size: this.frameDropdowns.sizeTrigger,
+      size: this.frameDropdowns.sizeTrigger
     };
 
     const trigger = triggerMap[field];
@@ -260,5 +260,4 @@ export class EyeglassesOrder extends BaseOrder {
   async waitForSpecialInstructionsNoteToDisappear() {
     await this.specialInstructionsNoteLabel.waitFor({ state: 'hidden' });
   }
-
 }
