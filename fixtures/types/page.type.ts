@@ -1,14 +1,14 @@
 import { LoginPage } from '@pages/login/LoginPage';
-import { HeaderPage } from '@pages/common/header.page';
-import { LeftPanelPage } from '@pages/common/left-panel.page';
-import { LoaderPage } from '@pages/common/loader.page';
-import { DashBoardPage } from '@pages/home/dashboard/dash-board.page';
-import { PatientModalPage } from '@pages/patient/patient-modal.page';
-import { PatientSearchPage } from '@pages/patient/patient-search.page';
-import { PatientViewPage } from '@pages/patient/patient-view.page';
-import { RecallSearchPage } from '@pages/recall/recall-search.page';
-import { ReportPage } from '@pages/report/report.page';
-import { TransactionsModalPage } from '@pages/report/report-modals/transactions.modal';
+import { HeaderPage } from '@pages/common/HeaderPage';
+import { LeftPanelPage } from '@pages/common/LeftPanelPage';
+import { LoaderPage } from '@pages/common/LoaderPage';
+import { DashBoardPage } from '@pages/home/dashboard/DashBoardPage';
+import { PatientModalPage } from '@pages/patient/PatientModalPage';
+import { PatientSearchPage } from '@pages/patient/PatientSearchPage';
+import { PatientViewPage } from '@pages/patient/PatientViewPage';
+import { RecallSearchPage } from '@pages/recall/RecallSearchPage';
+import { ReportPage } from '@pages/report/ReportPage';
+import { TransactionsModalPage } from '@pages/report/report-modals/TransactionModalPage';
 
 export interface PageFixtures {
   // patient POM

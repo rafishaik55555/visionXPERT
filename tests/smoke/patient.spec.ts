@@ -1,4 +1,4 @@
-import { test, expect } from 'test-setup/base-test';
+import { test, expect } from '@test-setup/BaseTest';
 import * as dataGenerator from '@utilities/test-data/data-generator';
 import * as fs from 'fs';
 
