@@ -16,7 +16,7 @@ export class TransactionsModalPage {
     this.download_button = page.locator('//button[text()="Download"]');
   }
 
-  async click_download() {
+  async get_downloaded_file_path(): Promise< string > {
 
     // Wait for the download to start
     const [download] = await Promise.all([
@@ -28,10 +28,7 @@ export class TransactionsModalPage {
     const filePath = path.join(__dirname, '@downloads/patient_statement_report.pdf');
     await download.saveAs(filePath);
 
-    // // Assert the file name (optional)
-    // const fileName = download.suggestedFilename();
-    // console.log(`Downloaded file: ${fileName}`);
-    // expect(fileName).toContain('patient_statement_report')
+    return filePath;
   }
 
 }

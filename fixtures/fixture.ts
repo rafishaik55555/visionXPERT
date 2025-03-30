@@ -1,7 +1,7 @@
 import { test as base, mergeTests } from '@playwright/test';
 
-import { PomType } from 'types/pom/page.type';
-import { ApiType } from 'types/api/api.type';
+import { PomType } from '@fixtures/types/page.type';
+import { ApiType } from '@fixtures/types/api.type';
 
 import { LoginPage } from '@pages/login/LoginPage';
 import { HeaderPage } from '@pages/common/header.page';

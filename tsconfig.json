@@ -52,7 +52,7 @@
       "@test-setup/*": ["test-setup/*"],
       "@utilities/*":["utilities/*"],
       "@helpers/*":["helpers/*"],
-      "@types/*":["types/*"],
+      "@types/*":["fixtures/types/*"],
       "@downloads/*":["downloads/*"]
     }, // Sets up custom path mappings, enabling to impor""t modules with convenient shorter paths
     // "rootDirs": [],                        /* List of root folders whose combined content represents the structure of the project at runtime. */

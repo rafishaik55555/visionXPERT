@@ -13,8 +13,4 @@ export class LeftPanelPage {
     this.report_button = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Reports")]');
   }
 
-  async clickPatientButton() {
-    await this.patient_button.click();
-  }
-
 }
