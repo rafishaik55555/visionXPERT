@@ -8,7 +8,7 @@ export class LeftPanelPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.patient_button = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Patients")]');
+    this.patient_button = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Patient")]');
     this.recall_button = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Recall")]');
     this.report_button = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Reports")]');
   }
