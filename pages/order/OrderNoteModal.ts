@@ -1,4 +1,4 @@
-import { Locator, Page, Frame } from '@playwright/test';
+import { Locator, Frame } from '@playwright/test';
 
 export class OrderNoteModal {
   private frame: Frame;

@@ -1,32 +1,25 @@
-import { LoginPage } from '@pages/login/login.page';
-import { DashBoardPage } from '@pages/home/dashboard/dash-board.page';
-import { PatientSearchModal } from '@pages/patient/PatientSearchModal';
-import { PrescriptionOrderModal } from '@pages/order/PrescriptionOrderModal';
-import { StandardContactsOrder } from '@pages/order/StandardContacts';
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@test-setup/BaseTest';
 
-test('User can open modals for all order types: Eyeglasses, Standard/Custom Contacts, Frame Only', async ({ page }) => {
-  const loginPage = new LoginPage(page);
+test('User can open modals for all order types: Eyeglasses, Standard/Custom Contacts, Frame Only', async ({
+  page,
+  loginPage,
+  patientSearchModal,
+  prescriptionOrderModal,
+  standardContactsOrder }) => {
   await loginPage.navigate();
   await loginPage.keycloakLogin();
   await loginPage.login();
   await expect(page).toHaveURL(/dashboard/);
 
-  const dashboardPage = new DashBoardPage(page);
-  await dashboardPage.clickOrderButton();
-
-  const patientSearchModal = new PatientSearchModal(page);
   await patientSearchModal.verifyModalIsVisible();
   await patientSearchModal.searchPatient();
   await patientSearchModal.selectPatientById('1216871821');
   await patientSearchModal.isNextButtonEnabled();
   await patientSearchModal.clickNext();
 
-  const prescriptionOrderModal = new PrescriptionOrderModal(page);
   await prescriptionOrderModal.verifyModalIsVisible();
   await prescriptionOrderModal.selectPrescriptionType('Standard Contacts');
 
-  const standardContactsOrder = new StandardContactsOrder(page);
   await standardContactsOrder.init();
   await standardContactsOrder.verifyStandardContactsIsVisible();
   await standardContactsOrder.selectRandomDropdownOption('Optician');
