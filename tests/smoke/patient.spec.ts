@@ -1,5 +1,6 @@
-import { test, expect } from 'test-setup/base-test';
+import { test, expect } from '@test-setup/BaseTest';
 import * as dataGenerator from '@utilities/test-data/data-generator';
+import * as fs from 'fs';
 
 test.describe('GEM-T42625', { tag: '@smoke' }, () => {
   test('E2E> Patients > New Patient > Verify Patient creation is successful with all the mandatory fields', async (
@@ -69,5 +70,31 @@ test.describe('GEM-T42625', { tag: '@smoke' }, () => {
     await patientViewPage.patientName_link.click();
 
     expect(extractedUpdatedPatientFN).toContain(updatedPatientFirstName);
+  });
+});
+
+test.describe('GEM-T42638', { tag: '@smoke' }, () => {
+  test('E2E > Reports >Patient statement Report > Verify report is generated successfully and Downloaded', async (
+    {
+      loginPage,
+      leftPanelPage,
+      reportPage,
+      transactionsModalPage
+    }) => {
+    await loginPage.navigate();
+    await loginPage.login();
+    await leftPanelPage.report_button.click();
+    await reportPage.mfe_checkbox.click();
+    await reportPage.transactions_tab.click();
+    await reportPage.patient_statement_summary_link.click();
+    await transactionsModalPage.location_cmb.click();
+    await transactionsModalPage.location_dropdown.click();
+    await transactionsModalPage.location_dropdown.press('Escape');
+    await transactionsModalPage.search_button.click();
+
+    const filePath = await transactionsModalPage.get_downloaded_file_path();
+    const fileStats = await fs.promises.stat(filePath);
+    expect(fileStats.size).toBeGreaterThan(0);
+    await fs.promises.unlink(filePath);
   });
 });

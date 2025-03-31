@@ -1,4 +1,4 @@
-import { test } from 'test-setup/base-test';
+import { test } from '@test-setup/BaseTest';
 
 test('1srt User should be able to log in successfully', async ({ loginPage, patientApiHelper }) => {
   await patientApiHelper.generateUser();

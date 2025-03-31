@@ -1,33 +1,29 @@
-import { LoginPage } from '@pages/login/login.page';
-import { DashBoardPage } from '@pages/home/dashboard/dash-board.page';
-import { PatientSearchModal } from '@pages/patient/PatientSearchModal';
-import { PrescriptionOrderModal } from '@pages/order/PrescriptionOrderModal';
-import { EyeglassesOrder } from '@pages/order/Eyeglasses';
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@test-setup/BaseTest';
 
-test('User can create and edit an Eyeglasses order', async ({ page }) => {
-  const loginPage = new LoginPage(page);
+test('User can create and edit an Eyeglasses order', async ({
+  page,
+  loginPage,
+  dashBoardPage,
+  patientSearchModal,
+  prescriptionOrderModal,
+  eyeglassesOrder }) => {
   await loginPage.navigate();
   await loginPage.keycloakLogin();
   await loginPage.login();
   await expect(page).toHaveURL(/dashboard/);
 
-  const dashboardPage = new DashBoardPage(page);
-  await dashboardPage.clickOrderButton();
+  await dashBoardPage.clickOrderButton();
 
-  const patientSearchModal = new PatientSearchModal(page);
   await patientSearchModal.verifyModalIsVisible();
   await patientSearchModal.searchPatient();
   await patientSearchModal.selectPatientById('1216871821');
   await patientSearchModal.isNextButtonEnabled();
   await patientSearchModal.clickNext();
 
-  const prescriptionOrderModal = new PrescriptionOrderModal(page);
   await prescriptionOrderModal.verifyModalIsVisible();
   await prescriptionOrderModal.selectPrescriptionType('Eyeglasses');
 
   // Initialize Eyeglasses Order
-  const eyeglassesOrder = new EyeglassesOrder(page);
   await eyeglassesOrder.init();
   await eyeglassesOrder.verifyEyeglassesOrderIsVisible();
 
