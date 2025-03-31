@@ -1,7 +1,6 @@
 import { LoginPage } from '@pages/login/LoginPage';
 import { HeaderPage } from '@pages/common/HeaderPage';
 import { LeftPanelPage } from '@pages/common/LeftPanelPage';
-import { LoaderPage } from '@pages/common/LoaderPage';
 import { DashBoardPage } from '@pages/home/dashboard/DashBoardPage';
 import { PatientModalPage } from '@pages/patient/PatientModalPage';
 import { PatientSearchPage } from '@pages/patient/PatientSearchPage';
@@ -24,7 +23,6 @@ export interface PageFixtures {
   // common POM
   headerPage: HeaderPage;
   leftPanelPage: LeftPanelPage;
-  loaderPage: LoaderPage;
   // home POM
   dashBoardPage: DashBoardPage;
   // login POM

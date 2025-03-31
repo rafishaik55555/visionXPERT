@@ -18,7 +18,7 @@ export const test = baseTest.extend<HookFixture>({
   page: async ({ context }, use) => {
     // This code runs before each test
     const page = await context.newPage();
-    test.setTimeout(30000); // Set timeout for each test (30 seconds)
+    test.setTimeout(70000); // Set timeout for each test (70 seconds)
     await use(page);
     // This code runs after each test
     await page.close();

@@ -6,7 +6,6 @@ import { ApiType } from '@fixtures/types/api.type';
 import { LoginPage } from '@pages/login/LoginPage';
 import { HeaderPage } from '@pages/common/HeaderPage';
 import { LeftPanelPage } from '@pages/common/LeftPanelPage';
-import { LoaderPage } from '@pages/common/LoaderPage';
 import { DashBoardPage } from '@pages/home/dashboard/DashBoardPage';
 import { PatientModalPage } from '@pages/patient/PatientModalPage';
 import { PatientSearchPage } from '@pages/patient/PatientSearchPage';
@@ -29,10 +28,6 @@ const pomFixtures = base.extend<PomType>({
 
   headerPage: async ({ page }, use) => {
     await use(new HeaderPage(page));
-  },
-
-  loaderPage: async ({ page }, use) => {
-    await use(new LoaderPage(page));
   },
 
   dashBoardPage: async ({ page }, use) => {
