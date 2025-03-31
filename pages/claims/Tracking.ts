@@ -1,7 +1,7 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class ClaimsTracking {
-  private page!: Page;
+  private page: Page;
 
   // Form Fields
   public statusDropdown!: Locator;
@@ -26,6 +26,8 @@ export class ClaimsTracking {
   public submitButton!: Locator;
 
   constructor(page: Page) {
+    this.page = page;
+
     // Search Form Inputs (Tracking Tab)
     this.statusDropdown = page.locator('[name="SelectedClaimStatus"]');
     this.patientNameInput = page.locator('[name="PatientName"]');
