@@ -1,5 +1,5 @@
 import { APIRequestContext } from '@playwright/test';
-import { PatientData } from '@helpers/api/types/create-patient.object';
+import { PatientData } from '@helpers/api/types/CreatePatientObj';
 import * as dataGenerator from '@utilities/test-data/data-generator';
 
 export class PatientApiHelper {
@@ -132,6 +132,6 @@ export class PatientApiHelper {
       headers,
       data: requestBody
     });
-    return response.json();
+    return await response.json();
   }
 }

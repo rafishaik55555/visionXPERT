@@ -13,7 +13,7 @@ import { PatientSearchPage } from '@pages/patient/PatientSearchPage';
 import { PatientViewPage } from '@pages/patient/PatientViewPage';
 import { RecallSearchPage } from '@pages/recall/RecallSearchPage';
 
-import { PatientApiHelper } from '@helpers/api/create-patient.api';
+import { PatientApiHelper } from '@helpers/api/CreatePatient';
 import { ReportPage } from '@pages/report/ReportPage';
 import { TransactionsModalPage } from '@pages/report/report-modals/TransactionModalPage';
 
