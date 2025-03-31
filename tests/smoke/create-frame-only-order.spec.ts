@@ -1,19 +1,19 @@
-// import { PatientSearchModal } from '@pages/patient/PatientSearchModal';
-// import { PrescriptionOrderModal } from '@pages/order/PrescriptionOrderModal';
-// import { test, expect } from '@playwright/test';
-// import { FrameOnlyOrder } from '@pages/order/FrameOnly';
 import { test, expect } from '@test-setup/BaseTest';
+import { frameOnlyOrderTestData } from '@utilities/test-data/frameOnlyOrderTestData';
+
 
 test('User can create and edit an Eyeglasses order', async ({
   page,
   loginPage,
   dashBoardPage,
-  patientSearchModal,
   prescriptionOrderModal,
-  frameOnlyOrder
+  frameOnlyOrder,
+  patientSearchModal
 }) => {
+
+  const { prescriptionType, frame } = frameOnlyOrderTestData;
+  
   await loginPage.navigate();
-  await loginPage.keycloakLogin();
   await loginPage.login();
   await expect(page).toHaveURL(/dashboard/);
 
@@ -26,18 +26,17 @@ test('User can create and edit an Eyeglasses order', async ({
   await patientSearchModal.clickNext();
 
   await prescriptionOrderModal.verifyModalIsVisible();
-  await prescriptionOrderModal.selectPrescriptionType('Frame Only');
+  await prescriptionOrderModal.selectPrescriptionType(prescriptionType);
 
   // Initialize Frame Only Order
-
   await frameOnlyOrder.init();
   await frameOnlyOrder.verifyFrameOnlyOrderHeaderIsVisible();
 
   // Frame
   await frameOnlyOrder.frameOnlyInventoryTab.click();
-  await frameOnlyOrder.selectFrameDropdownOption('manufacturer', 'A & A Optical');
-  await frameOnlyOrder.selectFrameDropdownOption('brand', 'Crocs™ Eyewear');
-  await frameOnlyOrder.selectFrameDropdownOption('model', 'CF3002');
-  await frameOnlyOrder.selectFrameDropdownOption('frameColor', '15VT');
+  await frameOnlyOrder.selectFrameDropdownOption('manufacturer', frame.manufacturer);
+  await frameOnlyOrder.selectFrameDropdownOption('brand', frame.brand);
+  await frameOnlyOrder.selectFrameDropdownOption('model', frame.model);
+  await frameOnlyOrder.selectFrameDropdownOption('frameColor', frame.frameColor);
   await frameOnlyOrder.clickRxOrderActionButton('Save');
 });

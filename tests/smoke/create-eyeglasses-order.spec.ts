@@ -1,4 +1,5 @@
 import { test, expect } from '@test-setup/BaseTest';
+import { eyeglassesOrderTestData } from '@utilities/test-data/eyeglassesOrderTestData';
 
 test('User can create and edit an Eyeglasses order', async ({
   page,
@@ -7,8 +8,16 @@ test('User can create and edit an Eyeglasses order', async ({
   patientSearchModal,
   prescriptionOrderModal,
   eyeglassesOrder }) => {
+  const {
+    prescriptionType,
+    prescription,
+    lensProduct,
+    lensPersonalization,
+    frame,
+    source
+  } = eyeglassesOrderTestData;
+
   await loginPage.navigate();
-  await loginPage.keycloakLogin();
   await loginPage.login();
   await expect(page).toHaveURL(/dashboard/);
 
@@ -21,44 +30,44 @@ test('User can create and edit an Eyeglasses order', async ({
   await patientSearchModal.clickNext();
 
   await prescriptionOrderModal.verifyModalIsVisible();
-  await prescriptionOrderModal.selectPrescriptionType('Eyeglasses');
+  await prescriptionOrderModal.selectPrescriptionType(prescriptionType);
 
   // Initialize Eyeglasses Order
   await eyeglassesOrder.init();
   await eyeglassesOrder.verifyEyeglassesOrderIsVisible();
 
   // Prescription & Measurements
-  await eyeglassesOrder.selectDropdownOption('Optician', 'Julius Ceasar');
-  await eyeglassesOrder.selectDropdownOption('Usage', 'Computer');
+  await eyeglassesOrder.selectDropdownOption('Optician', prescription.optician);
+  await eyeglassesOrder.selectDropdownOption('Usage', prescription.usage);
   await eyeglassesOrder.setPrescriptionDateToToday();
-  await eyeglassesOrder.getInput('OD', 'Sphere').fill('2.00');
-  await eyeglassesOrder.getInput('OD', 'DistPD').fill('32.00');
-  await eyeglassesOrder.getInput('OD', 'NearPD').fill('32.00');
-  await eyeglassesOrder.getInput('OS', 'Sphere').fill('2.00');
-  await eyeglassesOrder.getInput('OS', 'DistPD').fill('32.00');
-  await eyeglassesOrder.getInput('OS', 'NearPD').fill('32.00');
-
+  await eyeglassesOrder.getInput('OD', 'Sphere').fill(prescription.measurements.OD.Sphere);
+  await eyeglassesOrder.getInput('OD', 'DistPD').fill(prescription.measurements.OD.DistPD);
+  await eyeglassesOrder.getInput('OD', 'NearPD').fill(prescription.measurements.OD.NearPD);
+  await eyeglassesOrder.getInput('OS', 'Sphere').fill(prescription.measurements.OS.Sphere);
+  await eyeglassesOrder.getInput('OS', 'DistPD').fill(prescription.measurements.OS.DistPD);
+  await eyeglassesOrder.getInput('OS', 'NearPD').fill(prescription.measurements.OS.NearPD);
+  
   // Lens Product
-  await eyeglassesOrder.selectLensProductDropdownOption('lensTypeDropdown', 'Single Vision');
-  await eyeglassesOrder.selectLensProductDropdownOption('designDropdown', 'Essilor Fit SV');
+  await eyeglassesOrder.selectLensProductDropdownOption('lensTypeDropdown', lensProduct.lensType);
+  await eyeglassesOrder.selectLensProductDropdownOption('designDropdown', lensProduct.design);
   await eyeglassesOrder.selectRandomLensProductDropdown('materialDropdown');
 
   // Lens Personalization
-  await eyeglassesOrder.headEyeRatioInput.fill('0.1');
-  await eyeglassesOrder.eyeRotationCenterODInput.fill('17.0');
-  await eyeglassesOrder.eyeRotationCenterOSInput.fill('17.0');
+  await eyeglassesOrder.headEyeRatioInput.fill(lensPersonalization.headEyeRatio);
+  await eyeglassesOrder.eyeRotationCenterODInput.fill(lensPersonalization.eyeRotationCenterOD);
+  await eyeglassesOrder.eyeRotationCenterOSInput.fill(lensPersonalization.eyeRotationCenterOS);
 
   // Frame
   await eyeglassesOrder.frameInventoryTab.click();
-  await eyeglassesOrder.selectFrameDropdownOption('manufacturer', 'A & A Optical');
-  await eyeglassesOrder.selectFrameDropdownOption('brand', 'Crocs™ Eyewear');
-  await eyeglassesOrder.selectFrameDropdownOption('model', 'CF3002');
-  await eyeglassesOrder.selectFrameDropdownOption('frameColor', '15VT');
+  await eyeglassesOrder.selectFrameDropdownOption('manufacturer', frame.manufacturer);
+  await eyeglassesOrder.selectFrameDropdownOption('brand', frame.brand);
+  await eyeglassesOrder.selectFrameDropdownOption('model', frame.model);
+  await eyeglassesOrder.selectFrameDropdownOption('frameColor', frame.frameColor);
 
   // Source
   await eyeglassesOrder.manualOrderButton.click();
   await eyeglassesOrder.waitForSpecialInstructionsNoteToDisappear();
-  await eyeglassesOrder.selectSourceDropdownOption('jobTypeDropdown', 'Frame to Come');
-  await eyeglassesOrder.selectSourceDropdownOption('frameTypeDropdown', 'Drilled Rimless');
+  await eyeglassesOrder.selectSourceDropdownOption('jobTypeDropdown', source.jobType);
+  await eyeglassesOrder.selectSourceDropdownOption('frameTypeDropdown', source.frameType);
   await eyeglassesOrder.clickRxOrderActionButton('Save');
 });
