@@ -4,26 +4,26 @@ export class ClaimsTracking {
   private page: Page;
 
   // Form Fields
-  public statusDropdown!: Locator;
-  public patientNameInput!: Locator;
-  public invoiceInput!: Locator;
-  public claimTypeDropdown!: Locator;
-  public dateOfServiceStartInput!: Locator;
-  public dateOfServiceEndInput!: Locator;
-  public claimNumberInput!: Locator;
-  public dateOfBirthInput!: Locator;
-  public remittanceNumberInput!: Locator;
-  public providerDropdown!: Locator;
-  public classificationDropdown!: Locator;
-  public insuranceDropdown!: Locator;
-  public searchButton!: Locator;
+  public statusDropdown: Locator;
+  public patientNameInput: Locator;
+  public invoiceInput: Locator;
+  public claimTypeDropdown: Locator;
+  public dateOfServiceStartInput: Locator;
+  public dateOfServiceEndInput: Locator;
+  public claimNumberInput: Locator;
+  public dateOfBirthInput: Locator;
+  public remittanceNumberInput: Locator;
+  public providerDropdown: Locator;
+  public classificationDropdown: Locator;
+  public insuranceDropdown: Locator;
+  public searchButton: Locator;
 
   // Result Grid
-  public exportButton!: Locator;
-  public downloadButton!: Locator;
-  public printButton!: Locator;
-  public sendToButton!: Locator;
-  public submitButton!: Locator;
+  public exportButton: Locator;
+  public downloadButton: Locator;
+  public printButton: Locator;
+  public sendToButton: Locator;
+  public submitButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
