@@ -1,7 +1,7 @@
 import { Page, Locator } from '@playwright/test';
 
 export class PatientSearchModal {
-  private page: Page;
+  public page: Page;
 
   // Locators
   private modalTitle: Locator;

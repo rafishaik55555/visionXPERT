@@ -1,8 +1,6 @@
 import { test as base, mergeTests } from '@playwright/test';
-
 import { PomType } from '@fixtures/types/page.type';
 import { ApiType } from '@fixtures/types/api.type';
-
 import { LoginPage } from '@pages/login/LoginPage';
 import { HeaderPage } from '@pages/common/HeaderPage';
 import { LeftPanelPage } from '@pages/common/LeftPanelPage';
@@ -10,11 +8,15 @@ import { DashBoardPage } from '@pages/home/dashboard/DashBoardPage';
 import { PatientModalPage } from '@pages/patient/PatientModalPage';
 import { PatientSearchPage } from '@pages/patient/PatientSearchPage';
 import { PatientViewPage } from '@pages/patient/PatientViewPage';
+import { PatientSearchModal } from '@pages/patient/PatientSearchModal';
 import { RecallSearchPage } from '@pages/recall/RecallSearchPage';
-
 import { PatientApiHelper } from '@helpers/api/CreatePatient';
 import { ReportPage } from '@pages/report/ReportPage';
 import { TransactionsModalPage } from '@pages/report/report-modals/TransactionModalPage';
+import { PrescriptionOrderModal } from '@pages/order/PrescriptionOrderModal';
+import { EyeglassesOrder } from '@pages/order/Eyeglasses';
+import { FrameOnlyOrder } from '@pages/order/FrameOnly';
+import { StandardContactsOrder } from '@pages/order/StandardContacts';
 
 const pomFixtures = base.extend<PomType>({
 
@@ -59,8 +61,27 @@ const pomFixtures = base.extend<PomType>({
 
   transactionsModalPage: async ({ page }, use) => {
     await use(new TransactionsModalPage(page));
-  }
+  },
 
+  patientSearchModal: async ({ page }, use) => {
+    await use(new PatientSearchModal(page));
+  },
+
+  prescriptionOrderModal: async ({ page }, use) => {
+    await use(new PrescriptionOrderModal(page));
+  },
+
+  eyeglassesOrder: async ({ page }, use) => {
+    await use(new EyeglassesOrder(page));
+  },
+
+  frameOnlyOrder: async ({ page }, use) => {
+    await use(new FrameOnlyOrder(page));
+  },
+
+  standardContactsOrder: async ({ page }, use) => {
+    await use(new StandardContactsOrder(page));
+  }
 });
 
 export const helperFixtures = base.extend<ApiType>({

@@ -20,24 +20,32 @@ export interface PageFixtures {
   patientSearchPage: PatientSearchPage;
   patientViewPage: PatientViewPage;
   patientSearchModal: PatientSearchModal;
+
   // common POM
   headerPage: HeaderPage;
   leftPanelPage: LeftPanelPage;
+
   // home POM
   dashBoardPage: DashBoardPage;
+
   // login POM
   loginPage: LoginPage;
+
   // recall POM
   recallSearchPage: RecallSearchPage;
+
   // report POM
   reportPage: ReportPage;
+
   // report modals POM
   transactionsModalPage: TransactionsModalPage;
+
   // RxOrder modals POM
   prescriptionOrderModal: PrescriptionOrderModal;
   eyeglassesOrder: EyeglassesOrder;
   standardContactsOrder: StandardContactsOrder;
   frameOnlyOrder: FrameOnlyOrder;
+
 }
 
 export interface PomType extends PageFixtures {}

@@ -1,4 +1,5 @@
 import { test, expect } from '@test-setup/BaseTest';
+import { standardContactsOrderTestData } from '@utilities/test-data/standardContactsOrderTestData';
 
 test('User can open modals for all order types: Eyeglasses, Standard/Custom Contacts, Frame Only', async ({
   page,
@@ -6,8 +7,13 @@ test('User can open modals for all order types: Eyeglasses, Standard/Custom Cont
   patientSearchModal,
   prescriptionOrderModal,
   standardContactsOrder }) => {
+  const {
+    prescriptionType,
+    usage,
+    lensProduct
+  } = standardContactsOrderTestData;
+
   await loginPage.navigate();
-  await loginPage.keycloakLogin();
   await loginPage.login();
   await expect(page).toHaveURL(/dashboard/);
 
@@ -16,26 +22,25 @@ test('User can open modals for all order types: Eyeglasses, Standard/Custom Cont
   await patientSearchModal.selectPatientById('1216871821');
   await patientSearchModal.isNextButtonEnabled();
   await patientSearchModal.clickNext();
-
   await prescriptionOrderModal.verifyModalIsVisible();
-  await prescriptionOrderModal.selectPrescriptionType('Standard Contacts');
+  await prescriptionOrderModal.selectPrescriptionType(prescriptionType);
 
   await standardContactsOrder.init();
   await standardContactsOrder.verifyStandardContactsIsVisible();
   await standardContactsOrder.selectRandomDropdownOption('Optician');
-  await standardContactsOrder.selectDropdownOption('Usage', 'Computer');
+  await standardContactsOrder.selectDropdownOption('Usage', usage);
   await standardContactsOrder.openPrescriptionDateCalendar();
   await standardContactsOrder.verifyCalendarIsVisible();
   await standardContactsOrder.clickTodayButton();
 
-  await standardContactsOrder.selectDropdownOption('OD_Lens Product', 'Air Optix Colors 2pk - Box of 2');
+  await standardContactsOrder.selectDropdownOption('OD_Lens Product', lensProduct.name);
   await page.waitForTimeout(3000); // Need to change wait
-  await standardContactsOrder.selectDropdownOption('OD_UPC', '033362006779');
-  await standardContactsOrder.setPrescriptionContactsInputValue('OD', 'Qty', '1');
+  await standardContactsOrder.selectDropdownOption('OD_UPC', lensProduct.upc);
+  await standardContactsOrder.setPrescriptionContactsInputValue('OD', 'Qty', lensProduct.qty);
 
-  await standardContactsOrder.selectDropdownOption('OS_Lens Product', 'Air Optix Colors 2pk - Box of 2');
+  await standardContactsOrder.selectDropdownOption('OS_Lens Product', lensProduct.name);
   await page.waitForTimeout(3000); // Need to change wait
-  await standardContactsOrder.selectDropdownOption('OS_UPC', '033362006779');
-  await standardContactsOrder.setPrescriptionContactsInputValue('OS', 'Qty', '1');
+  await standardContactsOrder.selectDropdownOption('OS_UPC', lensProduct.upc);
+  await standardContactsOrder.setPrescriptionContactsInputValue('OS', 'Qty', lensProduct.qty);
   await standardContactsOrder.clickRxOrderActionButton('Save');
 });
