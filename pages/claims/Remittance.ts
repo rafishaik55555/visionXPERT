@@ -1,7 +1,7 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class Remittance {
-  private page!: Page;
+  private page: Page;
 
   private eraEobNumberInput: Locator;
   private payerDropdown: Locator;
@@ -17,6 +17,8 @@ export class Remittance {
   private showUnlinkedPayersButton: Locator;
 
   constructor(page: Page) {
+    this.page = page;
+
     // Search Fields
     this.eraEobNumberInput = page.locator('[name="EraEobNumber"]');
     this.payerDropdown = page.locator('[name="Payer"]');
