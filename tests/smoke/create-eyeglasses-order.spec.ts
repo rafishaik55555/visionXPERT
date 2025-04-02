@@ -46,7 +46,7 @@ test('User can create and edit an Eyeglasses order', async ({
   await eyeglassesOrder.getInput('OS', 'Sphere').fill(prescription.measurements.OS.Sphere);
   await eyeglassesOrder.getInput('OS', 'DistPD').fill(prescription.measurements.OS.DistPD);
   await eyeglassesOrder.getInput('OS', 'NearPD').fill(prescription.measurements.OS.NearPD);
-  
+
   // Lens Product
   await eyeglassesOrder.selectLensProductDropdownOption('lensTypeDropdown', lensProduct.lensType);
   await eyeglassesOrder.selectLensProductDropdownOption('designDropdown', lensProduct.design);

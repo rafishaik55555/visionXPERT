@@ -24,6 +24,7 @@ export class LoginPage {
   }
 
   // Perform login using credentials from environment variables
+
   async login(username = 'aweather@helix'/* CONFIG.ADMIN_USER */, password = 'kju%sZLG?gJ7rRFf'/* CONFIG.ADMIN_PASS */) {
     await this.userName_field.fill(username);
     await this.signIn_button.click();

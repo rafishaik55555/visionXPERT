@@ -6,7 +6,7 @@ export class PatientApiHelper {
   constructor(private request: APIRequestContext) {}
 
   async generateUser(): Promise<number> {
-    //temporary hardcoded values for testing
+    // temporary hardcoded values for testing
     const baseUrl = 'https://pp1-gmnupr-api.visionx.solutions'; // process.env.baseURL;
     const orgId = '200813963'; // process.env.OrgId;
     const basicAuthUser = 'UpriseClient'; // process.env.BasicAuthUser;
@@ -148,8 +148,7 @@ export class PatientApiHelper {
       }
       return await response.json();
     } catch (error) {
-      console.error('Error in generateUser:', error);
-      throw error; // Re-throw the error to propagate it to the caller
+      throw new Error(`Error in generateUser: ${error}`);
     }
   }
 }
