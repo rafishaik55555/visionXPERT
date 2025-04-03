@@ -45,7 +45,6 @@ export interface PageFixtures {
   eyeglassesOrder: EyeglassesOrder;
   standardContactsOrder: StandardContactsOrder;
   frameOnlyOrder: FrameOnlyOrder;
-
 }
 
 export interface PomType extends PageFixtures {}

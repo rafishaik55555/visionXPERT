@@ -39,16 +39,8 @@
     "moduleResolution": "Bundler" /* Specify module resolution strategy: 'node' (Node.js) or 'classic' (TypeScript pre-1.6). */,
     "baseUrl": ".",                       /* Base directory to resolve non-absolute module names. */
     "paths": {
-      "@pages/*": [
-        "pages/*",
-        "pages/common/*",
-        "pages/login/*",
-        "pages/home/dashboard/*",
-        "pages/home/*",
-        "pages/invoice/*",
-        "pages/patient/*",
-        "pages/recall/*"],
-      "@fixtures/*": ["fixtures/*","fixtures/types/*"],
+      "@pages/*": ["pages/*"],
+      "@fixtures/*": ["fixtures/*"],
       "@test-setup/*": ["test-setup/*"],
       "@utilities/*":["utilities/*"],
       "@helpers/*":["helpers/*"],

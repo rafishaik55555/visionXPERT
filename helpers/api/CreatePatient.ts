@@ -1,11 +1,12 @@
 import { APIRequestContext } from '@playwright/test';
 import { PatientData } from '@helpers/api/types/CreatePatientObj';
-import * as dataGenerator from '@utilities/test-data/data-generator';
+import { DataGenerator } from '@helpers/data-generator/DataGenerator';
 
 export class PatientApiHelper {
   constructor(private request: APIRequestContext) {}
 
   async generateUser(): Promise<number> {
+    const dataGenerator = new DataGenerator();
     // temporary hardcoded values for testing
     const baseUrl = 'https://pp1-gmnupr-api.visionx.solutions'; // process.env.baseURL;
     const orgId = '200813963'; // process.env.OrgId;

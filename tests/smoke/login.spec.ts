@@ -1,22 +1,19 @@
-import { LoginPage } from '@pages/LoginPage';
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@test-setup/BaseTest';
 
-test('User should be able to log in successfully', async ({ page }) => {
-  const loginPage = new LoginPage(page);
+test('User should be able to log in successfully', async ({ page, loginPage }) => {
   await loginPage.navigate();
-  await loginPage.keycloakLogin();
   await loginPage.login();
-
   await expect(page).toHaveURL(/dashboard/);
 });
 
-test('User should see an error message for invalid login', async ({ page }) => {
-  const loginPage = new LoginPage(page);
+test('User should see an error message for invalid login', async ({ loginPage }) => {
   await loginPage.navigate();
-  await loginPage.keycloakLogin('invalid_user');
-  await loginPage.login('invalid_user', 'wrong_password');
-
+  await loginPage.userName_field.fill('invalidUser');
+  await loginPage.signIn_button.click();
+  await loginPage.userName_field.fill('invalidUser');
+  await loginPage.password_field.fill('invalidPass');
+  await loginPage.signIn_button.click();
   // Verify error message
   const errorMessage = await loginPage.getErrorMessage();
-  expect(errorMessage).toContain('Invalid username or password');
+  expect(errorMessage).toContain('Invalid username or password.');
 });
