@@ -5,7 +5,7 @@ export const standardContactsOrderTestData = {
   lensProduct: {
     name: 'Air Optix Colors 2pk - Box of 2',
     upc: '033362006779',
-    qty: '1',
+    qty: '1'
   },
-  action: 'Save',
+  action: 'Save'
 };

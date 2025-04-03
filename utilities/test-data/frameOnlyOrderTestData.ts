@@ -4,6 +4,6 @@ export const frameOnlyOrderTestData = {
     manufacturer: 'A & A Optical',
     brand: 'Crocs™ Eyewear',
     model: 'CF3002',
-    frameColor: '15VT',
+    frameColor: '15VT'
   }
 };

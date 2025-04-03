@@ -1,5 +1,4 @@
 import { test, expect } from '@test-setup/BaseTest';
-import * as dataGenerator from '@utilities/test-data/data-generator';
 import * as fs from 'fs';
 
 test.describe('GEM-T42625', { tag: '@smoke' }, () => {
@@ -11,7 +10,8 @@ test.describe('GEM-T42625', { tag: '@smoke' }, () => {
       patientSearchPage,
       patientModalPage,
       leftPanelPage,
-      patientViewPage
+      patientViewPage,
+      dataGenerator
     }) => {
     const patientFirstName = await dataGenerator.generateRandomFirstName();
     const patientLastNme = await dataGenerator.generateRandomLastNameWithUUID();

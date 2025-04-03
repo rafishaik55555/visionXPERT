@@ -1,7 +1,6 @@
 import { test, expect } from '@test-setup/BaseTest';
 import { frameOnlyOrderTestData } from '@utilities/test-data/frameOnlyOrderTestData';
 
-
 test('User can create and edit an Eyeglasses order', async ({
   page,
   loginPage,
@@ -10,9 +9,8 @@ test('User can create and edit an Eyeglasses order', async ({
   frameOnlyOrder,
   patientSearchModal
 }) => {
-
   const { prescriptionType, frame } = frameOnlyOrderTestData;
-  
+
   await loginPage.navigate();
   await loginPage.login();
   await expect(page).toHaveURL(/dashboard/);

@@ -1,6 +1,9 @@
 import { test as base, mergeTests } from '@playwright/test';
 import { PomType } from '@fixtures/types/page.type';
 import { ApiType } from '@fixtures/types/api.type';
+// data generator
+import { DataGenerator } from '@helpers/data-generator/DataGenerator';
+// pom
 import { LoginPage } from '@pages/login/LoginPage';
 import { HeaderPage } from '@pages/common/HeaderPage';
 import { LeftPanelPage } from '@pages/common/LeftPanelPage';
@@ -90,4 +93,13 @@ export const helperFixtures = base.extend<ApiType>({
   }
 });
 
-export const test = mergeTests(pomFixtures, helperFixtures);
+export const dataGeneratorFixtures = base.extend<{
+  dataGenerator: DataGenerator;
+}>({
+  dataGenerator: async ({}, use) => {
+    const generator = new DataGenerator();
+    await use(generator);
+  }
+});
+
+export const test = mergeTests(pomFixtures, helperFixtures, dataGeneratorFixtures);
