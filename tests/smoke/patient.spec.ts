@@ -20,11 +20,16 @@ test.describe('GEM-T42625', { tag: '@smoke' }, () => {
     const patientDob = await dataGenerator.generateRandomBirthday();
     const updatedPatientFirstName = await dataGenerator.generateRandomFirstName();
     const updatedPatientLastName = await dataGenerator.generateRandomLastNameWithUUID();
+    const patientAddress = await dataGenerator.generateRandomStreetAddress();
+    const patientCity = await dataGenerator.generateRandomCity();
+    const patientZipCode = await dataGenerator.generateRandomZipCode();
 
     await loginPage.navigate();
     await loginPage.login();
 
     await leftPanelPage.patient_button.click();
+    await patientSearchPage.patientName_link.waitFor({ state: 'attached' });
+    await patientSearchPage.patientName_link.waitFor({ state: 'visible' });
     await headerPage.searchPatient_link.click();
     await headerPage.searchPatient_textBox.fill('test');
     await headerPage.searchPatient_textBox.press('Enter');
@@ -33,13 +38,17 @@ test.describe('GEM-T42625', { tag: '@smoke' }, () => {
     await patientModalPage.firstname_field.fill(patientFirstName);
     await patientModalPage.lastname_field.fill(patientLastNme);
     await patientModalPage.dob_field.fill(patientDob);
-    await patientModalPage.preferred_provider_name_cmb.click();
-    await patientModalPage.preferred_provider_name_dropDown.click();
     await patientModalPage.sex_cmb.click();
     await patientModalPage.sex_dropDown.click();
+    await patientModalPage.address_add_button.click();
+    await patientModalPage.address1_field.fill(patientAddress);
+    await patientModalPage.city_field.fill(patientCity);
+    await patientModalPage.zip_field.fill(patientZipCode);
+    await patientModalPage.state_cmb.click();
+    await patientModalPage.state_dropDown.click();
+    await patientModalPage.emergency_contact_first_name_field.fill(emergencyContactName);
     await patientModalPage.relation_cmb.click();
     await patientModalPage.relation_dropDown.click();
-    await patientModalPage.emergency_contact_first_name_field.fill(emergencyContactName);
     await patientModalPage.emergency_contact_phone_field.fill(emergencyContactNumber);
     await patientModalPage.save_button.click();
     // validate if the patient is created
@@ -55,12 +64,12 @@ test.describe('GEM-T42625', { tag: '@smoke' }, () => {
     await patientViewPage.patientName_link.click();
     await patientModalPage.firstname_field.fill(updatedPatientFirstName);
     await patientModalPage.lastname_field.fill(updatedPatientLastName);
-    await patientModalPage.preferred_provider_name_cmb.click();
-    await patientModalPage.preferred_provider_name_dropDown.click();
     await patientModalPage.insurance_add_button.click();
     await patientModalPage.carrier_cmb.click();
     await patientModalPage.carrier_dropDown.click();
     await patientModalPage.insuranceId_field.fill('123456789');
+    await patientModalPage.insurancePartyContact_cmb.click();
+    await patientModalPage.insurancePartyContact_options_dropDown.click();
     await patientModalPage.edit_button.click();
     await page.reload();
     // validate if the patient is updated

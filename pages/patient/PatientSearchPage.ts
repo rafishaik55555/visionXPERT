@@ -8,7 +8,7 @@ export class PatientSearchPage {
   constructor(page: Page) {
     this.page = page;
     this.newPatient_button = page.locator('//button[text()="New Patient"]');
-    this.patientName_link = page.locator('(//span[contains(@class,"")])[2]');
+    this.patientName_link = page.locator('//span[contains(@class,"css-e3adjf")]').first();
   }
 
   patientName_link_contains(patientName: string): Locator {
