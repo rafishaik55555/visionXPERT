@@ -1,5 +1,5 @@
 import { test, expect } from '@test-setup/BaseTest';
-import { frameOnlyOrderTestData } from '@utilities/test-data/frameOnlyOrderTestData';
+import { frameOnlyOrderTestData } from 'resources/test-data/frameOnlyOrderTestData';
 
 test('User can create and edit an Eyeglasses order', async ({
   page,

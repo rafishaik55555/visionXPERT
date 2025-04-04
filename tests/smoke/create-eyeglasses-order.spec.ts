@@ -1,5 +1,5 @@
 import { test, expect } from '@test-setup/BaseTest';
-import { eyeglassesOrderTestData } from '@utilities/test-data/eyeglassesOrderTestData';
+import { eyeglassesOrderTestData } from 'resources/test-data/eyeglassesOrderTestData';
 
 test('User can create and edit an Eyeglasses order', async ({
   page,
