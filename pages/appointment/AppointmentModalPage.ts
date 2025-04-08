@@ -58,6 +58,7 @@ export class AppointmentModalPage {
         response =>
           response.url().includes('/search?healthcareServiceId') && response.status() === 200
       ), // Wait for the API call to complete
+      locator.scrollIntoViewIfNeeded(), // Ensure the element is in view
       locator.click() // Trigger the API call
     ]);
 

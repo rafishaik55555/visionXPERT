@@ -102,9 +102,5 @@ test.describe('(2)GEM-T44155', { tag: '@smoke' }, () => {
     await appointmentModalPage.schedule_appointment_button.click();
     const appointmentTimeElem = await patientViewPage.appointment_date_and_time_label_element();
     await expect(appointmentTimeElem).toBeVisible();
-    // this is for search appointment user story
-    // await leftPanelPage.click_booking_button();
-    // const patientLabelElement = await appointmentSearchPage.patient_label_element_contains(patientLastName);
-    // await expect(patientLabelElement).toBeVisible();
   });
 });
