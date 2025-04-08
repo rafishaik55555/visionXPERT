@@ -3,7 +3,6 @@ import { PatientData } from '@helpers/api/types/CreatePatientObj';
 import { DataGenerator } from '@helpers/data-generator/DataGenerator';
 
 export class PatientApiHelper {
-
   constructor(private request: APIRequestContext) {}
 
   async createPatient() {
@@ -154,7 +153,7 @@ export class PatientApiHelper {
     }
   }
 
-  async retrievePatientDetails(patientId: number){
+  async retrievePatientDetails(patientId: number) {
     // temporary hardcoded values for testing
     const baseUrl = 'https://pp1-gmnupr-api.visionx.solutions'; // process.env.baseURL;
     const orgId = '200547'; // process.env.OrgId;
@@ -177,7 +176,7 @@ export class PatientApiHelper {
         throw new Error(`Failed to fetch locations. Status: ${patientResponse.status()}`);
       }
 
-      const patientDetails = await patientResponse.json()
+      const patientDetails = await patientResponse.json();
       // Return the full patient details object
       return patientDetails;
     } catch (error) {

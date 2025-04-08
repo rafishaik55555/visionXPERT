@@ -10,16 +10,11 @@ test.describe('GEM-T44155', { tag: '@smoke' }, () => {
       patientViewPage,
       patientSearchPage,
       appointmentModalPage,
-      appointmentSearchPage,
+      appointmentSearchPage
     }) => {
     const patientId = await patientApiHelper.createPatient();
     const patientDetailsObj = await patientApiHelper.retrievePatientDetails(patientId);
-    const patientName = await patientDetailsObj.firstName;
     const patientLastName = await patientDetailsObj.lastName;
-    const patientFullName = `${patientName} ${patientLastName}`;
-
-    console.log('Patient Name:', patientName);
-    console.log('Patient Name:', patientLastName);
 
     await loginPage.navigate();
     await loginPage.login();
@@ -41,7 +36,7 @@ test.describe('GEM-T44155', { tag: '@smoke' }, () => {
     await appointmentModalPage.appointmentType_cmb.click();
     await appointmentModalPage.click_appointmentType_dropDown_contains('Comprehensive Test');
     await appointmentModalPage.doctor_cmb.click();
-    await appointmentModalPage.click_doctor_dropDown_contains('Any Doctor')
+    await appointmentModalPage.click_doctor_dropDown_contains('Any Doctor');
 
     await appointmentModalPage.click_appointmentTime_button();
 
@@ -67,16 +62,11 @@ test.describe('(2)GEM-T44155', { tag: '@smoke' }, () => {
       patientViewPage,
       patientSearchPage,
       appointmentModalPage,
-      appointmentSearchPage,
+      appointmentSearchPage
     }) => {
     const patientId = await patientApiHelper.createPatient();
     const patientDetailsObj = await patientApiHelper.retrievePatientDetails(patientId);
-    const patientName = await patientDetailsObj.firstName;
     const patientLastName = await patientDetailsObj.lastName;
-    const patientFullName = `${patientName} ${patientLastName}`;
-
-    console.log('Patient Name:', patientName);
-    console.log('Patient Name:', patientLastName);
 
     await loginPage.navigate();
     await loginPage.login();
@@ -98,7 +88,7 @@ test.describe('(2)GEM-T44155', { tag: '@smoke' }, () => {
     await appointmentModalPage.appointmentType_cmb.click();
     await appointmentModalPage.click_appointmentType_dropDown_contains('Comprehensive Test');
     await appointmentModalPage.doctor_cmb.click();
-    await appointmentModalPage.click_doctor_dropDown_contains('Any Doctor')
+    await appointmentModalPage.click_doctor_dropDown_contains('Any Doctor');
 
     await appointmentModalPage.click_appointmentTime_button();
 
