@@ -5,7 +5,6 @@ export class AppointmentModalPage {
   readonly appointmentType_cmb: Locator;
   readonly doctor_cmb: Locator;
   readonly scheduleMethod_cmb: Locator;
-  readonly appointmentTime_button: Locator;
   readonly next_button: Locator;
   readonly schedule_appointment_button: Locator;
 
@@ -39,7 +38,7 @@ export class AppointmentModalPage {
 
   async click_scheduleMethod_dropDown_contains(scheduleMethod: string): Promise<Locator> {
     const locator = this.page.locator(`//ul[@aria-labelledby="scheduling-method"]/li/span[text()="${scheduleMethod}"]`);
-    await this.page.waitForTimeout(3000); // Wait 3d rendering of appointment time
+    await this.page.waitForTimeout(2000); // Wait 3d rendering of appointment time
     await locator.click({ force: true });
     return locator;
   }
