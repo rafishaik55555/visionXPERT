@@ -3,13 +3,14 @@ import { PatientData } from '@helpers/api/types/CreatePatientObj';
 import { DataGenerator } from '@helpers/data-generator/DataGenerator';
 
 export class PatientApiHelper {
+
   constructor(private request: APIRequestContext) {}
 
-  async generateUser(): Promise<number> {
+  async createPatient() {
     const dataGenerator = new DataGenerator();
     // temporary hardcoded values for testing
     const baseUrl = 'https://pp1-gmnupr-api.visionx.solutions'; // process.env.baseURL;
-    const orgId = '200813963'; // process.env.OrgId;
+    const orgId = '200547'; // process.env.OrgId;
     const basicAuthUser = 'UpriseClient'; // process.env.BasicAuthUser;
     const basicAuthPwd = 'b8RQNiXLBdi3UOIrfT0JseNfY7PfJAwi'; // process.env.BasicAuthPwd;
 
@@ -150,6 +151,37 @@ export class PatientApiHelper {
       return await response.json();
     } catch (error) {
       throw new Error(`Error in generateUser: ${error}`);
+    }
+  }
+
+  async retrievePatientDetails(patientId: number){
+    // temporary hardcoded values for testing
+    const baseUrl = 'https://pp1-gmnupr-api.visionx.solutions'; // process.env.baseURL;
+    const orgId = '200547'; // process.env.OrgId;
+    const basicAuthUser = 'UpriseClient'; // process.env.BasicAuthUser;
+    const basicAuthPwd = 'b8RQNiXLBdi3UOIrfT0JseNfY7PfJAwi'; // process.env.BasicAuthPwd;
+
+    const headers = {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      'Authorization': 'Basic ' + Buffer.from(`${basicAuthUser}:${basicAuthPwd}`).toString('base64')
+    };
+
+    try {
+      // Fetch patient details
+      const patientResponse = await this.request.get(`${baseUrl}/patient/Patient/${orgId}/${patientId}`, {
+        headers
+      });
+
+      if (!patientResponse.ok()) {
+        throw new Error(`Failed to fetch locations. Status: ${patientResponse.status()}`);
+      }
+
+      const patientDetails = await patientResponse.json()
+      // Return the full patient details object
+      return patientDetails;
+    } catch (error) {
+      throw new Error(`Error in retreving patient details: ${error}`);
     }
   }
 }

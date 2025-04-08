@@ -11,7 +11,9 @@ export class PatientSearchPage {
     this.patientName_link = page.locator('//span[contains(@class,"css-e3adjf")]').first();
   }
 
-  patientName_link_contains(patientName: string): Locator {
-    return this.page.locator(`//heading3[text()="Patient Search"]/parent::div//span[contains(text(), "${patientName}")]`);
+  async click_patientName_link_contains(patientLastName: string): Promise<Locator> {
+    const locator = this.page.locator(`//heading3[text()="Patient Search"]/parent::div//span[contains(text(),"${patientLastName}")]`);
+    await locator.click();
+    return locator;
   }
 }

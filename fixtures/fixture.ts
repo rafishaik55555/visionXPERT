@@ -13,14 +13,15 @@ import { PatientSearchPage } from '@pages/patient/PatientSearchPage';
 import { PatientViewPage } from '@pages/patient/PatientViewPage';
 import { PatientSearchModal } from '@pages/patient/PatientSearchModal';
 import { RecallSearchPage } from '@pages/recall/RecallSearchPage';
-import { PatientApiHelper } from '@helpers/api/CreatePatient';
+import { PatientApiHelper } from '@helpers/api/PatientApiHelper';
 import { ReportPage } from '@pages/report/ReportPage';
 import { TransactionsModalPage } from '@pages/report/report-modals/TransactionModalPage';
 import { PrescriptionOrderModal } from '@pages/order/PrescriptionOrderModal';
 import { EyeglassesOrder } from '@pages/order/Eyeglasses';
 import { FrameOnlyOrder } from '@pages/order/FrameOnly';
 import { StandardContactsOrder } from '@pages/order/StandardContacts';
-
+import { AppointmentModalPage } from '@pages/appointment/AppointmentModalPage';
+import { AppointmentSearchPage } from '@pages/appointment/AppointmentSearchPage';
 const pomFixtures = base.extend<PomType>({
 
   loginPage: async ({ page }, use) => {
@@ -84,6 +85,14 @@ const pomFixtures = base.extend<PomType>({
 
   standardContactsOrder: async ({ page }, use) => {
     await use(new StandardContactsOrder(page));
+  },
+
+  appointmentModalPage: async ({ page }, use) => {
+    await use(new AppointmentModalPage(page));
+  },
+
+  appointmentSearchPage: async ({ page }, use) => {
+    await use(new AppointmentSearchPage(page));
   }
 });
 
