@@ -8,9 +8,8 @@ export class AppointmentSearchPage {
     this.page = page;
   }
 
-  async click_patient_label(patientLastname: string): Promise<Locator> {
+  async patient_label_element_contains(patientLastname: string): Promise<Locator> {
     const locator = this.page.locator(`//span[text()="'${patientLastname}'"]`);
-    await locator.click();
     return locator;
   }
 }

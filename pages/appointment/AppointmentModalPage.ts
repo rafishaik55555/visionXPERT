@@ -26,19 +26,24 @@ export class AppointmentModalPage {
 
   async click_doctor_dropDown_contains(doctor: string): Promise<Locator> {
     const locator = this.page.locator(`//ul[@aria-labelledby="resource"]/li/span[text()="${doctor}"]`);
-    await Promise.all([
+    const [response] = await Promise.all([
       this.page.waitForResponse(
         response =>
           response.url().includes('/search?healthcareServiceId') && response.status() === 200
-      ), // Wait for the API call to comp
-      await locator.click()// Trigger the API call
+      ), // Wait for the API call to complete
+      locator.click() // Trigger the API call
     ]);
+
+    if (!response) {
+      throw new Error('No avialble times slot for this doctor');
+    }
+
     return locator;
   }
 
   async click_scheduleMethod_dropDown_contains(scheduleMethod: string): Promise<Locator> {
     const locator = this.page.locator(`//ul[@aria-labelledby="scheduling-method"]/li/span[text()="${scheduleMethod}"]`);
-    await this.page.waitForTimeout(2000); // Wait 3d rendering of appointment time
+    await this.page.waitForTimeout(2000); // sync issue because of the 3d rendering of appointment time. Might use wait loader instead
     await locator.click({ force: true });
     return locator;
   }
@@ -54,4 +59,30 @@ export class AppointmentModalPage {
     ]);
     return locator;
   }
+
+  async click_appointmentTime_dropDown_contains(appointmentTime: string): Promise<Locator> {
+    const locator = this.page.locator(`//div[@class="css-k2idtr"]/span[text()="${appointmentTime}"]`);
+    await locator.click();
+    return locator;
+  }
+
+  async click_next_button(): Promise<void> {
+    await this.next_button.isEnabled();
+    await this.page.evaluate(() => {
+      const xpath = '//heading3[text()="Appointment Details"]/ancestor::div[contains(@class,"lux-modal-content")]//button[text()="Next"]';
+      const element = document.evaluate(
+        xpath,
+        document,
+        null,
+        XPathResult.FIRST_ORDERED_NODE_TYPE,
+        null
+      ).singleNodeValue as HTMLElement | null;
+      if (element) {
+        element.click();
+      } else {
+        throw new Error('Next button not found');
+      }
+    });
+  }
+
 }
