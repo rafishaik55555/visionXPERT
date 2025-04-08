@@ -17,4 +17,3 @@ test('User should see an error message for invalid login', async ({ loginPage })
   const errorMessage = await loginPage.getErrorMessage();
   expect(errorMessage).toContain('Invalid username or password.');
 });
-
