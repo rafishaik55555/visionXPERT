@@ -7,6 +7,7 @@ export class AppointmentModalPage {
   readonly scheduleMethod_cmb: Locator;
   readonly next_button: Locator;
   readonly schedule_appointment_button: Locator;
+  readonly timeslot_lazy_load: Locator;
 
   // create and edit page object
   constructor(page: Page) {
@@ -16,6 +17,7 @@ export class AppointmentModalPage {
     this.scheduleMethod_cmb = page.locator('//div[@aria-labelledby="scheduling-method"]');
     this.next_button = page.locator('//heading3[text()="Appointment Details"]/ancestor::div[contains(@class,"lux-modal-content")]//button[text()="Next"]');
     this.schedule_appointment_button = page.locator('//button[text()="Schedule Appointment"]');
+    this.timeslot_lazy_load = page.locator('//div[@data-testid="lux-loading-view"]');
   }
 
   async click_appointmentType_dropDown_contains(appointmentType: string): Promise<Locator> {
@@ -37,26 +39,33 @@ export class AppointmentModalPage {
     if (!response) {
       throw new Error('No avialble times slot for this doctor');
     }
-
+    await this.timeslot_lazy_load.waitFor({ state: 'attached' });
+    await this.timeslot_lazy_load.waitFor({ state: 'detached' });
     return locator;
   }
 
   async click_scheduleMethod_dropDown_contains(scheduleMethod: string): Promise<Locator> {
     const locator = this.page.locator(`//ul[@aria-labelledby="scheduling-method"]/li/span[text()="${scheduleMethod}"]`);
-    await this.page.waitForTimeout(2000); // sync issue because of the 3d rendering of appointment time. Might use wait loader instead
     await locator.click({ force: true });
     return locator;
   }
 
   async click_appointmentTime_button(): Promise<Locator> {
     const locator = this.page.locator('//div[@class="css-k2idtr"]/span').first();
-    await Promise.all([
+
+    const [response] = await Promise.all([
       this.page.waitForResponse(
         response =>
           response.url().includes('/search?healthcareServiceId') && response.status() === 200
-      ), // Wait for the API call to comp
-      await locator.click()// Trigger the API call
+      ), // Wait for the API call to complete
+      locator.click() // Trigger the API call
     ]);
+
+    if (!response) {
+      throw new Error('No avialble times slot for this doctor');
+    }
+    await this.timeslot_lazy_load.waitFor({ state: 'attached' });
+    await this.timeslot_lazy_load.waitFor({ state: 'detached' });
     return locator;
   }
 
