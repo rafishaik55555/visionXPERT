@@ -1,10 +1,10 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class PatientViewPage {
-  readonly page: Page;
-  readonly patientName_link: Locator;
-  readonly invoice_button: Locator;
-  readonly appointment_plusIcon_button: Locator;
+  private readonly page: Page;
+  private readonly patientName_link: Locator;
+  private readonly invoice_button: Locator;
+  private readonly appointment_plusIcon_button: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -18,12 +18,20 @@ export class PatientViewPage {
     return locator;
   }
 
-  // async click_patientName_link_contains(): Promise<Locator> {
-  //   await this.page.evaluate(() => {
-  //     const button = document.querySelector('button'); // Replace with your selector
-  //     if (button) {
-  //       button.click();
-  //     }
-  //   });
-  // }
+  async click_patientName_link(): Promise<void> {
+    const locator = this.patientName_link;
+    await locator.click();
+  }
+
+  async click_invoice_button(): Promise<void> {
+    const locator = this.invoice_button;
+    await locator.click();
+  }
+
+  async click_appointment_plusIcon_button(): Promise<void> {
+    const locator = this.appointment_plusIcon_button;
+    await locator.waitFor({ state: 'attached' });
+    await locator.waitFor({ state: 'visible' });
+    await locator.click();
+  }
 }
