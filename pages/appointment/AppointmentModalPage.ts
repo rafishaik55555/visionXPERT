@@ -92,13 +92,13 @@ export class AppointmentModalPage {
   }
 
   async click_appointmentTime_button(): Promise<Locator> {
-    const locator = this.page.locator('//div[contains(@class, "css-1bsg3kq")]/div[@id]/span').first();
+    const element = this.page.locator('(//div[contains(@class, "css-1bsg3kq")]/div[@id]/span)[1]');
     const [response] = await Promise.all([
       this.page.waitForResponse(
         response =>
           response.url().includes('/search?healthcareServiceId') && response.status() === 200
       ), // Wait for the API call to complete
-      await locator.click() // Trigger the API call
+      await element.click() // Trigger the API call
     ]);
 
     if (!response) {
@@ -106,7 +106,7 @@ export class AppointmentModalPage {
     }
     await this.timeslot_lazy_load.waitFor({ state: 'attached' });
     await this.timeslot_lazy_load.waitFor({ state: 'detached' });
-    return locator;
+    return element;
   }
 
   async click_appointmentTime_dropDown_contains(appointmentTime: string): Promise<Locator> {
