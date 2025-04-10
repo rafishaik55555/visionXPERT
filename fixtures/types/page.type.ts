@@ -13,6 +13,8 @@ import { PrescriptionOrderModal } from '@pages/order/PrescriptionOrderModal';
 import { EyeglassesOrder } from '@pages/order/Eyeglasses';
 import { StandardContactsOrder } from '@pages/order/StandardContacts';
 import { FrameOnlyOrder } from '@pages/order/FrameOnly';
+import { AppointmentModalPage } from '@pages/appointment/AppointmentModalPage';
+import { AppointmentSearchPage } from '@pages/appointment/AppointmentSearchPage';
 
 export interface PageFixtures {
   // patient POM
@@ -45,6 +47,10 @@ export interface PageFixtures {
   eyeglassesOrder: EyeglassesOrder;
   standardContactsOrder: StandardContactsOrder;
   frameOnlyOrder: FrameOnlyOrder;
+
+  // appointment POM
+  appointmentModalPage: AppointmentModalPage;
+  appointmentSearchPage: AppointmentSearchPage;
 }
 
 export interface PomType extends PageFixtures {}

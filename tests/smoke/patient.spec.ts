@@ -60,7 +60,7 @@ test.describe('GEM-T42625', { tag: '@smoke' }, () => {
     await headerPage.searchPatient_link.click();
     await headerPage.searchPatient_textBox.fill(patientLastNme);
     await headerPage.searchPatient_textBox.press('Enter');
-    await patientSearchPage.patientName_link_contains(patientLastNme).click();
+    await patientSearchPage.click_patientName_link_contains(patientLastNme);
     await patientViewPage.patientName_link.click();
     await patientModalPage.firstname_field.fill(updatedPatientFirstName);
     await patientModalPage.lastname_field.fill(updatedPatientLastName);

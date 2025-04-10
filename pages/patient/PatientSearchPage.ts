@@ -1,9 +1,9 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class PatientSearchPage {
-  readonly page: Page;
-  readonly newPatient_button: Locator;
-  readonly patientName_link: Locator;
+  private page: Page;
+  private readonly newPatient_button: Locator;
+  public readonly patientName_link: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -11,7 +11,20 @@ export class PatientSearchPage {
     this.patientName_link = page.locator('//span[contains(@class,"css-e3adjf")]').first();
   }
 
-  patientName_link_contains(patientName: string): Locator {
-    return this.page.locator(`//heading3[text()="Patient Search"]/parent::div//span[contains(text(), "${patientName}")]`);
+  async click_newPatient_button(): Promise<Locator> {
+    const locator = this.newPatient_button;
+    await locator.click();
+    return locator;
+  }
+
+  async click_patientName_link(): Promise<Locator> {
+    const locator = this.patientName_link;
+    await locator.click();
+    return locator;
+  }
+  async click_patientName_link_contains(patientLastName: string): Promise<Locator> {
+    const locator = this.page.locator(`//heading3[text()="Patient Search"]/parent::div//span[contains(text(),"${patientLastName}")]`);
+    await locator.click();
+    return locator;
   }
 }
