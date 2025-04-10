@@ -65,52 +65,63 @@ export class PatientModalPage {
     const element = this.firstname_field;
     await element.fill(String);
   }
+
   async input_lastName_field(String: string): Promise<void> {
     const element = this.lastname_field;
     await element.fill(String);
   }
+
   async input_dob_field(String: string): Promise<void> {
     const element = this.dob_field;
     await element.fill(String);
   }
+
   async click_add_insurance_button(): Promise<void> {
     const element = this.insurance_add_button;
     await element.click();
   }
+
   async select_preferred_providerName_dropDown(): Promise<void> {
     const providerNameFieldElem = this.preferred_provider_name_field;
     const ProviderNameDropDownElem = this.preferred_provider_name_dropDown;
     await providerNameFieldElem.click();
     await ProviderNameDropDownElem.click();
   }
+
   async select_sex_dropDown(): Promise<void> {
     const sexFieldElem = this.sex_field;
     const sexDropDownElem = this.sex_dropDown;
     await sexFieldElem.click();
     await sexDropDownElem.click();
   }
+
   async click_address_add_button(): Promise<void> {
     const element = this.address_add_button;
     await element.click();
   }
+
   async input_address1_field(String: string): Promise<void> {
     const element = this.address1_field;
     await element.fill(String);
   }
+
   async input_city_field(String: string): Promise<void> {
     const element = this.city_field;
     await element.fill(String);
   }
+
   async input_zip_field(String: string): Promise<void> {
     const element = this.zip_field;
     await element.fill(String);
   }
+
   async select_state_dropDown(): Promise<void> {
     const stateFieldElem = this.state_field;
     const stateDropDownElem = this.state_dropDown;
     await stateFieldElem.click();
     await stateDropDownElem.click();
   }
+
   async input_emergency_contact_first_name_field(String: string): Promise<void> {
     const element = this.emergency_contact_first_name_field;
     await element.fill(String);

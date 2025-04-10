@@ -17,13 +17,13 @@ test.describe('GEM-T44155', { tag: '@smoke' }, () => {
 
     await loginPage.navigate();
     await loginPage.login();
-    //navigate to patient's appointment booking page
+    // navigate to patient's appointment booking page
     await leftPanelPage.click_patient_button();
     await headerPage.click_searchPatient_link();
     await headerPage.input_searchPatient_textBox(patientLastName);
     await patientSearchPage.click_patientName_link_contains(patientLastName);
     await patientViewPage.click_appointment_plusIcon_button();
-    //Schedule an appointment to a patient
+    // Schedule an appointment to a patient
     await appointmentModalPage.click_appointmentType_cmb();
     await appointmentModalPage.click_appointmentType_dropDown_contains('Comprehensive Test');
     await appointmentModalPage.click_doctor_cmb();
@@ -32,7 +32,7 @@ test.describe('GEM-T44155', { tag: '@smoke' }, () => {
     await appointmentModalPage.click_scheduleMethod_dropDown_contains('Online booking');
     await appointmentModalPage.click_next_button();
     await appointmentModalPage.click_schedule_appointment_button();
-   //Validate created appointment booking for patient if exist
+    // Validate created appointment booking for patient if exist
     const appointmentTimeElem = await patientViewPage.appointment_date_and_time_label_element();
     await expect(appointmentTimeElem).toBeVisible();
     // this is for search appointment user story
@@ -59,13 +59,13 @@ test.describe('(2)GEM-T44155', { tag: '@smoke' }, () => {
 
     await loginPage.navigate();
     await loginPage.login();
-    //navigate to patient's appointment booking page
+    // navigate to patient's appointment booking page
     await leftPanelPage.click_patient_button();
     await headerPage.click_searchPatient_link();
     await headerPage.input_searchPatient_textBox(patientLastName);
     await patientSearchPage.click_patientName_link_contains(patientLastName);
     await patientViewPage.click_appointment_plusIcon_button();
-    //Schedule an appointment
+    // Schedule an appointment
     await appointmentModalPage.click_appointmentType_cmb();
     await appointmentModalPage.click_appointmentType_dropDown_contains('Comprehensive Test');
     await appointmentModalPage.click_doctor_cmb();
@@ -74,7 +74,7 @@ test.describe('(2)GEM-T44155', { tag: '@smoke' }, () => {
     await appointmentModalPage.click_scheduleMethod_dropDown_contains('Online booking');
     await appointmentModalPage.click_next_button();
     await appointmentModalPage.click_schedule_appointment_button();
-   //Validate created appointment booking for patient if exist
+    // Validate created appointment booking for patient if exist
     const appointmentTimeElem = await patientViewPage.appointment_date_and_time_label_element();
     await expect(appointmentTimeElem).toBeVisible();
     // this is for search appointment user story

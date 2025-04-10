@@ -16,19 +16,19 @@ export class TransactionsModalPage {
     this.download_button = page.locator('//button[text()="Download"]');
   }
 
-  async select_location_dropDown (): Promise<void> {
+  async select_location_dropDown(): Promise<void> {
     const locationFieddElem = this.location_field;
     const locationDropDownElem = this.location_dropdown;
     await locationFieddElem.click();
     await locationDropDownElem.click();
   }
 
-  async key_press_location_dropDown (actionKeyPress:string): Promise<void> {
+  async key_press_location_dropDown(actionKeyPress: string): Promise<void> {
     const locationDropDownElem = this.location_dropdown;
     await locationDropDownElem.press(actionKeyPress);
   }
 
-  async search_button_click (): Promise<void> {
+  async search_button_click(): Promise<void> {
     const element = this.search_button;
     await element.click();
   }

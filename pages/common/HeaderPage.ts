@@ -23,23 +23,28 @@ export class HeaderPage {
     const element = this.userIcon_dropDown;
     await element.click();
   }
+
   async click_userIconMessage_link(): Promise<void> {
     const element = this.userIconMessage_link;
     await element.click();
   }
+
   async get_userIconUsername_label(): Promise<string> {
     const element = this.userIconUsername_label;
     return await element.innerText();
   }
+
   async click_location_link(): Promise<void> {
     const element = this.location_link;
     await element.click();
   }
-  async input_searchPatient_textBox(string:string): Promise<void> {
+
+  async input_searchPatient_textBox(string: string): Promise<void> {
     const element = this.searchPatient_textBox;
     await element.fill(string);
     await element.press('Enter');
   }
+
   async click_searchPatient_link(): Promise<void> {
     const element = this.searchPatient_link;
     await element.click();

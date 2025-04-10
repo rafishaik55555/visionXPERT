@@ -17,10 +17,12 @@ export class ReportPage {
     const element = this.mfe_checkbox;
     await element.click();
   }
+
   async click_transactions_tab(): Promise<void> {
     const element = this.transactions_tab;
     await element.click();
   }
+
   async patient_statement_summary_link_click(): Promise<void> {
     const element = this.patient_statement_summary_link;
     await element.click();

@@ -31,7 +31,6 @@ export class PatientViewPage {
     return text;
   }
 
-
   async click_invoice_button(): Promise<void> {
     const element = this.invoice_button;
     await element.click();

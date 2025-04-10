@@ -29,7 +29,7 @@ test.describe('GEM-T42625', { tag: '@smoke' }, () => {
 
     await leftPanelPage.click_patient_button();
     await headerPage.click_searchPatient_link();
-    await headerPage.input_searchPatient_textBox("test");
+    await headerPage.input_searchPatient_textBox('test');
     await patientSearchPage.click_newPatient_button();
     // filling the patient details
     await patientModalPage.input_firstName_field(patientFirstName);
@@ -56,7 +56,7 @@ test.describe('GEM-T42625', { tag: '@smoke' }, () => {
     await patientModalPage.input_firstName_field(updatedPatientFirstName);
     await patientModalPage.input_lastName_field(updatedPatientLastName);
     await patientModalPage.click_add_insurance_button();
-    await patientModalPage.select_carrier_dropDown()
+    await patientModalPage.select_carrier_dropDown();
     await patientModalPage.input_insuranceId_field('123456789');
     await patientModalPage.select_insurancePartyContact_dropDown();
     await patientModalPage.click_edit_button();
