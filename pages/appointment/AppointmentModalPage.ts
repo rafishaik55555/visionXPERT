@@ -61,13 +61,12 @@ export class AppointmentModalPage {
     });
   }
 
-  async click_appointmentType_dropDown_contains(appointmentType: string): Promise<Locator> {
+  async click_appointmentType_dropDown_contains(appointmentType: string): Promise<void> {
     const locator = this.page.locator(`//ul[@aria-labelledby="appointment-type"]/li/span[text()="${appointmentType}"]`);
     await locator.click();
-    return locator;
   }
 
-  async click_doctor_dropDown_contains(doctor: string): Promise<Locator> {
+  async click_doctor_dropDown_contains(doctor: string): Promise<void> {
     const locator = this.page.locator(`//ul[@aria-labelledby="resource"]/li/span[text()="${doctor}"]`);
     const [response] = await Promise.all([
       this.page.waitForResponse(
@@ -82,16 +81,14 @@ export class AppointmentModalPage {
     }
     await this.timeslot_lazy_load.waitFor({ state: 'attached' });
     await this.timeslot_lazy_load.waitFor({ state: 'detached' });
-    return locator;
   }
 
-  async click_scheduleMethod_dropDown_contains(scheduleMethod: string): Promise<Locator> {
+  async click_scheduleMethod_dropDown_contains(scheduleMethod: string): Promise<void> {
     const locator = this.page.locator(`//ul[@aria-labelledby="scheduling-method"]/li/span[text()="${scheduleMethod}"]`);
     await locator.click({ force: true });
-    return locator;
   }
 
-  async click_appointmentTime_button(): Promise<Locator> {
+  async click_appointmentTime_button(): Promise<void> {
     const element = this.page.locator('(//div[contains(@class, "css-1bsg3kq")]/div[@id]/span)[1]');
     const [response] = await Promise.all([
       this.page.waitForResponse(
@@ -106,12 +103,10 @@ export class AppointmentModalPage {
     }
     await this.timeslot_lazy_load.waitFor({ state: 'attached' });
     await this.timeslot_lazy_load.waitFor({ state: 'detached' });
-    return element;
   }
 
-  async click_appointmentTime_dropDown_contains(appointmentTime: string): Promise<Locator> {
+  async click_appointmentTime_dropDown_contains(appointmentTime: string): Promise<void> {
     const locator = this.page.locator(`//div[@class="css-k2idtr"]/span[text()="${appointmentTime}"]`);
     await locator.click();
-    return locator;
   }
 }
