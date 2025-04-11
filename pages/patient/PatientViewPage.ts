@@ -20,7 +20,7 @@ export class PatientViewPage {
 
   async click_patientName_link(): Promise<void> {
     const element = this.patientName_link;
-    element.click();
+    await element.click();
   }
 
   async extract_text_from_patientName_link() {
