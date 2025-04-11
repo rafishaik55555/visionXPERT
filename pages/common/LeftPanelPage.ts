@@ -7,6 +7,7 @@ export class LeftPanelPage {
   private readonly recall_button: Locator;
   private readonly report_button: Locator;
   private readonly booking_button: Locator;
+  private readonly settings_button: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -14,6 +15,7 @@ export class LeftPanelPage {
     this.recall_button = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Recall")]');
     this.report_button = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Reports")]');
     this.booking_button = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Booking")]');
+    this.settings_button = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Settings")]');
   }
 
   async click_patient_button(): Promise<void> {
@@ -39,4 +41,10 @@ export class LeftPanelPage {
     const element = this.booking_button;
     element.click();
   }
+
+  async click_settings_button(): Promise<void> {
+    const element = this.settings_button;
+    element.click();
+  }
+
 }

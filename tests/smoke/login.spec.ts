@@ -17,3 +17,15 @@ test('User should see an error message for invalid login', async ({ loginPage })
   const errorMessage = await loginPage.getErrorMessage();
   expect(errorMessage).toContain('Invalid username or password.');
 });
+
+test.describe('GEM-T44880', { tag: '@smoke' }, () => {
+  test('Login > Validate linked org and location to a user', async (
+    {
+      loginPage,
+      leftPanelPage
+    }) => {
+      await loginPage.navigate();
+      await loginPage.login();
+      await
+  });
+});
