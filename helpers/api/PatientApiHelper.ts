@@ -5,7 +5,7 @@ import { DataGenerator } from '@helpers/data-generator/DataGenerator';
 export class PatientApiHelper {
   constructor(private request: APIRequestContext) {}
 
-  async createPatient() {
+  async createPatient(): Promise<number> {
     const dataGenerator = new DataGenerator();
     // temporary hardcoded values for testing
     const baseUrl = 'https://pp1-gmnupr-api.visionx.solutions'; // process.env.baseURL;

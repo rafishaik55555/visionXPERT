@@ -45,4 +45,5 @@ export class LoginPage {
   async getErrorMessage() {
     return await this.error_message.textContent();
   }
+
 }
