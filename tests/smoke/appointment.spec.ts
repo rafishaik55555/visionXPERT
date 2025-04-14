@@ -32,13 +32,10 @@ test.describe('GEM-T44155', { tag: '@smoke' }, () => {
     await appointmentModalPage.click_scheduleMethod_dropDown_contains('Online booking');
     await appointmentModalPage.click_next_button();
     await appointmentModalPage.click_schedule_appointment_button();
-    // Validate created appointment booking for patient if exist
+    // Validate created appointment booking for patient if exist in patient view page
+    await patientViewPage.click_invoice_button();
     const appointmentTimeElem = await patientViewPage.appointment_date_and_time_label_element();
     await expect(appointmentTimeElem).toBeVisible();
-    // this is for search appointment user story
-    // await leftPanelPage.click_booking_button();
-    // const patientLabelElement = await appointmentSearchPage.patient_label_element_contains(patientLastName);
-    // await expect(patientLabelElement).toBeVisible();
   });
 });
 

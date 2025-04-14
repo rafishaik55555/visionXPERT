@@ -23,11 +23,14 @@ export class PatientViewPage {
     element.click();
   }
 
-  async extract_text_from_patientName_link() {
+  async extract_text_from_patientName_link(): Promise<string> {
     const element = this.patientNameLink;
     await element.waitFor({ state: 'attached' });
     await element.waitFor({ state: 'visible' });
     const text = await element.textContent();
+    if (text === null) {
+      throw new Error('Patient name link text content is null');
+    }
     return text;
   }
 
