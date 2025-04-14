@@ -8,37 +8,35 @@ export class LeftPanelPage {
   private readonly report_button: Locator;
   private readonly booking_button: Locator;
 
-
   constructor(page: Page) {
     this.page = page;
     this.patient_button = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Patient")]');
     this.recall_button = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Recall")]');
     this.report_button = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Reports")]');
     this.booking_button = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Booking")]');
-
   }
 
-  async click_patient_button(): Promise<Locator> {
+  async click_patient_button(): Promise<void> {
     const patientSearchPage = new PatientSearchPage(this.page);
     const element = this.patient_button;
+
     await element.click();
     await patientSearchPage.patientName_link.waitFor({ state: 'attached' });
     await patientSearchPage.patientName_link.waitFor({ state: 'visible' });
-    return element;
   }
-  async click_recall_button(): Promise<Locator> {
+
+  async click_recall_button(): Promise<void> {
     const element = this.recall_button;
     await element.click();
-    return element;
   }
-  async click_report_button(): Promise<Locator> {
+
+  async click_report_button(): Promise<void> {
     const element = this.report_button;
     await element.click();
-    return element;
   }
-  async click_booking_button(): Promise<Locator> {
+
+  async click_booking_button(): Promise<void> {
     const element = this.booking_button;
     element.click();
-    return element;
   }
 }

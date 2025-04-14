@@ -19,30 +19,34 @@ export class HeaderPage {
     this.searchPatient_textBox = page.locator('//input[@placeholder="Insert patient name"]');
   }
 
-  async click_userIcon_dropDown(): Promise<Locator> {
+  async click_userIcon_dropDown(): Promise<void> {
     const element = this.userIcon_dropDown;
     await element.click();
-    return element;
   }
-  async click_userIconMessage_link(): Promise<Locator> {
+
+  async click_userIconMessage_link(): Promise<void> {
     const element = this.userIconMessage_link;
     await element.click();
-    return element;
   }
-  async click_location_link(): Promise<Locator> {
+
+  async get_userIconUsername_label(): Promise<string> {
+    const element = this.userIconUsername_label;
+    return await element.innerText();
+  }
+
+  async click_location_link(): Promise<void> {
     const element = this.location_link;
     await element.click();
-    return element;
   }
-  async input_searchPatient_textBox(string:string): Promise<Locator> {
+
+  async input_searchPatient_textBox(string: string): Promise<void> {
     const element = this.searchPatient_textBox;
     await element.fill(string);
     await element.press('Enter');
-    return element;
   }
-  async click_searchPatient_link(): Promise<Locator> {
+
+  async click_searchPatient_link(): Promise<void> {
     const element = this.searchPatient_link;
     await element.click();
-    return element;
   }
 }

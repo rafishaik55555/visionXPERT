@@ -27,56 +27,43 @@ test.describe('GEM-T42625', { tag: '@smoke' }, () => {
     await loginPage.navigate();
     await loginPage.login();
 
-    await leftPanelPage.patient_button.click();
-    await patientSearchPage.patientName_link.waitFor({ state: 'attached' });
-    await patientSearchPage.patientName_link.waitFor({ state: 'visible' });
-    await headerPage.searchPatient_link.click();
-    await headerPage.searchPatient_textBox.fill('test');
-    await headerPage.searchPatient_textBox.press('Enter');
-    await patientSearchPage.newPatient_button.click();
+    await leftPanelPage.click_patient_button();
+    await headerPage.click_searchPatient_link();
+    await headerPage.input_searchPatient_textBox('test');
+    await patientSearchPage.click_newPatient_button();
     // filling the patient details
-    await patientModalPage.firstname_field.fill(patientFirstName);
-    await patientModalPage.lastname_field.fill(patientLastNme);
-    await patientModalPage.dob_field.fill(patientDob);
-    await patientModalPage.sex_cmb.click();
-    await patientModalPage.sex_dropDown.click();
-    await patientModalPage.address_add_button.click();
-    await patientModalPage.address1_field.fill(patientAddress);
-    await patientModalPage.city_field.fill(patientCity);
-    await patientModalPage.zip_field.fill(patientZipCode);
-    await patientModalPage.state_cmb.click();
-    await patientModalPage.state_dropDown.click();
-    await patientModalPage.emergency_contact_first_name_field.fill(emergencyContactName);
-    await patientModalPage.relation_cmb.click();
-    await patientModalPage.relation_dropDown.click();
-    await patientModalPage.emergency_contact_phone_field.fill(emergencyContactNumber);
-    await patientModalPage.save_button.click();
+    await patientModalPage.input_firstName_field(patientFirstName);
+    await patientModalPage.input_lastName_field(patientLastNme);
+    await patientModalPage.input_dob_field(patientDob);
+    await patientModalPage.select_sex_dropDown();
+    await patientModalPage.click_address_add_button();
+    await patientModalPage.input_address1_field(patientAddress);
+    await patientModalPage.input_city_field(patientCity);
+    await patientModalPage.input_zip_field(patientZipCode);
+    await patientModalPage.select_state_dropDown();
+    await patientModalPage.input_emergency_contact_first_name_field(emergencyContactName);
+    await patientModalPage.select_relation_dropDown();
+    await patientModalPage.input_emergency_contact_phone_field(emergencyContactNumber);
+    await patientModalPage.click_save_button();
     // validate if the patient is created
-    await patientViewPage.patientName_link.waitFor({ state: 'attached' });
-    await patientViewPage.patientName_link.waitFor({ state: 'visible' });
-    const extractedPatientFN = await patientViewPage.patientName_link.textContent();
+    const extractedPatientFN = await patientViewPage.extract_text_from_patientName_link();
     expect(extractedPatientFN).toContain(patientFirstName);
     // update the patient details including insurance
-    await headerPage.searchPatient_link.click();
-    await headerPage.searchPatient_textBox.fill(patientLastNme);
-    await headerPage.searchPatient_textBox.press('Enter');
+    await headerPage.click_searchPatient_link();
+    await headerPage.input_searchPatient_textBox(patientLastNme);
     await patientSearchPage.click_patientName_link_contains(patientLastNme);
-    await patientViewPage.patientName_link.click();
-    await patientModalPage.firstname_field.fill(updatedPatientFirstName);
-    await patientModalPage.lastname_field.fill(updatedPatientLastName);
-    await patientModalPage.insurance_add_button.click();
-    await patientModalPage.carrier_cmb.click();
-    await patientModalPage.carrier_dropDown.click();
-    await patientModalPage.insuranceId_field.fill('123456789');
-    await patientModalPage.insurancePartyContact_cmb.click();
-    await patientModalPage.insurancePartyContact_options_dropDown.click();
-    await patientModalPage.edit_button.click();
+    await patientViewPage.click_patientName_link();
+    await patientModalPage.input_firstName_field(updatedPatientFirstName);
+    await patientModalPage.input_lastName_field(updatedPatientLastName);
+    await patientModalPage.click_add_insurance_button();
+    await patientModalPage.select_carrier_dropDown();
+    await patientModalPage.input_insuranceId_field('123456789');
+    await patientModalPage.select_insurancePartyContact_dropDown();
+    await patientModalPage.click_edit_button();
     await page.reload();
     // validate if the patient is updated
-    await patientViewPage.patientName_link.waitFor({ state: 'attached' });
-    await patientViewPage.patientName_link.waitFor({ state: 'visible' });
-    const extractedUpdatedPatientFN = await patientViewPage.patientName_link.textContent();
-    await patientViewPage.patientName_link.click();
+    const extractedUpdatedPatientFN = await patientViewPage.extract_text_from_patientName_link();
+    await patientViewPage.click_patientName_link();
 
     expect(extractedUpdatedPatientFN).toContain(updatedPatientFirstName);
   });
@@ -92,14 +79,13 @@ test.describe('GEM-T42638', { tag: '@smoke' }, () => {
     }) => {
     await loginPage.navigate();
     await loginPage.login();
-    await leftPanelPage.report_button.click();
-    await reportPage.mfe_checkbox.click();
-    await reportPage.transactions_tab.click();
-    await reportPage.patient_statement_summary_link.click();
-    await transactionsModalPage.location_cmb.click();
-    await transactionsModalPage.location_dropdown.click();
-    await transactionsModalPage.location_dropdown.press('Escape');
-    await transactionsModalPage.search_button.click();
+    await leftPanelPage.click_report_button();
+    await reportPage.click_mfe_checkbox();
+    await reportPage.click_transactions_tab();
+    await reportPage.patient_statement_summary_link_click();
+    await transactionsModalPage.select_location_dropDown();
+    await transactionsModalPage.key_press_location_dropDown('Escape');
+    await transactionsModalPage.search_button_click();
 
     const filePath = await transactionsModalPage.get_downloaded_file_path();
     const fileStats = await fs.promises.stat(filePath);

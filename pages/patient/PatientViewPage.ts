@@ -14,24 +14,32 @@ export class PatientViewPage {
   }
 
   async appointment_date_and_time_label_element(): Promise<Locator> {
-    const locator = this.page.locator('//p[@data-testid="appointment-date-text"]').first();
-    return locator;
+    const element = this.page.locator('//p[@data-testid="appointment-date-text"]').first();
+    return element;
   }
 
   async click_patientName_link(): Promise<void> {
-    const locator = this.patientName_link;
-    await locator.click();
+    const element = this.patientName_link;
+    await element.click();
+  }
+
+  async extract_text_from_patientName_link() {
+    const element = this.patientName_link;
+    await element.waitFor({ state: 'attached' });
+    await element.waitFor({ state: 'visible' });
+    const text = await element.textContent();
+    return text;
   }
 
   async click_invoice_button(): Promise<void> {
-    const locator = this.invoice_button;
-    await locator.click();
+    const element = this.invoice_button;
+    await element.click();
   }
 
   async click_appointment_plusIcon_button(): Promise<void> {
-    const locator = this.appointment_plusIcon_button;
-    await locator.waitFor({ state: 'attached' });
-    await locator.waitFor({ state: 'visible' });
-    await locator.click();
+    const element = this.appointment_plusIcon_button;
+    await element.waitFor({ state: 'attached' });
+    await element.waitFor({ state: 'visible' });
+    await element.click();
   }
 }
