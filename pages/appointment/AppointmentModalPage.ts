@@ -44,6 +44,7 @@ export class AppointmentModalPage {
 
   async click_next_button(): Promise<void> {
     await this.next_button.isEnabled();
+    //js click
     await this.page.evaluate(() => {
       const xpath = '//heading3[text()="Appointment Details"]/ancestor::div[contains(@class,"lux-modal-content")]//button[text()="Next"]';
       const element = document.evaluate(

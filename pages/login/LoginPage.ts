@@ -55,6 +55,15 @@ export class LoginPage {
     const element = this.signInButton;
     await element.click();
   }
+
+  async extract_text_in_signIn_button(): Promise<String> {
+    const element = this.signInButton;
+    const text = await element.textContent();
+    if (text === null) {
+      throw new Error('Logout button text content is null');
+    }
+    return text;
+  }
   // Get error message after failed login attempt
   async getErrorMessage() {
     const element = this.errorMessage;

@@ -25,8 +25,8 @@ export class LeftPanelPage {
     const element = this.patientButton;
 
     await element.click();
-    await patientSearchPage.patientName_link.waitFor({ state: 'attached' });
-    await patientSearchPage.patientName_link.waitFor({ state: 'visible' });
+    await patientSearchPage.patientNameLink.waitFor({ state: 'attached' });
+    await patientSearchPage.patientNameLink.waitFor({ state: 'visible' });
   }
 
   async click_recall_button(): Promise<void> {
@@ -51,7 +51,24 @@ export class LeftPanelPage {
 
   async click_logout_button(): Promise<void> {
     const element = this.logoutButton;
-    await element.click();
+    await element.waitFor({ state: 'attached' });
+    await element.waitFor({ state: 'visible' });
+    await element.scrollIntoViewIfNeeded();
+    //js click
+    await this.page.evaluate(() => {
+      const xpath = '//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Log Out")]';
+      const element = document.evaluate(
+        xpath,
+        document,
+        null,
+        XPathResult.FIRST_ORDERED_NODE_TYPE,
+        null
+      ).singleNodeValue as HTMLElement | null;
+      if (element) {
+        element.click();
+      } else {
+        throw new Error('Next button not found');
+      }
+    });
   }
-
 }
