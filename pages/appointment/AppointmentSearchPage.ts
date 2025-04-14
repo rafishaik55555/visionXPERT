@@ -1,7 +1,7 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class AppointmentSearchPage {
-  readonly page: Page;
+  private readonly page: Page;
 
   // create and edit page object
   constructor(page: Page) {
@@ -9,7 +9,7 @@ export class AppointmentSearchPage {
   }
 
   async patient_label_element_contains(patientLastname: string): Promise<Locator> {
-    const locator = this.page.locator(`//span[text()="'${patientLastname}'"]`);
-    return locator;
+    const element = this.page.locator(`//span[text()="'${patientLastname}'"]`);
+    return element;
   }
 }

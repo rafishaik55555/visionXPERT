@@ -82,10 +82,10 @@ test.describe('GEM-T42638', { tag: '@smoke' }, () => {
     await leftPanelPage.click_report_button();
     await reportPage.click_mfe_checkbox();
     await reportPage.click_transactions_tab();
-    await reportPage.patient_statement_summary_link_click();
+    await reportPage.click_patient_statement_summary_link();
     await transactionsModalPage.select_location_dropDown();
     await transactionsModalPage.key_press_location_dropDown('Escape');
-    await transactionsModalPage.search_button_click();
+    await transactionsModalPage.click_search_button();
 
     const filePath = await transactionsModalPage.get_downloaded_file_path();
     const fileStats = await fs.promises.stat(filePath);

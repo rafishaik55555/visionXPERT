@@ -22,6 +22,11 @@ import { FrameOnlyOrder } from '@pages/order/FrameOnly';
 import { StandardContactsOrder } from '@pages/order/StandardContacts';
 import { AppointmentModalPage } from '@pages/appointment/AppointmentModalPage';
 import { AppointmentSearchPage } from '@pages/appointment/AppointmentSearchPage';
+import { SettingsPage } from '@pages/settings/SettingsPage';
+import { SettingsLocationSearchPage } from '@pages/settings/setup/SettingsLocationSearchPage';
+import { SettingsOrganizationSearchPage } from '@pages/settings/setup/SettingsOrganizationSearchPage';
+import {SettingsUserManagementSearchPage} from '@pages/settings/setup/SettingsUserManagementSearchPage';
+
 const pomFixtures = base.extend<PomType>({
 
   loginPage: async ({ page }, use) => {
@@ -93,6 +98,22 @@ const pomFixtures = base.extend<PomType>({
 
   appointmentSearchPage: async ({ page }, use) => {
     await use(new AppointmentSearchPage(page));
+  },
+
+  settingsPage: async ({ page }, use) => {
+    await use(new SettingsPage(page));
+  },
+
+  settingsLocationSearchPage: async ({ page }, use) => {
+    await use(new SettingsLocationSearchPage(page));
+  },
+
+  settingsOrganizationSearchPage: async ({ page }, use) => {
+    await use(new SettingsOrganizationSearchPage(page));
+  },
+
+  settingsUserManagementSearchPage: async ({ page }, use) => {
+    await use(new SettingsUserManagementSearchPage(page));
   }
 });
 

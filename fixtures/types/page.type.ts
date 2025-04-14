@@ -15,6 +15,10 @@ import { StandardContactsOrder } from '@pages/order/StandardContacts';
 import { FrameOnlyOrder } from '@pages/order/FrameOnly';
 import { AppointmentModalPage } from '@pages/appointment/AppointmentModalPage';
 import { AppointmentSearchPage } from '@pages/appointment/AppointmentSearchPage';
+import { SettingsPage } from '@pages/settings/SettingsPage';
+import { SettingsLocationSearchPage } from '@pages/settings/setup/SettingsLocationSearchPage';
+import { SettingsOrganizationSearchPage } from '@pages/settings/setup/SettingsOrganizationSearchPage';
+import { SettingsUserManagementSearchPage } from '@pages/settings/setup/SettingsUserManagementSearchPage';
 
 export interface PageFixtures {
   // patient POM
@@ -51,6 +55,13 @@ export interface PageFixtures {
   // appointment POM
   appointmentModalPage: AppointmentModalPage;
   appointmentSearchPage: AppointmentSearchPage;
+
+  //settings pom
+  settingsPage: SettingsPage;
+  //settings > setup
+  settingsLocationSearchPage: SettingsLocationSearchPage;
+  settingsOrganizationSearchPage: SettingsOrganizationSearchPage;
+  settingsUserManagementSearchPage: SettingsUserManagementSearchPage; // TODO: Update this to the correct page object when implemented
 }
 
 export interface PomType extends PageFixtures {}

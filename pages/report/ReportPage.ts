@@ -2,29 +2,29 @@ import { type Locator, type Page } from '@playwright/test';
 
 export class ReportPage {
   private readonly page: Page;
-  private readonly transactions_tab: Locator;
-  private readonly mfe_checkbox: Locator;
-  private readonly patient_statement_summary_link: Locator;
+  private readonly transactionsTab: Locator;
+  private readonly mfeCheckbox: Locator;
+  private readonly patientStatementSummaryLink: Locator;
 
   constructor(page: Page) {
     this.page = page;
-    this.transactions_tab = page.locator('//button[text()="Transactions"]');
-    this.mfe_checkbox = page.locator('input.css-1m9pwf3');
-    this.patient_statement_summary_link = page.locator('//a[text()="Patient Statement - Summary"]');
+    this.transactionsTab = page.locator('//button[text()="Transactions"]');
+    this.mfeCheckbox = page.locator('input.css-1m9pwf3');
+    this.patientStatementSummaryLink = page.locator('//a[text()="Patient Statement - Summary"]');
   }
 
   async click_mfe_checkbox(): Promise<void> {
-    const element = this.mfe_checkbox;
+    const element = this.mfeCheckbox;
     await element.click();
   }
 
   async click_transactions_tab(): Promise<void> {
-    const element = this.transactions_tab;
+    const element = this.transactionsTab;
     await element.click();
   }
 
-  async patient_statement_summary_link_click(): Promise<void> {
-    const element = this.patient_statement_summary_link;
+  async click_patient_statement_summary_link(): Promise<void> {
+    const element = this.patientStatementSummaryLink;
     await element.click();
   }
 }
