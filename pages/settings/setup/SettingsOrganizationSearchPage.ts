@@ -1,12 +1,10 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class SettingsOrganizationSearchPage {
-  private readonly page: Page;
   private readonly legalNameList: Locator;
 
   // create and edit page object
   constructor(page: Page) {
-    this.page = page;
     this.legalNameList = page.locator('//div[@col-id="name"]/span');
   }
 

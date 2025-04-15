@@ -9,13 +9,14 @@ export class SettingsUserManagementSearchPage {
     this.page = page;
     this.searchUserField = page.locator('//input[@placeholder="Search User"]');
   }
+
   async fill_up_searchUserField(firstName: string): Promise<void> {
     const element = this.searchUserField;
     await element.fill(firstName);
     await element.press('Enter');
   }
 
-  async click_userPencil_icon_contains(firstName : string): Promise<object> {
+  async click_userPencil_icon_contains(firstName: string): Promise<object> {
     const element = this.page.locator(`//div[@col-id="name"]/span[contains(text(),'${firstName}')]/parent::div/following-sibling::div[@col-id="actions"]/button[@icon="EditIcon"]`);
 
     const [response] = await Promise.all([

@@ -52,7 +52,7 @@ export class LeftPanelPage {
     await element.waitFor({ state: 'attached' });
     await element.waitFor({ state: 'visible' });
     await element.scrollIntoViewIfNeeded();
-    //js click
+    // js click
     await this.page.evaluate(() => {
       const xpath = '//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Log Out")]';
       const element = document.evaluate(

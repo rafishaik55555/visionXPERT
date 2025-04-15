@@ -38,4 +38,3 @@ test.describe('GEM-T44155', { tag: '@smoke' }, () => {
     await expect(appointmentTimeElem).toBeVisible();
   });
 });
-

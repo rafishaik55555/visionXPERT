@@ -58,9 +58,9 @@ export interface PageFixtures {
   appointmentModalPage: AppointmentModalPage;
   appointmentSearchPage: AppointmentSearchPage;
 
-  //settings pom
+  // settings pom
   settingsPage: SettingsPage;
-  //settings > setup
+  // settings > setup
   settingsLocationSearchPage: SettingsLocationSearchPage;
   settingsOrganizationSearchPage: SettingsOrganizationSearchPage;
   settingsUserManagementSearchPage: SettingsUserManagementSearchPage; // TODO: Update this to the correct page object when implemented

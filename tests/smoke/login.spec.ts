@@ -21,10 +21,10 @@ test.describe('GEM-T44890', { tag: '@smoke' }, () => {
       headerPage,
       page
     }) => {
-      await loginPage.navigate();
-      await loginPage.login();
-      const userFullName = await headerPage.get_userIconUsername_label();
-      expect(userFullName).toContain('GeminiSITUser1'); //temporary hardcoded user firstname
-      await expect(page).toHaveURL(/dashboard/);
+    await loginPage.navigate();
+    await loginPage.login();
+    const userFullName = await headerPage.get_userIconUsername_label();
+    expect(userFullName).toContain('GeminiSITUser1'); // temporary hardcoded user firstname
+    await expect(page).toHaveURL(/dashboard/);
   });
 });

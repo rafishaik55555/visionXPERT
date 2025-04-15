@@ -125,11 +125,10 @@ export const helperFixtures = base.extend<TestDataType>({
   patientApiHelper: async ({ request }, use) => {
     await use(new PatientApiHelper(request));
   },
-   randomDataGenerator: async ({}, use) => {
+  randomDataGenerator: async ({}, use) => {
     const dataGenerator = new RandomDataGenerator();
     await use(dataGenerator);
   }
 });
-
 
 export const test = mergeTests(pageFixtures, helperFixtures);

@@ -15,6 +15,7 @@ export class SettingsPage {
     this.locationTab = page.locator('//button/span[text()="Location"]');
     this.userManagementTab = page.locator('//button/span[text()="User Management"]');
   }
+
   async click_setup_menu(): Promise<void> {
     const element = this.setupMenu;
     await element.click();

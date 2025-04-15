@@ -8,7 +8,6 @@ export class PatientAdvanceSearchPage {
   private readonly searchButton: Locator;
   private readonly patientNameLink: Locator;
 
-
   constructor(private page: Page) {
     this.firstNameTextBox = page.locator(`//div[@aria-label="First Name"]//input[@name="firstname"]`);
     this.lastNameTextBox = page.locator(`//div[@aria-label="Last Name"]//input[@name='lastname']`);
@@ -22,25 +21,29 @@ export class PatientAdvanceSearchPage {
     const element = this.searchButton;
     await element.click();
   }
+
   async enter_first_name_textBox(firstName: string): Promise<void> {
     const element = this.firstNameTextBox;
     await element.fill(firstName);
   }
+
   async enter_last_name_textBox(lastName: string): Promise<void> {
     const element = this.lastNameTextBox;
     await element.fill(lastName);
   }
+
   async enter_city_textBox(city: string): Promise<void> {
     const element = this.cityTextBox;
     await element.fill(city);
   }
+
   async enter_dob_textBox(dob: string): Promise<void> {
     const element = this.dobTextBox;
     await element.fill(dob);
   }
+
   async click_patientName_link_contains(patientLastName: string): Promise<void> {
     const element = this.page.locator(`//heading3[text()='Patient Search']/parent::div//span[contains(text(),'${patientLastName}')]`);
     await element.click();
   }
-
 }

@@ -107,7 +107,6 @@ test.describe('GEM-T44893', { tag: '@smoke' }, () => {
     }) => {
     const patientId = await patientApiHelper.createPatient();
     const patientDetailsObj = await patientApiHelper.retrievePatientDetails(patientId);
-    console.log(JSON.stringify(patientDetailsObj, null, 2)); // Beautify the object
     const patientFirstName = await patientDetailsObj.firstName;
     const patientLastName = await patientDetailsObj.lastName;
 

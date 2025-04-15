@@ -5,7 +5,7 @@ test.describe('GEM-T44881', { tag: '@smoke' }, () => {
     loginPage,
     leftPanelPage,
     page
-    }) => {
+  }) => {
     await loginPage.navigate();
     await loginPage.login();
     await leftPanelPage.click_logout_button();

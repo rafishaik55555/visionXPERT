@@ -22,6 +22,7 @@ export class LoginPage {
   async navigate() {
     await this.page.goto(`${CONFIG.BASE_URL}/`);
   }
+
   // Perform login using credentials from environment variables
   async login(username = CONFIG.ADMIN_USER, password = CONFIG.ADMIN_PASS) {
     await this.userNameTextBox.fill(username);
@@ -56,7 +57,7 @@ export class LoginPage {
     await element.click();
   }
 
-  async extract_text_in_signIn_button(): Promise<String> {
+  async extract_text_in_signIn_button(): Promise<string> {
     const element = this.signInButton;
     const text = await element.textContent();
     if (text === null) {
@@ -64,10 +65,10 @@ export class LoginPage {
     }
     return text;
   }
+
   // Get error message after failed login attempt
   async getErrorMessage() {
     const element = this.errorMessage;
     return element.textContent();
   }
-
 }
