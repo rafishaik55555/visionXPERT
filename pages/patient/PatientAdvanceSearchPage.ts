@@ -6,15 +6,15 @@ export class PatientAdvanceSearchPage {
   private readonly cityTextBox: Locator;
   private readonly dobTextBox: Locator;
   private readonly searchButton: Locator;
-  private readonly patientNameLink: Locator;
+  private readonly advanceSearchLink: Locator;
 
   constructor(private page: Page) {
     this.firstNameTextBox = page.locator(`//div[@aria-label="First Name"]//input[@name="firstname"]`);
     this.lastNameTextBox = page.locator(`//div[@aria-label="Last Name"]//input[@name='lastname']`);
     this.cityTextBox = page.locator(`//div[@aria-label="City"]//input[@name='city']`);
     this.dobTextBox = page.locator(`//input[@aria-labelledby="dateOfBirth"]`);
-    this.searchButton = page.locator(`//button/span[text()='Search']`);
-    this.patientNameLink = page.locator(`//div[@aria-label="Patient Name"]//a`);
+    this.searchButton = page.locator(`//button[text()='Search']`);
+    this.advanceSearchLink = page.locator(`//heading3[text()="Patient Search"]/parent::div//button[text()="Advanced Search"]`);
   }
 
   async click_search_button(): Promise<void> {
@@ -44,6 +44,11 @@ export class PatientAdvanceSearchPage {
 
   async click_patientName_link_contains(patientLastName: string): Promise<void> {
     const element = this.page.locator(`//heading3[text()='Patient Search']/parent::div//span[contains(text(),'${patientLastName}')]`);
+    await element.click();
+  }
+
+  async click_advance_search_link(): Promise<void> {
+    const element = this.advanceSearchLink;
     await element.click();
   }
 }
