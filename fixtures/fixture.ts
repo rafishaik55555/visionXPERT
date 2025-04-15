@@ -19,12 +19,13 @@ import { EyeglassesOrder } from '@pages/order/Eyeglasses';
 import { FrameOnlyOrder } from '@pages/order/FrameOnly';
 import { StandardContactsOrder } from '@pages/order/StandardContacts';
 import { AppointmentModalPage } from '@pages/appointment/AppointmentModalPage';
-import { AppointmentSearchPage } from '@pages/appointment/AppointmentSearchPage';
+import { AppointmentSearchPage } from '@pages/appointment/appointment-search-page/AppointmentSearchPage';
 import { SettingsPage } from '@pages/settings/SettingsPage';
 import { SettingsOrganizationSearchPage } from '@pages/settings/setup/SettingsOrganizationSearchPage';
 import { SettingsUserManagementSearchPage } from '@pages/settings/setup/SettingsUserManagementSearchPage';
 import { RandomDataGenerator } from '@helpers/random-data-generator/RandomDataGenerator';
 import { PatientAdvanceSearchPage } from '@pages/patient/PatientAdvanceSearchPage';
+import { FilterByPatientPage } from '@pages/appointment/appointment-search-page/modal/FilterByPatientPage';
 
 const pageFixtures = base.extend<PageType>({
 
@@ -113,6 +114,10 @@ const pageFixtures = base.extend<PageType>({
 
   patientAdvanceSearchPage: async ({ page }, use) => {
     await use(new PatientAdvanceSearchPage(page));
+  },
+
+  filterByPatientPage: async ({ page }, use) => {
+    await use(new FilterByPatientPage(page));
   }
 });
 

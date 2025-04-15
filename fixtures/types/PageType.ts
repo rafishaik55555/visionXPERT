@@ -14,12 +14,12 @@ import { EyeglassesOrder } from '@pages/order/Eyeglasses';
 import { StandardContactsOrder } from '@pages/order/StandardContacts';
 import { FrameOnlyOrder } from '@pages/order/FrameOnly';
 import { AppointmentModalPage } from '@pages/appointment/AppointmentModalPage';
-import { AppointmentSearchPage } from '@pages/appointment/AppointmentSearchPage';
+import { AppointmentSearchPage } from '@pages/appointment/appointment-search-page/AppointmentSearchPage';
 import { SettingsPage } from '@pages/settings/SettingsPage';
-import { SettingsLocationSearchPage } from '@pages/settings/setup/SettingsLocationSearchPage';
 import { SettingsOrganizationSearchPage } from '@pages/settings/setup/SettingsOrganizationSearchPage';
 import { SettingsUserManagementSearchPage } from '@pages/settings/setup/SettingsUserManagementSearchPage';
 import { PatientAdvanceSearchPage } from '@pages/patient/PatientAdvanceSearchPage';
+import { FilterByPatientPage } from '@pages/appointment/appointment-search-page/modal/FilterByPatientPage';
 
 export interface PageFixtures {
   // patient POM
@@ -57,13 +57,13 @@ export interface PageFixtures {
   // appointment POM
   appointmentModalPage: AppointmentModalPage;
   appointmentSearchPage: AppointmentSearchPage;
+  filterByPatientPage: FilterByPatientPage;
 
   // settings pom
   settingsPage: SettingsPage;
   // settings > setup
-  settingsLocationSearchPage: SettingsLocationSearchPage;
   settingsOrganizationSearchPage: SettingsOrganizationSearchPage;
-  settingsUserManagementSearchPage: SettingsUserManagementSearchPage; // TODO: Update this to the correct page object when implemented
+  settingsUserManagementSearchPage: SettingsUserManagementSearchPage;
 }
 
 export interface PageType extends PageFixtures {}

@@ -107,7 +107,7 @@ export class AppointmentModalPage {
   }
 
   async click_appointmentTime_dropDown_contains(appointmentTime: string): Promise<void> {
-    const locator = this.page.locator(`//div[@class="css-k2idtr"]/span[text()="${appointmentTime}"]`);
-    await locator.click();
+    const element = this.page.locator(`//div[@class="css-k2idtr"]/span[text()="${appointmentTime}"]`);
+    await element.click();
   }
 }
