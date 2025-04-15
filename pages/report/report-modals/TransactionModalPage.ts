@@ -2,14 +2,12 @@ import { type Locator, type Page } from '@playwright/test';
 import * as path from 'path';
 
 export class TransactionsModalPage {
-  private readonly page: Page;
   private readonly locationField: Locator;
   private readonly locationDropdown: Locator;
   private readonly searchButton: Locator;
   private readonly downloadButton: Locator;
 
-  constructor(page: Page) {
-    this.page = page;
+  constructor(private page: Page) {
     this.locationField = page.locator('//div[@aria-labelledby="Location"]');
     this.locationDropdown = page.locator('//ul[@aria-labelledby="Location"]').first();
     this.searchButton = page.locator('//button[text()="Search"]');

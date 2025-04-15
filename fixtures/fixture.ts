@@ -1,8 +1,6 @@
 import { test as base, mergeTests } from '@playwright/test';
-import { PomType } from '@fixtures/types/page.type';
-import { ApiType } from '@fixtures/types/api.type';
-// data generator
-import { DataGenerator } from '@helpers/data-generator/DataGenerator';
+import { PageType } from '@fixtures/types/PageType';
+import { TestDataType } from '@fixtures/types/TestDataType';
 // pom
 import { LoginPage } from '@pages/login/LoginPage';
 import { HeaderPage } from '@pages/common/HeaderPage';
@@ -25,9 +23,11 @@ import { AppointmentSearchPage } from '@pages/appointment/AppointmentSearchPage'
 import { SettingsPage } from '@pages/settings/SettingsPage';
 import { SettingsLocationSearchPage } from '@pages/settings/setup/SettingsLocationSearchPage';
 import { SettingsOrganizationSearchPage } from '@pages/settings/setup/SettingsOrganizationSearchPage';
-import {SettingsUserManagementSearchPage} from '@pages/settings/setup/SettingsUserManagementSearchPage';
+import { SettingsUserManagementSearchPage } from '@pages/settings/setup/SettingsUserManagementSearchPage';
+import { RandomDataGenerator } from '@helpers/random-data-generator/RandomDataGenerator';
+import { PatientAdvanceSearchPage } from '@pages/patient/PatientAdvanceSearchPage';
 
-const pomFixtures = base.extend<PomType>({
+const pageFixtures = base.extend<PageType>({
 
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
@@ -114,22 +114,22 @@ const pomFixtures = base.extend<PomType>({
 
   settingsUserManagementSearchPage: async ({ page }, use) => {
     await use(new SettingsUserManagementSearchPage(page));
+  },
+  patientAdvanceSearchPage: async ({ page }, use) => {
+    await use(new PatientAdvanceSearchPage(page));
   }
 });
 
-export const helperFixtures = base.extend<ApiType>({
+// fixtures for test data
+export const helperFixtures = base.extend<TestDataType>({
   patientApiHelper: async ({ request }, use) => {
     await use(new PatientApiHelper(request));
+  },
+   randomDataGenerator: async ({}, use) => {
+    const dataGenerator = new RandomDataGenerator();
+    await use(dataGenerator);
   }
 });
 
-export const dataGeneratorFixtures = base.extend<{
-  dataGenerator: DataGenerator;
-}>({
-  dataGenerator: async ({}, use) => {
-    const generator = new DataGenerator();
-    await use(generator);
-  }
-});
 
-export const test = mergeTests(pomFixtures, helperFixtures, dataGeneratorFixtures);
+export const test = mergeTests(pageFixtures, helperFixtures);

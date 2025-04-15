@@ -19,6 +19,7 @@ import { SettingsPage } from '@pages/settings/SettingsPage';
 import { SettingsLocationSearchPage } from '@pages/settings/setup/SettingsLocationSearchPage';
 import { SettingsOrganizationSearchPage } from '@pages/settings/setup/SettingsOrganizationSearchPage';
 import { SettingsUserManagementSearchPage } from '@pages/settings/setup/SettingsUserManagementSearchPage';
+import { PatientAdvanceSearchPage } from '@pages/patient/PatientAdvanceSearchPage';
 
 export interface PageFixtures {
   // patient POM
@@ -26,6 +27,7 @@ export interface PageFixtures {
   patientSearchPage: PatientSearchPage;
   patientViewPage: PatientViewPage;
   patientSearchModal: PatientSearchModal;
+  patientAdvanceSearchPage: PatientAdvanceSearchPage;
 
   // common POM
   headerPage: HeaderPage;
@@ -64,4 +66,4 @@ export interface PageFixtures {
   settingsUserManagementSearchPage: SettingsUserManagementSearchPage; // TODO: Update this to the correct page object when implemented
 }
 
-export interface PomType extends PageFixtures {}
+export interface PageType extends PageFixtures {}

@@ -1,12 +1,10 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class PatientSearchPage {
-  private readonly page: Page;
   private readonly newPatientButton: Locator;
   public readonly patientNameLink: Locator;
 
-  constructor(page: Page) {
-    this.page = page;
+  constructor(private page: Page) {
     this.newPatientButton = page.locator('//button[text()="New Patient"]');
     this.patientNameLink = page.locator('//span[contains(@class,"css-e3adjf")]').first();
   }

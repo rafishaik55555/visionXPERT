@@ -2,7 +2,6 @@ import { type Locator, type Page } from '@playwright/test';
 import { PatientSearchPage } from '@pages/patient/PatientSearchPage';
 
 export class LeftPanelPage {
-  private readonly page: Page;
   private readonly patientButton: Locator;
   private readonly recallButton: Locator;
   private readonly reportButton: Locator;
@@ -10,8 +9,7 @@ export class LeftPanelPage {
   private readonly settingsButton: Locator;
   private readonly logoutButton: Locator;
 
-  constructor(page: Page) {
-    this.page = page;
+  constructor(private page: Page) {
     this.patientButton = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Patient")]');
     this.recallButton = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Recall")]');
     this.reportButton = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Reports")]');

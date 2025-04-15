@@ -1,13 +1,11 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class PatientViewPage {
-  private readonly page: Page;
   private readonly patientNameLink: Locator;
   private readonly invoiceButton: Locator;
   private readonly appointmentPlusIconButton: Locator;
 
-  constructor(page: Page) {
-    this.page = page;
+  constructor(private page: Page) {
     this.patientNameLink = page.locator('//h2[contains(@class, "css-1losl1b")]');
     this.invoiceButton = page.locator('//h3[contains(@class, "css-1smjy7h")][text()="Invoice"]');
     this.appointmentPlusIconButton = page.locator('//heading2[text()="Appointments"]/parent::div//button[@icon="PlusIcon"]');

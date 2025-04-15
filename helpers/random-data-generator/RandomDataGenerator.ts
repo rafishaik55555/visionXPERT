@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker';
 
-export class DataGenerator {
+export class RandomDataGenerator {
   // Return 10 digit phone number with pattern ###-###-####
   generateHumanPhoneNumber = async () => {
     const phoneNo = faker.phone.number({ style: 'national' });

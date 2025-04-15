@@ -1,13 +1,11 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class ReportPage {
-  private readonly page: Page;
   private readonly transactionsTab: Locator;
   private readonly mfeCheckbox: Locator;
   private readonly patientStatementSummaryLink: Locator;
 
   constructor(page: Page) {
-    this.page = page;
     this.transactionsTab = page.locator('//button[text()="Transactions"]');
     this.mfeCheckbox = page.locator('input.css-1m9pwf3');
     this.patientStatementSummaryLink = page.locator('//a[text()="Patient Statement - Summary"]');

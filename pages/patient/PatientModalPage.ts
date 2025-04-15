@@ -1,7 +1,6 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class PatientModalPage {
-  private readonly page: Page;
   private readonly firstnameTextBox: Locator;
   private readonly lastnameTextBox: Locator;
   private readonly dobTextBox: Locator;
@@ -31,7 +30,6 @@ export class PatientModalPage {
 
   // create and edit page object
   constructor(page: Page) {
-    this.page = page;
     this.firstnameTextBox = page.locator('//div[@id="patient-information-section"]//input[@name="firstname"]');
     this.lastnameTextBox = page.locator('//div[@id="patient-information-section"]//input[@name="lastname"]');
     this.dobTextBox = page.locator('//div[@id="patient-information-section"]//input[@name="dateofbirth"]');
