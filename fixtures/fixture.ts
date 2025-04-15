@@ -104,10 +104,6 @@ const pageFixtures = base.extend<PageType>({
     await use(new SettingsPage(page));
   },
 
-  settingsLocationSearchPage: async ({ page }, use) => {
-    await use(new SettingsLocationSearchPage(page));
-  },
-
   settingsOrganizationSearchPage: async ({ page }, use) => {
     await use(new SettingsOrganizationSearchPage(page));
   },
@@ -115,6 +111,7 @@ const pageFixtures = base.extend<PageType>({
   settingsUserManagementSearchPage: async ({ page }, use) => {
     await use(new SettingsUserManagementSearchPage(page));
   },
+
   patientAdvanceSearchPage: async ({ page }, use) => {
     await use(new PatientAdvanceSearchPage(page));
   }
