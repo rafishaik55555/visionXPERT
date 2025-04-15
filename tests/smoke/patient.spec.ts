@@ -114,6 +114,7 @@ test.describe('GEM-T44893', { tag: '@smoke' }, () => {
     await loginPage.login();
 
     await leftPanelPage.click_patient_button();
+    await headerPage.click_searchPatient_link();
     await headerPage.input_searchPatient_textBox('test');
     await patientAdvanceSearchPage.enter_first_name_textBox(patientFirstName);
     await patientAdvanceSearchPage.enter_last_name_textBox(patientLastName);
