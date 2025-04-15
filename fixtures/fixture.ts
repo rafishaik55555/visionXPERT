@@ -21,7 +21,6 @@ import { StandardContactsOrder } from '@pages/order/StandardContacts';
 import { AppointmentModalPage } from '@pages/appointment/AppointmentModalPage';
 import { AppointmentSearchPage } from '@pages/appointment/AppointmentSearchPage';
 import { SettingsPage } from '@pages/settings/SettingsPage';
-import { SettingsLocationSearchPage } from '@pages/settings/setup/SettingsLocationSearchPage';
 import { SettingsOrganizationSearchPage } from '@pages/settings/setup/SettingsOrganizationSearchPage';
 import { SettingsUserManagementSearchPage } from '@pages/settings/setup/SettingsUserManagementSearchPage';
 import { RandomDataGenerator } from '@helpers/random-data-generator/RandomDataGenerator';
