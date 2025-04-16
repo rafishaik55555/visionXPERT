@@ -4,14 +4,14 @@ export class FilterByPatientPage {
   private readonly firstNameTextBox: Locator;
   private readonly lastNameTextBox: Locator;
   private readonly searchButton: Locator;
-  private readonly patientListChekbox: Locator;
+  private readonly patientListCheckbox: Locator;
   private readonly doneButton: Locator;
   // create and edit page object
   constructor(private page: Page) {
     this.firstNameTextBox = this.page.locator('//input[@id="name"]');
     this.lastNameTextBox = this.page.locator('//input[@id="surname"]');
     this.searchButton = this.page.locator('//heading3[text()="Filter by Patient"]/ancestor::div[contains(@class,"lux-modal-header")]/following-sibling::div//button[text()="Search"]');
-    this.patientListChekbox = this.page.locator('//heading3[text()="Filter by Patient"]/ancestor::div[contains(@class,"lux-modal-header")]/following-sibling::div//input[@type="checkbox"]');
+    this.patientListCheckbox = this.page.locator('//heading3[text()="Filter by Patient"]/ancestor::div[contains(@class,"lux-modal-header")]/following-sibling::div//input[@type="checkbox"]');
     this.doneButton = this.page.locator('//heading3[text()="Filter by Patient"]/ancestor::div[contains(@class,"lux-modal-header")]/following-sibling::div//button[text()="Done"]');
   }
 
@@ -34,7 +34,7 @@ export class FilterByPatientPage {
   }
 
   async click_patient_list_checkbox(): Promise<void> {
-    const element = this.patientListChekbox;
+    const element = this.patientListCheckbox;
     await element.click();
   }
 
