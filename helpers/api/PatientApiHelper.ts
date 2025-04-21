@@ -1,12 +1,12 @@
 import { APIRequestContext } from '@playwright/test';
 import { PatientData } from '@helpers/api/types/CreatePatientObj';
-import { DataGenerator } from '@helpers/data-generator/DataGenerator';
+import { RandomDataGenerator } from '@helpers/random-data-generator/RandomDataGenerator';
 
 export class PatientApiHelper {
   constructor(private request: APIRequestContext) {}
 
-  async createPatient() {
-    const dataGenerator = new DataGenerator();
+  async createPatient(): Promise<number> {
+    const randomDataGenerator = new RandomDataGenerator();
     // temporary hardcoded values for testing
     const baseUrl = 'https://pp1-gmnupr-api.visionx.solutions'; // process.env.baseURL;
     const orgId = '200547'; // process.env.OrgId;
@@ -80,14 +80,14 @@ export class PatientApiHelper {
       const postalCodeParam = postalCode;
 
       // Phone number
-      const phoneNumber = await dataGenerator.generateHumanPhoneNumber();
+      const phoneNumber = await randomDataGenerator.generateHumanPhoneNumber();
       const phoneParts = phoneNumber.split('-');
       const areaCode = phoneParts[0];
       const prefix = phoneParts[1];
       const number = phoneParts[2];
 
       // EmergencyNumber
-      const emergencyNum = await dataGenerator.generateHumanPhoneNumber();
+      const emergencyNum = await randomDataGenerator.generateHumanPhoneNumber();
       const emergencyParts = emergencyNum.split('-');
       const emergencyAreaCode = emergencyParts[0];
       const emergencyContactNumber = `${emergencyParts[1]}-${emergencyParts[2]}`;
@@ -100,12 +100,12 @@ export class PatientApiHelper {
       // Create patient request body
       const requestBody: PatientData = {
         currentLocationId: locationIdParam,
-        firstName: await dataGenerator.generateRandomFirstName(),
-        lastName: await dataGenerator.generateRandomLastNameWithUUID(),
+        firstName: await randomDataGenerator.generateRandomFirstName(),
+        lastName: await randomDataGenerator.generateRandomLastNameWithUUID(),
         gender: genderParam,
         birthDate: birthDateParam,
-        patientSince: await dataGenerator.generateIsoTimestampUtcNow(),
-        emergencyContactName: await dataGenerator.generateRandomFirstName(),
+        patientSince: await randomDataGenerator.generateIsoTimestampUtcNow(),
+        emergencyContactName: await randomDataGenerator.generateRandomFirstName(),
         emergencyContactRelation: 'Sibling',
         emergencyContactNumber: emergencyContactNumber,
         emergencyContactExtension: '',
@@ -114,8 +114,8 @@ export class PatientApiHelper {
           {
             contactAddressId: 0,
             addressType: 'Primary',
-            line1: await dataGenerator.generateRandomStreetAddress(),
-            line2: await dataGenerator.generateRandomStreetAddress(),
+            line1: await randomDataGenerator.generateRandomStreetAddress(),
+            line2: await randomDataGenerator.generateRandomStreetAddress(),
             city: cityParam,
             state: stateCodeParam,
             country: '',

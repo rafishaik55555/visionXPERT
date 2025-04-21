@@ -1,23 +1,21 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class PatientSearchPage {
-  private readonly page: Page;
-  private readonly newPatient_button: Locator;
-  public readonly patientName_link: Locator;
+  private readonly newPatientButton: Locator;
+  public readonly patientNameLink: Locator;
 
-  constructor(page: Page) {
-    this.page = page;
-    this.newPatient_button = page.locator('//button[text()="New Patient"]');
-    this.patientName_link = page.locator('//span[contains(@class,"css-e3adjf")]').first();
+  constructor(private page: Page) {
+    this.newPatientButton = page.locator('//button[text()="New Patient"]');
+    this.patientNameLink = page.locator('//span[contains(@class,"css-e3adjf")]').first();
   }
 
   async click_newPatient_button(): Promise<void> {
-    const element = this.newPatient_button;
+    const element = this.newPatientButton;
     await element.click();
   }
 
   async click_patientName_link(): Promise<Locator> {
-    const element = this.patientName_link;
+    const element = this.patientNameLink;
     await element.click();
     return element;
   }

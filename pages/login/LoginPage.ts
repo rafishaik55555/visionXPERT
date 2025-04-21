@@ -3,19 +3,19 @@ import { type Page, type Locator } from '@playwright/test';
 
 export class LoginPage {
   readonly page: Page;
-  readonly userName_field: Locator;
-  readonly password_field: Locator;
-  readonly login_button: Locator;
-  readonly error_message: Locator;
-  readonly signIn_button: Locator;
+  readonly userNameTextBox: Locator;
+  readonly passwordTextBox: Locator;
+  readonly loginButton: Locator;
+  readonly errorMessage: Locator;
+  readonly signInButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
-    this.userName_field = page.locator('#username');
-    this.password_field = page.locator('#password');
-    this.login_button = page.locator('button[type="submit"]');
-    this.error_message = page.locator('//span[contains(@class,"css-diwxsd")]');
-    this.signIn_button = page.locator('button:has-text("Sign In")');
+    this.userNameTextBox = page.locator('#username');
+    this.passwordTextBox = page.locator('#password');
+    this.loginButton = page.locator('button[type="submit"]');
+    this.errorMessage = page.locator('//span[contains(@class,"css-diwxsd")]');
+    this.signInButton = page.locator('button:has-text("Sign In")');
   }
 
   // Navigate to the login page using environment variable for BASE_URL
@@ -24,25 +24,51 @@ export class LoginPage {
   }
 
   // Perform login using credentials from environment variables
-
   async login(username = CONFIG.ADMIN_USER, password = CONFIG.ADMIN_PASS) {
-    await this.userName_field.fill(username);
-    await this.signIn_button.click();
-    await this.userName_field.fill(username);
-    await this.password_field.fill(password);
+    await this.userNameTextBox.fill(username);
+    await this.signInButton.click();
+    await this.userNameTextBox.fill(username);
+    await this.passwordTextBox.fill(password);
     // Wait for the API call to complete before clicking the login button
-    await Promise.all([
+    const [response] = await Promise.all([
       this.page.waitForResponse(
         response =>
           response.url().includes('/dashboard/exams/ytd?locationId') && response.status() === 200
-      ), // Wait for the API call to comp
-
-      await this.signIn_button.click() // Trigger the API call
+      ), // Wait for the API call to complete
+      await this.signInButton.click() // Trigger the API call
     ]);
+
+    if (!response) {
+      throw new Error('Error: Dashboard not loaded after login');
+    }
+  }
+
+  async fill_up_userName_textBox(username: string): Promise<void> {
+    await this.userNameTextBox.fill(username);
+  }
+
+  async fill_up_Password_textBox(password: string): Promise<void> {
+    const element = this.passwordTextBox;
+    await element.fill(password);
+  }
+
+  async click_signIn_button(): Promise<void> {
+    const element = this.signInButton;
+    await element.click();
+  }
+
+  async extract_text_in_signIn_button(): Promise<string> {
+    const element = this.signInButton;
+    const text = await element.textContent();
+    if (text === null) {
+      throw new Error('SignIn button text content is null');
+    }
+    return text;
   }
 
   // Get error message after failed login attempt
   async getErrorMessage() {
-    return await this.error_message.textContent();
+    const element = this.errorMessage;
+    return element.textContent();
   }
 }

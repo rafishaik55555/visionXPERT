@@ -11,18 +11,18 @@ test.describe('GEM-T42625', { tag: '@smoke' }, () => {
       patientModalPage,
       leftPanelPage,
       patientViewPage,
-      dataGenerator
+      randomDataGenerator
     }) => {
-    const patientFirstName = await dataGenerator.generateRandomFirstName();
-    const patientLastNme = await dataGenerator.generateRandomLastNameWithUUID();
-    const emergencyContactName = await dataGenerator.generateRandomFirstName();
-    const emergencyContactNumber = await dataGenerator.generateHumanPhoneNumber();
-    const patientDob = await dataGenerator.generateRandomBirthday();
-    const updatedPatientFirstName = await dataGenerator.generateRandomFirstName();
-    const updatedPatientLastName = await dataGenerator.generateRandomLastNameWithUUID();
-    const patientAddress = await dataGenerator.generateRandomStreetAddress();
-    const patientCity = await dataGenerator.generateRandomCity();
-    const patientZipCode = await dataGenerator.generateRandomZipCode();
+    const patientFirstName = await randomDataGenerator.generateRandomFirstName();
+    const patientLastNme = await randomDataGenerator.generateRandomLastNameWithUUID();
+    const emergencyContactName = await randomDataGenerator.generateRandomFirstName();
+    const emergencyContactNumber = await randomDataGenerator.generateHumanPhoneNumber();
+    const patientDob = await randomDataGenerator.generateRandomBirthday();
+    const updatedPatientFirstName = await randomDataGenerator.generateRandomFirstName();
+    const updatedPatientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
+    const patientAddress = await randomDataGenerator.generateRandomStreetAddress();
+    const patientCity = await randomDataGenerator.generateRandomCity();
+    const patientZipCode = await randomDataGenerator.generateRandomZipCode();
 
     await loginPage.navigate();
     await loginPage.login();
@@ -82,14 +82,46 @@ test.describe('GEM-T42638', { tag: '@smoke' }, () => {
     await leftPanelPage.click_report_button();
     await reportPage.click_mfe_checkbox();
     await reportPage.click_transactions_tab();
-    await reportPage.patient_statement_summary_link_click();
+    await reportPage.click_patient_statement_summary_link();
     await transactionsModalPage.select_location_dropDown();
     await transactionsModalPage.key_press_location_dropDown('Escape');
-    await transactionsModalPage.search_button_click();
+    await transactionsModalPage.click_search_button();
 
     const filePath = await transactionsModalPage.get_downloaded_file_path();
     const fileStats = await fs.promises.stat(filePath);
     expect(fileStats.size).toBeGreaterThan(0);
     await fs.promises.unlink(filePath);
+  });
+});
+
+test.describe('GEM-T44893', { tag: '@smoke' }, () => {
+  test('Verify advance search patients if it can search successfully', async (
+    {
+      loginPage,
+      patientApiHelper,
+      patientAdvanceSearchPage,
+      leftPanelPage,
+      headerPage,
+      patientViewPage
+
+    }) => {
+    const patientId = await patientApiHelper.createPatient();
+    const patientDetailsObj = await patientApiHelper.retrievePatientDetails(patientId);
+    const patientFirstName = await patientDetailsObj.firstName;
+    const patientLastName = await patientDetailsObj.lastName;
+
+    await loginPage.navigate();
+    await loginPage.login();
+
+    await leftPanelPage.click_patient_button();
+    await headerPage.click_searchPatient_link();
+    await headerPage.input_searchPatient_textBox('test');
+    await patientAdvanceSearchPage.click_advance_search_link();
+    await patientAdvanceSearchPage.enter_first_name_textBox(patientFirstName);
+    await patientAdvanceSearchPage.enter_last_name_textBox(patientLastName);
+    await patientAdvanceSearchPage.click_search_button();
+    await patientAdvanceSearchPage.click_patientName_link_contains(patientLastName);
+    const patientLn = await patientViewPage.extract_text_from_patientName_link();
+    expect(patientLn).toContain(patientLastName);
   });
 });
