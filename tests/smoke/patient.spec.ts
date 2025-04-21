@@ -1,7 +1,7 @@
 import { test, expect } from '@test-setup/BaseTest';
 import * as fs from 'fs';
 
-test.describe('GEM-T42625', { tag: '@smoke' }, () => {
+test.describe('[GEM-T42625]', { tag: '@smoke' }, () => {
   test('E2E> Patients > New Patient > Verify Patient creation is successful with all the mandatory fields', async (
     {
       page,
@@ -69,7 +69,7 @@ test.describe('GEM-T42625', { tag: '@smoke' }, () => {
   });
 });
 
-test.describe('GEM-T42638', { tag: '@smoke' }, () => {
+test.describe('[GEM-T42638]', { tag: '@smoke' }, () => {
   test('E2E > Reports >Patient statement Report > Verify report is generated successfully and Downloaded', async (
     {
       loginPage,
@@ -94,7 +94,7 @@ test.describe('GEM-T42638', { tag: '@smoke' }, () => {
   });
 });
 
-test.describe('GEM-T44893', { tag: '@smoke' }, () => {
+test.describe('[GEM-T44893]', { tag: '@smoke' }, () => {
   test('Verify advance search patients if it can search successfully', async (
     {
       loginPage,

@@ -1,6 +1,6 @@
 import { test, expect } from '@test-setup/BaseTest';
 
-test.describe('GEM-T44891', { tag: '@smoke' }, () => {
+test.describe('[GEM-T44891]', { tag: '@smoke' }, () => {
   test('Login > Validate user is unable to login with invalid credentials', async ({ loginPage }) => {
     await loginPage.navigate();
     await loginPage.fill_up_userName_textBox('invalidUser');
@@ -14,7 +14,7 @@ test.describe('GEM-T44891', { tag: '@smoke' }, () => {
   });
 });
 
-test.describe('GEM-T44890', { tag: '@smoke' }, () => {
+test.describe('[GEM-T44890]', { tag: '@smoke' }, () => {
   test('Login > Verify user can successfully log into VisionX', async (
     {
       loginPage,
