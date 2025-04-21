@@ -1,3 +1,4 @@
+import { DashBoardPage } from '@pages/home/dashboard/DashBoardPage';
 import { CONFIG } from '../../config/env.admin.stage';
 import { type Page, type Locator } from '@playwright/test';
 
@@ -25,22 +26,17 @@ export class LoginPage {
 
   // Perform login using credentials from environment variables
   async login(username = CONFIG.ADMIN_USER, password = CONFIG.ADMIN_PASS) {
+    const dashBoardPage = new DashBoardPage(this.page);
+
     await this.userNameTextBox.fill(username);
     await this.signInButton.click();
     await this.userNameTextBox.fill(username);
     await this.passwordTextBox.fill(password);
-    // Wait for the API call to complete before clicking the login button
-    const [response] = await Promise.all([
-      this.page.waitForResponse(
-        response =>
-          response.url().includes('/dashboard/exams/ytd?locationId') && response.status() === 200
-      ), // Wait for the API call to complete
-      await this.signInButton.click() // Trigger the API call
-    ]);
+    await this.signInButton.click()
 
-    if (!response) {
-      throw new Error('Error: Dashboard not loaded after login');
-    }
+    await dashBoardPage.dashBoardLazyLoad.waitFor({ state: 'attached' });
+    await dashBoardPage.dashBoardLazyLoad.waitFor({ state: 'visible' });
+    await dashBoardPage.dashBoardLazyLoad.waitFor({ state: 'hidden' });
   }
 
   async fill_up_userName_textBox(username: string): Promise<void> {
