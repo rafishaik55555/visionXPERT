@@ -57,7 +57,7 @@ export class LoginPage {
     const element = this.signInButton;
     const text = await element.textContent();
     if (text === null) {
-      throw new Error('Logout button text content is null');
+      throw new Error('SignIn button text content is null');
     }
     return text;
   }

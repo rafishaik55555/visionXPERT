@@ -65,7 +65,7 @@ export class LeftPanelPage {
       if (element) {
         element.click();
       } else {
-        throw new Error('Next button not found');
+        throw new Error('Logout button not found');
       }
     });
   }

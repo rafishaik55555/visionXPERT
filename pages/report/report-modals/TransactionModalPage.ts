@@ -15,9 +15,9 @@ export class TransactionsModalPage {
   }
 
   async select_location_dropDown(): Promise<void> {
-    const locationFieddElem = this.locationField;
+    const locationFieldElem = this.locationField;
     const locationDropDownElem = this.locationDropdown;
-    await locationFieddElem.click();
+    await locationFieldElem.click();
     await locationDropDownElem.click();
   }
 
