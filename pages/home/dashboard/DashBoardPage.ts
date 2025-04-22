@@ -17,7 +17,7 @@ export class DashBoardPage {
     this.page = page;
     this.appointmentWidget = page.locator('//span[contains(@class,"MuiTypography-root ") and contains(text(),"Appointments")]');
     this.examYTDWidget = page.locator('//h2[contains(@class,"MuiTypography-root ") and contains(text(),"Current Exams")]');
-    this.todaysOrderWidget = page.locator('//h2[contains(@class,"MuiTypography-root ") and contains(text(),"Today"s Orders")]');
+    this.todaysOrderWidget = page.locator("//h2[contains(@class,'MuiTypography-root ') and contains(text(),'Today's Orders')]");
     this.orderAndExamWidget = page.locator('//span[contains(@class,"MuiTypography-root ")]/div[text()="Orders & Exams"]');
     this.ordersAndInvoiceWidget = page.locator('//span[contains(@class,"MuiTypography-root ") and contains(text(),"Orders and Invoices")]');
     this.taskButton = page.locator('//div[contains(@class,"css-v3z1wi")]//h3[contains(text(), "Task")]');
