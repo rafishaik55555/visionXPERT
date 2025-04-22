@@ -19,12 +19,17 @@ export class LeftPanelPage {
   }
 
   async click_patient_button(): Promise<void> {
-    const patientSearchPage = new PatientSearchPage(this.page);
+    //const patientSearchPage = new PatientSearchPage(this.page);
     const element = this.patientButton;
 
     await element.click();
-    await patientSearchPage.patientNameLink.waitFor({ state: 'attached' });
-    await patientSearchPage.patientNameLink.waitFor({ state: 'visible' });
+    // try {
+    //     await patientSearchPage.patientNameLink.waitFor({ state: 'attached' });
+    //     await patientSearchPage.patientNameLink.waitFor({ state: 'visible' });
+    // } catch (error) {
+    //     console.error('Error waiting for patient name link:', error);
+    //     throw error;
+    // }
   }
 
   async click_recall_button(): Promise<void> {

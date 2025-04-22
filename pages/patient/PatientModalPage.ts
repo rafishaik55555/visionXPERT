@@ -30,9 +30,9 @@ export class PatientModalPage {
 
   // create and edit page object
   constructor(page: Page) {
-    this.firstnameTextBox = page.locator('//div[@id="patient-information-section"]//input[@name="firstname"]');
-    this.lastnameTextBox = page.locator('//div[@id="patient-information-section"]//input[@name="lastname"]');
-    this.dobTextBox = page.locator('//div[@id="patient-information-section"]//input[@name="dateofbirth"]');
+    this.firstnameTextBox = page.locator('//div[@id="patient-base-form-patient-information"]//input[@name="firstname"]');
+    this.lastnameTextBox = page.locator('//div[@id="patient-base-form-patient-information"]//input[@name="lastname"]');
+    this.dobTextBox = page.locator('//div[@id="patient-base-form-patient-information"]//input[@name="dateofbirth"]');
     this.preferredProviderNameTextBox = page.locator('//div[@id="mui-component-select-provider"]');
     this.preferredProviderNameDropDown = page.locator('//label[@id="provider"]//ancestor::div/following-sibling::div//ul[contains(@class, "css-1vr2y97")]//em').first();
     this.addressAddButton = page.locator('//div[@id="addresses-section"]//button', { hasText: 'Add' });
@@ -50,7 +50,7 @@ export class PatientModalPage {
     this.insuranceIdTextBox = page.locator('//input[@id="insurance-insuredId"]');
     this.insuranceAddButton = page.locator('//heading4[text()="Insurance"]/parent::div/following-sibling::div//button');
     this.sexTextBox = page.locator('//div[@id="mui-component-select-sex"]');
-    this.sexDropDown = page.locator('//ul[@aria-labelledby="sex"]/li/em').first();
+    this.sexDropDown = page.locator('//div[@id="menu-sex"]//li/em').first();
     this.insurancePartyContactTextBox = page.locator('//div[@id="mui-component-select-insuredPartyContactDropdown"]');
     this.insurancePartyContactOptionsDropDown = page.locator('//ul[@aria-labelledby="insuredPartyContactDropdown"]/li/em[text()="Self"]');
 

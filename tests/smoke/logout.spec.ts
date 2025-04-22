@@ -1,7 +1,7 @@
 import { test, expect } from '@test-setup/BaseTest';
 
-test.describe('[GEM-T44881]', { tag: '@smoke' }, () => {
-  test('Logout > Verify if user can logout successfuly', async ({
+test.describe('Logout > Verify if user can logout successfuly', { tag: '@smoke' }, () => {
+  test('[T44881]', async ({
     loginPage,
     leftPanelPage,
     page

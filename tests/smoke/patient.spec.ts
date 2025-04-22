@@ -1,8 +1,8 @@
 import { test, expect } from '@test-setup/BaseTest';
 import * as fs from 'fs';
 
-test.describe('[GEM-T42625]', { tag: '@smoke' }, () => {
-  test('E2E> Patients > New Patient > Verify Patient creation is successful with all the mandatory fields', async (
+test.describe('E2E> Patients > New Patient > Verify Patient creation is successful with all the mandatory fields', { tag: '@smoke' }, () => {
+  test('[T42625]', async (
     {
       page,
       loginPage,
@@ -69,8 +69,8 @@ test.describe('[GEM-T42625]', { tag: '@smoke' }, () => {
   });
 });
 
-test.describe('[GEM-T42638]', { tag: '@smoke' }, () => {
-  test('E2E > Reports >Patient statement Report > Verify report is generated successfully and Downloaded', async (
+test.describe('E2E > Reports >Patient statement Report > Verify report is generated successfully and Downloaded', { tag: '@smoke' }, () => {
+  test('[T42638]', async (
     {
       loginPage,
       leftPanelPage,
@@ -94,8 +94,8 @@ test.describe('[GEM-T42638]', { tag: '@smoke' }, () => {
   });
 });
 
-test.describe('[GEM-T44893]', { tag: '@smoke' }, () => {
-  test('Verify advance search patients if it can search successfully', async (
+test.describe('Verify advance search patients if it can search successfully', { tag: '@smoke' }, () => {
+  test('[T44893]', async (
     {
       loginPage,
       patientApiHelper,
