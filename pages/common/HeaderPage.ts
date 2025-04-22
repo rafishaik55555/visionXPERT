@@ -1,7 +1,6 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class HeaderPage {
-  private readonly page: Page;
   private readonly userIcon_dropDown: Locator;
   private readonly userIconMessage_link: Locator;
   private readonly userIconUsername_label: Locator;
@@ -10,7 +9,6 @@ export class HeaderPage {
   private readonly searchPatient_textBox: Locator;
 
   constructor(page: Page) {
-    this.page = page;
     this.userIcon_dropDown = page.locator('//div[@class="css-1pa3me4"]');
     this.userIconMessage_link = page.locator('//div[@class="css-txnsmm"]//span[contains(@class, "MuiTypography-root") and contains(text(),"Message")]');
     this.userIconUsername_label = page.locator('//div[@class="css-txnsmm"]//span[contains(@class, "css-1w33xfm")]');
