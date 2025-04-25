@@ -86,7 +86,6 @@ export default defineConfig({
       }
     }
   ],
-  /* for testing only */
-  /* Specify the post script file */
+  /* for testing purposes only only */
   globalTeardown: './globalTeardown.ts'
 });
