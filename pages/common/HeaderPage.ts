@@ -15,7 +15,6 @@ export class HeaderPage {
     this.location_link = page.locator('//header[@class="css-1q774qx"]//button[contains(@class,"css-yl8ayw")]');
     this.searchPatient_link = page.locator('//header[contains(@class,"luxheader-section")]//button[text()="Search patient"]');
     this.searchPatient_textBox = page.locator('//header[contains(@class,"luxheader-section")]//button[@icon="SearchIcon"]/following-sibling::input[@type="text"]');
-
   }
 
   async click_userIcon_dropDown(): Promise<void> {

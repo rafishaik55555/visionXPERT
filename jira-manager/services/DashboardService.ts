@@ -6,7 +6,6 @@ export class DashboardService {
   private readonly username: string;
   private readonly password: string;
 
-
   constructor(baseUrl: string, username: string, password: string) {
     this.baseUrl = baseUrl;
     this.username = username;
@@ -16,54 +15,38 @@ export class DashboardService {
       baseURL: this.baseUrl,
       headers: {
         'Authorization': `Basic ${authToken}`,
-        'Content-Type': 'application/json',
-      },
+        'Content-Type': 'application/json'
+      }
     });
   }
 
   async getDashboardId(dashboardName: string): Promise<string> {
-    try {
-      const response = await this.apiClient.get(`/rest/api/3/dashboard/search`);
-      const dasboardId = await response.data.values.find((dashboard: any) => dashboard.name === dashboardName)?.id;
-      return dasboardId;
-    } catch (error) {
-      if (axios.isAxiosError(error)) {
-        console.error('Error fetching dashboard:', error.response?.data || error.message);
-      } else {
-        console.error('Error fetching dashboard:', error);
-      }
-      throw error;
+    const response = await this.apiClient.get(`/rest/api/3/dashboard/search`);
+    const dashboardId = response.data.values.find((dashboard: any) => dashboard.name === dashboardName)?.id;
+    if (response.status < 200) {
+      throw new Error(`Failed to fetch dashboard ID. Status: ${response.status}`);
+    } else {
+      return dashboardId;
     }
   }
 
   async getDashboardLink(dashboardId: string): Promise<string> {
-    try {
-      const response = await this.apiClient.get(`/rest/api/3/dashboard/${dashboardId}`);
-      const dashboardLink = await response.data.view;
+    const response = await this.apiClient.get(`/rest/api/3/dashboard/${dashboardId}`);
+    const dashboardLink = await response.data.view;
+    if (response.status < 200) {
+      throw new Error(`Failed to fetch dashboard link. Status: ${response.status}`);
+    } else {
       return dashboardLink;
-    } catch (error) {
-      if (axios.isAxiosError(error)) {
-        console.error('Error fetching dashboard link:', error.response?.data || error.message);
-      } else {
-        console.error('Error fetching dashboard link:', error);
-      }
-      throw error;
     }
   }
 
-  async getGadgetId(dashboardId: string, gadgetTitle: string): Promise<Number> {
-    try {
-      const response = await this.apiClient.get(`/rest/api/3/dashboard/${dashboardId}/gadget`);
-      const gadgetId = await response.data.gadgets.find((gadget: any) => gadget.title === gadgetTitle)?.id;
+  async getGadgetId(dashboardId: string, gadgetTitle: string): Promise<number> {
+    const response = await this.apiClient.get(`/rest/api/3/dashboard/${dashboardId}/gadget`);
+    const gadgetId = await response.data.gadgets.find((gadget: any) => gadget.title === gadgetTitle)?.id;
+    if (response.status < 200) {
+      throw new Error(`Failed to fetch gadget ID. Status: ${response.status}`);
+    } else {
       return gadgetId;
-    } catch (error) {
-      if (axios.isAxiosError(error)) {
-        console.error('Error fetching gadget details:', error.response?.data || error.message);
-      } else {
-        console.error('Error fetching gadget details:', error);
-      }
-      throw error;
     }
   }
-
 }

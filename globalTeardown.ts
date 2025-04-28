@@ -1,5 +1,6 @@
 import { DashBoardClient } from './jira-manager/DashBoardClient';
 
+// this global teardown is for is for testing purposes only. will be removed this in the future
 async function globalTeardown() {
   const jiraUrl = 'https://vision-web.atlassian.net';
   const username = 'ibrahim.reyes@essilor.com';

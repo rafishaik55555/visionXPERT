@@ -7,18 +7,16 @@ export class DashBoardController {
     this.dashboardService = new DashboardService(jiraUrl, username, password);
   }
 
-  async retrieveGadgetLink(dashboardName: string): Promise<String> {
+  async retrieveGadgetLink(dashboardName: string): Promise<string> {
     const dashboardId = await this.dashboardService.getDashboardId(dashboardName);
     const dashboardLink = await this.dashboardService.getDashboardLink(dashboardId);
     const veiwId = dashboardLink.split('/').pop(); // Extract the last segment
     return veiwId || ''; // Return the last segment or an empty string if not found
   }
 
-  async retrieveGadget(dashboardName: string, gadgetTitle: string): Promise<Number> {
+  async retrieveGadget(dashboardName: string, gadgetTitle: string): Promise<number> {
     const dashboardId = await this.dashboardService.getDashboardId(dashboardName);
     const gadgetId = await this.dashboardService.getGadgetId(dashboardId, gadgetTitle);
     return gadgetId;
   }
-
 }
-

@@ -1,5 +1,5 @@
-import { DashBoardPage } from '@pages/home/dashboard/DashBoardPage';
 import { CONFIG } from '../../config/env.admin.stage';
+import { DashBoardPage } from '@pages/home/dashboard/DashBoardPage';
 import { type Page, type Locator } from '@playwright/test';
 
 export class LoginPage {
@@ -32,7 +32,7 @@ export class LoginPage {
     await this.signInButton.click();
     await this.userNameTextBox.fill(username);
     await this.passwordTextBox.fill(password);
-    await this.signInButton.click()
+    await this.signInButton.click();
 
     await dashBoardPage.dashBoardLazyLoad.waitFor({ state: 'attached' });
     await dashBoardPage.dashBoardLazyLoad.waitFor({ state: 'visible' });
