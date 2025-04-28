@@ -14,7 +14,7 @@ export class DashBoardController {
     return veiwId || ''; // Return the last segment or an empty string if not found
   }
 
-  async retrieveGadgetId(dashboardName: string, gadgetTitle: string): Promise<Number> {
+  async retrieveGadget(dashboardName: string, gadgetTitle: string): Promise<Number> {
     const dashboardId = await this.dashboardService.getDashboardId(dashboardName);
     const gadgetId = await this.dashboardService.getGadgetId(dashboardId, gadgetTitle);
     return gadgetId;
