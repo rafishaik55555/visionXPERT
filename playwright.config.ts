@@ -1,5 +1,5 @@
 import { Constants } from './utilities/constants';
-import { defineConfig } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
 // import { PomFixtures } from '@fixtures/page-type';
 
 /**
@@ -45,23 +45,23 @@ export default defineConfig({
         }
       }
     ],
-    ['playwright-zephyr/lib/src/cloud', {
-      projectKey: 'GEM', // <-- Replace with your project key
-      authorizationToken: 'local machine only', // 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjb250ZXh0Ijp7ImJhc2VVcmwiOiJodHRwczovL3Zpc2lvbi13ZWIuYXRsYXNzaWFuLm5ldCIsInVzZXIiOnsiYWNjb3VudElkIjoiNWRkZDkzZGQzMzg0NzIwZDE4NzkzOWYxIiwidG9rZW5JZCI6IjM3NTdlN2EyLTc0MzItNGM5MC05ZTRhLWI1YWExNjdhM2UyNCJ9fSwiaXNzIjoiY29tLmthbm9haC50ZXN0LW1hbmFnZXIiLCJzdWIiOiI2N2UzZjliMS04OGM1LTMxYTctOTdmNC03NDIwN2ZkNmQ5ZjUiLCJleHAiOjE3NzEwNzQ0MDUsImlhdCI6MTczOTUzODQwNX0.T3xFidfZ_EdGRIM4E2M1bySC4Crk3lgix7KsE4r5YZY',//process.env.ZEPHYR_AUTH_TOKEN, // <-- Replace with your authorization token
-      nodeInternalTlsRejectUnauthorized: false, // set true if we are going to run in cicd
-      testCycle: {
-        name: `Automated Playwright Run - ${new Date().toISOString()}`,
-        folderId: '13704643' // process.env.ZEPYHR_TESTCYCLE_FOLDER_ID, // <-- Replace with your folder ID
-      }
-    }]
+    //temporary commented out for zephyr integration since we need to create clean up post script in jira testscycle
+    // ['playwright-zephyr/lib/src/cloud', {
+    //   projectKey: 'GEM', // <-- Replace with your project key
+    //   authorizationToken: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjb250ZXh0Ijp7ImJhc2VVcmwiOiJodHRwczovL3Zpc2lvbi13ZWIuYXRsYXNzaWFuLm5ldCIsInVzZXIiOnsiYWNjb3VudElkIjoiNWRkZDkzZGQzMzg0NzIwZDE4NzkzOWYxIiwidG9rZW5JZCI6IjM3NTdlN2EyLTc0MzItNGM5MC05ZTRhLWI1YWExNjdhM2UyNCJ9fSwiaXNzIjoiY29tLmthbm9haC50ZXN0LW1hbmFnZXIiLCJzdWIiOiI2N2UzZjliMS04OGM1LTMxYTctOTdmNC03NDIwN2ZkNmQ5ZjUiLCJleHAiOjE3NzEwNzQ0MDUsImlhdCI6MTczOTUzODQwNX0.T3xFidfZ_EdGRIM4E2M1bySC4Crk3lgix7KsE4r5YZY',//process.env.ZEPHYR_AUTH_TOKEN, // <-- Replace with your authorization token
+    //   nodeInternalTlsRejectUnauthorized: false, // set true if we are going to run in cicd
+    //   testCycle: {
+    //     name: `Automated Playwright Run - ${new Date().toISOString()}`,
+    //     folderId: '13704643' // process.env.ZEPYHR_TESTCYCLE_FOLDER_ID, // <-- Replace with your folder ID
+    //   }
+    // }]
   ],
 
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
     baseURL: process.env.BASE_URL,
-
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
+    /* Collect trace when retrying the failed test. */
     screenshot: {
       mode: 'only-on-failure',
       fullPage: true
@@ -69,15 +69,68 @@ export default defineConfig({
     trace: 'retain-on-failure',
     video: 'retain-on-failure'
   },
-
   /* Configure projects for major browsers */
   projects: [
     {
       name: 'chromium',
       use: {
-        viewport: null,
+        browserName: 'chromium', // Use Chromium-based browsers
+        ...devices['Desktop Chrome'],
+        channel: 'chromium',
         testIdAttribute: 'data-test',
         userAgent: Constants.AUTOMATION_USER_AGENT,
+        // Set the storage state here if you have only one user to login.
+        // storageState: STORAGE_STATE_LOGIN,
+        viewport: null,
+        launchOptions: {
+          args: ['--disable-web-security', '--start-maximized'],
+          headless: false
+        }
+      }
+    },
+    {
+      name: 'edge',
+      use: {
+        browserName: 'chromium', // Use Chromium-based browsers
+        ...devices['Desktop Edge'],
+        channel: 'msedge',
+        testIdAttribute: 'data-test',
+        userAgent: Constants.AUTOMATION_USER_AGENT,
+        // Set the storage state here if you have only one user to login.
+        // storageState: STORAGE_STATE_LOGIN,
+        viewport: null,
+        launchOptions: {
+          args: ['--disable-web-security', '--start-maximized'],
+          headless: false
+        }
+      }
+    },
+    {
+      name: 'firefox',
+      use: {
+        browserName: 'firefox', // Use Firefox browser
+        ...devices['Desktop Firefox'],
+        channel: 'firefox',
+        testIdAttribute: 'data-test',
+        userAgent: Constants.AUTOMATION_USER_AGENT,
+        // Set the storage state here if you have only one user to login.
+        // storageState: STORAGE_STATE_LOGIN,
+        viewport: null, // Set to null to use the default viewport size
+        launchOptions: {
+          headless: false
+        }
+      }
+    },
+    {
+      name: 'webkit',
+      use: {
+        browserName: 'webkit', // Use WebKit-based browsers
+        ...devices['Desktop Safari'],
+        channel: 'webkit',
+        testIdAttribute: 'data-test',
+        userAgent: Constants.AUTOMATION_USER_AGENT,
+        viewport: { width: 1260, height: 800 },
+        deviceScaleFactor: 1, // Zoom out by reducing the scale factor
         // Set the storage state here if you have only one user to login.
         // storageState: STORAGE_STATE_LOGIN,
         launchOptions: {
