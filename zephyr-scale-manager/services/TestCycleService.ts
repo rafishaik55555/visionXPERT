@@ -14,6 +14,11 @@ export class TestCycleService {
     });
   }
 
+  async createTestCycle(dto: CreateTestCycleDto): Promise<TestCycleResponseDto> {
+    const response = await this.apiClient.post<TestCycleResponseDto>('/testcycles', dto);
+    return response.data;
+  }
+
   async getTestCycleById(id: string): Promise<TestCycleResponseDto> {
     const response = await this.apiClient.get<TestCycleResponseDto>(`/testcycles/${id}`);
     return response.data;
