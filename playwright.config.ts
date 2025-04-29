@@ -136,8 +136,8 @@ export default defineConfig({
         }
       }
     }
-  ]
+  ],
   /* for testing only */
   /* Specify the post script file */
-  // globalTeardown: process.env.LOCAL_RUN ? undefined : './utils/postScript.ts'
+  globalTeardown: process.env.LOCAL_RUN ? undefined : './utils/postScript.ts'
 });

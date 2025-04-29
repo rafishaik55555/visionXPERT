@@ -8,3 +8,11 @@ export interface TestCycleResponseDto {
   createdOn: string;
   createdBy: string;
 }
+
+export class TestCycleQueryDto {
+  projectKey?: string;
+  folderId?: string;
+  versionId?: string;
+  maxResults?: number;
+  startAt?: number;
+}

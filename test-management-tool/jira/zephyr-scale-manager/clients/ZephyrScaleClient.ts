@@ -1,7 +1,6 @@
 import axios, { AxiosInstance } from 'axios';
-import { TestCycleResponseDto } from '../dto/TestCycleDto';
 
-export class TestCycleService {
+export class ZephyrScaleClient {
   private readonly apiClient: AxiosInstance;
 
   constructor(private readonly baseUrl: string, private readonly authToken: string) {
@@ -13,12 +12,18 @@ export class TestCycleService {
       },
     });
   }
-  async getTestCycleById(id: string): Promise<TestCycleResponseDto> {
-    const response = await this.apiClient.get<TestCycleResponseDto>(`/testcycles/${id}`);
+
+  async get<T>(url: string, params?: Record<string, any>): Promise<T> {
+    const response = await this.apiClient.get<T>(url, { params });
     return response.data;
   }
 
-  async deleteTestCycle(id: string): Promise<void> {
-    await this.apiClient.delete(`/testcycles/${id}`);
+  async post<T>(url: string, data: any): Promise<T> {
+    const response = await this.apiClient.post<T>(url, data);
+    return response.data;
+  }
+
+  async delete(url: string): Promise<void> {
+    await this.apiClient.delete(url);
   }
 }
