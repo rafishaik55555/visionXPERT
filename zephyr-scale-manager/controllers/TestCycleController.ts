@@ -1,22 +1,10 @@
 import { TestCycleService } from '../services/TestCycleService';
-import { CreateTestCycleDto } from '../dto/TestCycleDto';
 
 export class TestCycleController {
   private readonly testCycleService: TestCycleService;
 
   constructor(baseUrl: string, authToken: string) {
     this.testCycleService = new TestCycleService(baseUrl, authToken);
-  }
-
-  async createTestCycle(dto: CreateTestCycleDto) {
-    try {
-      const testCycle = await this.testCycleService.createTestCycle(dto);
-      console.log('Test Cycle Created:', testCycle);
-      return testCycle;
-    } catch (error) {
-      console.error('Error creating test cycle:', error);
-      throw error;
-    }
   }
 
   async getTestCycleById(id: string) {

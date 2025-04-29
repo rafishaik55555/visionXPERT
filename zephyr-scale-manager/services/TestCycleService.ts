@@ -1,5 +1,5 @@
 import axios, { AxiosInstance } from 'axios';
-import { CreateTestCycleDto, TestCycleResponseDto } from '../dto/TestCycleDto';
+import { TestCycleResponseDto } from '../dto/TestCycleDto';
 
 export class TestCycleService {
   private readonly apiClient: AxiosInstance;
@@ -13,12 +13,6 @@ export class TestCycleService {
       },
     });
   }
-
-  async createTestCycle(dto: CreateTestCycleDto): Promise<TestCycleResponseDto> {
-    const response = await this.apiClient.post<TestCycleResponseDto>('/testcycles', dto);
-    return response.data;
-  }
-
   async getTestCycleById(id: string): Promise<TestCycleResponseDto> {
     const response = await this.apiClient.get<TestCycleResponseDto>(`/testcycles/${id}`);
     return response.data;
