@@ -1,6 +1,5 @@
 import { Constants } from './utilities/constants';
 import { defineConfig, devices } from '@playwright/test';
-// import { PomFixtures } from '@fixtures/page-type';
 
 /**
  * Read environment variables from file.
