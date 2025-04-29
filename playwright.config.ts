@@ -46,15 +46,15 @@ export default defineConfig({
       }
     ],
     //temporary commented out for zephyr integration since we need to create clean up post script in jira testscycle
-    // ['playwright-zephyr/lib/src/cloud', {
-    //   projectKey: 'GEM', // <-- Replace with your project key
-    //   authorizationToken: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjb250ZXh0Ijp7ImJhc2VVcmwiOiJodHRwczovL3Zpc2lvbi13ZWIuYXRsYXNzaWFuLm5ldCIsInVzZXIiOnsiYWNjb3VudElkIjoiNWRkZDkzZGQzMzg0NzIwZDE4NzkzOWYxIiwidG9rZW5JZCI6IjM3NTdlN2EyLTc0MzItNGM5MC05ZTRhLWI1YWExNjdhM2UyNCJ9fSwiaXNzIjoiY29tLmthbm9haC50ZXN0LW1hbmFnZXIiLCJzdWIiOiI2N2UzZjliMS04OGM1LTMxYTctOTdmNC03NDIwN2ZkNmQ5ZjUiLCJleHAiOjE3NzEwNzQ0MDUsImlhdCI6MTczOTUzODQwNX0.T3xFidfZ_EdGRIM4E2M1bySC4Crk3lgix7KsE4r5YZY',//process.env.ZEPHYR_AUTH_TOKEN, // <-- Replace with your authorization token
-    //   nodeInternalTlsRejectUnauthorized: false, // set true if we are going to run in cicd
-    //   testCycle: {
-    //     name: `Automated Playwright Run - ${new Date().toISOString()}`,
-    //     folderId: '13704643' // process.env.ZEPYHR_TESTCYCLE_FOLDER_ID, // <-- Replace with your folder ID
-    //   }
-    // }]
+    ['playwright-zephyr/lib/src/cloud', {
+      projectKey: 'GEM', // <-- Replace with your project key
+      authorizationToken: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjb250ZXh0Ijp7ImJhc2VVcmwiOiJodHRwczovL3Zpc2lvbi13ZWIuYXRsYXNzaWFuLm5ldCIsInVzZXIiOnsiYWNjb3VudElkIjoiNWRkZDkzZGQzMzg0NzIwZDE4NzkzOWYxIiwidG9rZW5JZCI6IjM3NTdlN2EyLTc0MzItNGM5MC05ZTRhLWI1YWExNjdhM2UyNCJ9fSwiaXNzIjoiY29tLmthbm9haC50ZXN0LW1hbmFnZXIiLCJzdWIiOiI2N2UzZjliMS04OGM1LTMxYTctOTdmNC03NDIwN2ZkNmQ5ZjUiLCJleHAiOjE3NzEwNzQ0MDUsImlhdCI6MTczOTUzODQwNX0.T3xFidfZ_EdGRIM4E2M1bySC4Crk3lgix7KsE4r5YZY',//process.env.ZEPHYR_AUTH_TOKEN, // <-- Replace with your authorization token
+      nodeInternalTlsRejectUnauthorized: false, // set true if we are going to run in cicd
+      testCycle: {
+        name: `Automated Playwright Run - ${new Date().toISOString()}`,
+        folderId: '13704643' // process.env.ZEPYHR_TESTCYCLE_FOLDER_ID, // <-- Replace with your folder ID
+      }
+    }]
   ],
 
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
@@ -81,10 +81,10 @@ export default defineConfig({
         userAgent: Constants.AUTOMATION_USER_AGENT,
         // Set the storage state here if you have only one user to login.
         // storageState: STORAGE_STATE_LOGIN,
-        viewport: null,
+        // viewport: null,
         launchOptions: {
           args: ['--disable-web-security', '--start-maximized'],
-          headless: false
+          headless: process.env.BROWSER_MODE ? undefined : false
         }
       }
     },
@@ -97,11 +97,9 @@ export default defineConfig({
         testIdAttribute: 'data-test',
         userAgent: Constants.AUTOMATION_USER_AGENT,
         // Set the storage state here if you have only one user to login.
-        // storageState: STORAGE_STATE_LOGIN,
-        viewport: null,
         launchOptions: {
           args: ['--disable-web-security', '--start-maximized'],
-          headless: false
+          headless: process.env.BROWSER_MODE ? undefined : false
         }
       }
     },
@@ -115,9 +113,9 @@ export default defineConfig({
         userAgent: Constants.AUTOMATION_USER_AGENT,
         // Set the storage state here if you have only one user to login.
         // storageState: STORAGE_STATE_LOGIN,
-        viewport: null, // Set to null to use the default viewport size
         launchOptions: {
-          headless: false
+          args: ['--disable-web-security', '--start-maximized'],
+          headless: process.env.BROWSER_MODE ? undefined : false
         }
       }
     },
@@ -135,7 +133,7 @@ export default defineConfig({
         // storageState: STORAGE_STATE_LOGIN,
         launchOptions: {
           args: ['--disable-web-security', '--start-maximized'],
-          headless: false
+          headless: process.env.BROWSER_MODE ? undefined : false
         }
       }
     }

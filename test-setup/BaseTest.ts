@@ -1,5 +1,5 @@
 import { test as baseTest } from '@fixtures/fixture';
-import { BrowserContext, chromium, Page, expect } from '@playwright/test';
+import { BrowserContext, Page, expect } from '@playwright/test';
 
 type HookFixture = {
   context: BrowserContext;
