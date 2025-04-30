@@ -1,4 +1,4 @@
-import { DashBoardClient } from './test-management-tool/jira/jira-manager/DashBoardClient';
+import { DashBoardClient } from '../test-management-tool/jira/jira-manager/DashBoardClient';
 
 // this global teardown is for is for testing purposes only. will be removed this in the future
 async function globalTeardown() {
