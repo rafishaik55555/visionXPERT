@@ -13,8 +13,8 @@ export class HeaderPage {
     this.userIconMessage_link = page.locator('//div[@class="css-txnsmm"]//span[contains(@class, "MuiTypography-root") and contains(text(),"Message")]');
     this.userIconUsername_label = page.locator('//div[@class="css-txnsmm"]//span[contains(@class, "css-1w33xfm")]');
     this.location_link = page.locator('//header[@class="css-1q774qx"]//button[contains(@class,"css-yl8ayw")]');
-    this.searchPatient_link = page.locator('//div[contains(@class,"e1jt0kyb9")]//span[contains(text(),"Search patient")]');
-    this.searchPatient_textBox = page.locator('//input[@placeholder="Insert patient name"]');
+    this.searchPatient_link = page.locator('//header[contains(@class,"luxheader-section")]//button[text()="Search patient"]');
+    this.searchPatient_textBox = page.locator('//header[contains(@class,"luxheader-section")]//button[@icon="SearchIcon"]/following-sibling::input[@type="text"]');
   }
 
   async click_userIcon_dropDown(): Promise<void> {

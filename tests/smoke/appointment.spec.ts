@@ -1,7 +1,7 @@
 import { test, expect } from '@test-setup/BaseTest';
 
-test.describe('GEM-T44155', { tag: '@smoke' }, () => {
-  test('Verify user is able to schedule an appointment for a new patient', async (
+test.describe('Verify user is able to schedule an appointment for a new patient', { tag: '@smoke' }, () => {
+  test('[T44155]', async (
     {
       loginPage,
       patientApiHelper,
@@ -39,8 +39,8 @@ test.describe('GEM-T44155', { tag: '@smoke' }, () => {
   });
 });
 
-test.describe('GEM-T44901', { tag: '@smoke' }, () => {
-  test('Verify if user can search booking appointment successfully', async (
+test.describe('Verify if user can search booking appointment successfully', { tag: '@smoke' }, () => {
+  test('[T44901]', async (
     {
       loginPage,
       patientApiHelper,

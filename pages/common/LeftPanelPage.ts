@@ -1,5 +1,4 @@
 import { type Locator, type Page } from '@playwright/test';
-import { PatientSearchPage } from '@pages/patient/PatientSearchPage';
 
 export class LeftPanelPage {
   private readonly patientButton: Locator;
@@ -19,12 +18,10 @@ export class LeftPanelPage {
   }
 
   async click_patient_button(): Promise<void> {
-    const patientSearchPage = new PatientSearchPage(this.page);
+    // const patientSearchPage = new PatientSearchPage(this.page);
     const element = this.patientButton;
 
     await element.click();
-    await patientSearchPage.patientNameLink.waitFor({ state: 'attached' });
-    await patientSearchPage.patientNameLink.waitFor({ state: 'visible' });
   }
 
   async click_recall_button(): Promise<void> {

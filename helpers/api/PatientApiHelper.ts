@@ -2,6 +2,9 @@ import { APIRequestContext } from '@playwright/test';
 import { PatientData } from '@helpers/api/types/CreatePatientObj';
 import { RandomDataGenerator } from '@helpers/random-data-generator/RandomDataGenerator';
 
+/* for refactor:
+  - translate this to axio libray instead of using request context
+  - expose paramaters for baseUrl, orgId, basicAuthUser, and basicAuthPwd for data management */
 export class PatientApiHelper {
   constructor(private request: APIRequestContext) {}
 
