@@ -1,22 +1,22 @@
 import { TestCycleResponseDto, TestCycleQueryDto } from '../dto/TestCycleDto';
-import { ZephyrScaleClient } from '../clients/ZephyrScaleClient';
+import { TestCycleController } from '../controllers/TestCycleController';
 
 export class TestCycleService {
-  private readonly client: ZephyrScaleClient;
+  private readonly controller: TestCycleController;
 
   constructor(baseUrl: string, authToken: string) {
-    this.client = new ZephyrScaleClient(baseUrl, authToken);
+    this.controller = new TestCycleController(baseUrl, authToken);
   }
 
   async getTestCycleById(id: string): Promise<TestCycleResponseDto> {
-    return this.client.get<TestCycleResponseDto>(`/testcycles/${id}`);
+    return this.controller.getTestCycle<TestCycleResponseDto>(`/testcycles/${id}`);
   }
 
   async deleteTestCycle(id: string): Promise<void> {
-    await this.client.delete(`/testcycles/${id}`);
+    await this.controller.deleteTestCycle(`/testcycles/${id}`);
   }
 
   async getTestCycles(query: TestCycleQueryDto): Promise<TestCycleResponseDto[]> {
-    return this.client.get<TestCycleResponseDto[]>('/testcycles', query);
+    return this.controller.getTestCycle<TestCycleResponseDto[]>('/testcycles', query);
   }
 }
