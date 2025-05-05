@@ -1,4 +1,4 @@
-import { TestCycleController } from '../test-management-tool/jira/zephyr-scale-manager/controllers/TestCycleController';
+import { TestCycleController } from '../test-management-tool/jira/zephyr-scale-manager/services/TestCycleService';
 
 async function sampleZephyrScaleUsage() {
     const baseUrl = 'https://api.zephyrscale.smartbear.com/v2'; // Replace with your actual base URL
