@@ -1,29 +1,29 @@
 import { ZephyrScaleClient } from "../clients/ZephyrScaleClient";
-import { TestCycleQueryDto, TestCycleResponseDto } from "../dtos/TestCycleDto";
+import { TestCycleQueryDto, TestCyclesResponseDto } from "../dtos/TestCyclesDto";
 
 export class TestCycleService {
-    private client: ZephyrScaleClient;
+    private zephyrScaleClient: ZephyrScaleClient;
 
     constructor(apiToken: string) {
-        this.client = new ZephyrScaleClient(apiToken);
+        this.zephyrScaleClient = new ZephyrScaleClient(apiToken);
     }
 
-    async getTestCycles(query: TestCycleQueryDto): Promise<TestCycleResponseDto[]> {
-        const response = await this.client.get<TestCycleResponseDto[]>('/testcycles', { params: query });
+    async getTestCycles(query: TestCycleQueryDto): Promise<TestCyclesResponseDto[]> {
+        const response = await this.zephyrScaleClient.get<TestCyclesResponseDto[]>('/testcycles', query);
         return response;
     }
 
-    async getTestCycleById(id: string): Promise<TestCycleResponseDto> {
-        const response = await this.client.get<TestCycleResponseDto>(`/testcycles/${id}`);
-        return response;
-    }
+    // async getTestCycleById(id: string): Promise<TestCycleResponseDto> {
+    //     const response = await this.client.get<TestCycleResponseDto>(`/testcycles/${id}`);
+    //     return response;
+    // }
 
-    async createTestCycle(testCycle: TestCycleQueryDto): Promise<TestCycleResponseDto> {
-        const response = await this.client.post<TestCycleResponseDto>('/testcycles', testCycle);
-        return response;
-    }
+    // async createTestCycle(testCycle: TestCycleQueryDto): Promise<TestCycleResponseDto> {
+    //     const response = await this.client.post<TestCycleResponseDto>('/testcycles', testCycle);
+    //     return response;
+    // }
 
-    async deleteTestCycle(id: string): Promise<void> {
-        await this.client.delete(`/testcycles/${id}`);
-    }
+    // async deleteTestCycle(id: string): Promise<void> {
+    //     await this.client.delete(`/testcycles/${id}`);
+    // }
 }

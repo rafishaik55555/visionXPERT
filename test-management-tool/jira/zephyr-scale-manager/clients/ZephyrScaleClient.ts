@@ -1,5 +1,4 @@
 // clients/ZephyrScaleClient.ts
-
 import axios, { AxiosInstance } from "axios";
 
 export class ZephyrScaleClient {
@@ -8,9 +7,10 @@ export class ZephyrScaleClient {
     constructor(apiToken: string) {
         this.apiClient = axios.create({
             baseURL: "https://api.zephyrscale.smartbear.com/v2",
+            // Removed invalid 'urls' property
             headers: {
-                Authorization: `Bearer ${apiToken}`,
-                "Content-Type": "application/json",
+                'Authorization': `Bearer ${apiToken}`,
+                'Content-Type': "application/json",
             },
         });
     }
@@ -20,12 +20,12 @@ export class ZephyrScaleClient {
         return response.data;
     }
 
-    async post<T>(url: string, data: any): Promise<T> {
-        const response = await this.apiClient.post(url, data);
-        return response.data;
-    }
+    // async post<T>(url: string, data: any): Promise<T> {
+    //     const response = await this.apiClient.post(url, data);
+    //     return response.data;
+    // }
 
-    async delete(url: string): Promise<void> {
-        await this.apiClient.delete(url);
-    }
+    // async delete(url: string): Promise<void> {
+    //     await this.apiClient.delete(url);
+    // }
 }
