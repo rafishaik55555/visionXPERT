@@ -1,7 +1,7 @@
 import { ZephyrScaleClient } from "../clients/ZephyrScaleClient";
 import { TestCycleQueryDto, TestCyclesResponseDto } from "../dtos/TestCyclesDto";
 
-export class TestCycleService {
+export class TestCyclesService {
     private zephyrScaleClient: ZephyrScaleClient;
 
     constructor(apiToken: string) {
