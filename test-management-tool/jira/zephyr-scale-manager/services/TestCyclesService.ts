@@ -10,6 +10,9 @@ export class TestCyclesService {
 
     async getTestCycles(query: TestCycleQueryDto): Promise<TestCyclesResponseDto[]> {
         const response = await this.zephyrScaleClient.get<TestCyclesResponseDto[]>('/testcycles', query);
+        // if (!response) {
+        //     throw new Error('No test cycles found or invalid response received from the server');
+        // }
         return response;
     }
 

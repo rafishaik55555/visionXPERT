@@ -7,11 +7,18 @@ export class ZephyrScaleClient {
     constructor(apiToken: string) {
         this.apiClient = axios.create({
             baseURL: "https://api.zephyrscale.smartbear.com/v2",
-            // Removed invalid 'urls' property
             headers: {
                 'Authorization': `Bearer ${apiToken}`,
                 'Content-Type': "application/json",
             },
+        });
+
+        // Add request interceptor to log the final URL with query parameters
+        this.apiClient.interceptors.request.use((config) => {
+            const queryParams = config.params ? `?${new URLSearchParams(config.params).toString()}` : '';
+            const finalUrl = `${config.baseURL}${config.url}${queryParams}`;
+            console.log("Final URL:", finalUrl);
+            return config;
         });
     }
 
