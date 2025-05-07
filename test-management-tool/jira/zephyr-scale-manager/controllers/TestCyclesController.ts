@@ -7,15 +7,12 @@ export class TestCyclesController {
         this.testCycleService = new TestCyclesService(auth); // Assuming you have a constructor that accepts auth token
     }
 
-    async getTestCycles(folderId: number, startAt: number,maxResults: number) {
+    async getTestCyclesFromFolder(folderId: number, startAt: number,maxResults: number) {
             const testCycles = await this.testCycleService.getTestCycles({
-                projectKey: "GEM",
                 folderId:folderId,
                 startAt:startAt,
                 maxResults:maxResults
             });
-
-            //add buisness logic here
         return testCycles;
     }
 }
