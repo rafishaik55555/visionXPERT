@@ -14,12 +14,12 @@ export class ZephyrScaleClient {
         });
 
         // Add request interceptor to log the final URL with query parameters
-        this.apiClient.interceptors.request.use((config) => {
-            const queryParams = config.params ? `?${new URLSearchParams(config.params).toString()}` : '';
-            const finalUrl = `${config.baseURL}${config.url}${queryParams}`;
-            console.log("Final URL:", finalUrl);
-            return config;
-        });
+        // this.apiClient.interceptors.request.use((config) => {
+        //     const queryParams = config.params ? `?${new URLSearchParams(config.params).toString()}` : '';
+        //     const finalUrl = `${config.baseURL}${config.url}${queryParams}`;
+        //     console.log("Final URL:", finalUrl);
+        //     return config;
+        // });
     }
 
     async get<T>(url: string, params?: Record<string, any>): Promise<T> {

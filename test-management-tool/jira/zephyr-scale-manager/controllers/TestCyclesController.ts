@@ -8,11 +8,15 @@ export class TestCyclesController {
     }
 
     async getTestCyclesFromFolder(folderId: number, startAt: number,maxResults: number) {
-            const testCycles = await this.testCycleService.getTestCycles({
+            const response = await this.testCycleService.getTestCycles({
                 folderId:folderId,
                 startAt:startAt,
                 maxResults:maxResults
             });
-        return testCycles;
+            // const test = testCycles.find((testCycle) => {
+            //     console.log(`Test Cycle ID: ${testCycle.total}`);
+            // });
+
+        return response;
     }
 }

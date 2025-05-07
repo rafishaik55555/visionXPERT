@@ -1,5 +1,5 @@
 import { ZephyrScaleClient } from "../clients/ZephyrScaleClient";
-import { TestCycleQueryDto, TestCyclesResponseDto } from "../dtos/TestCyclesDto";
+import { TestCycleQueryDto, TestCyclesDto } from "../dtos/TestCyclesDto";
 
 export class TestCyclesService {
     private zephyrScaleClient: ZephyrScaleClient;
@@ -8,11 +8,8 @@ export class TestCyclesService {
         this.zephyrScaleClient = new ZephyrScaleClient(apiToken);
     }
 
-    async getTestCycles(query: TestCycleQueryDto): Promise<TestCyclesResponseDto[]> {
-        const response = await this.zephyrScaleClient.get<TestCyclesResponseDto[]>('/testcycles', query);
-        // if (!response) {
-        //     throw new Error('No test cycles found or invalid response received from the server');
-        // }
+    async getTestCycles(query: TestCycleQueryDto): Promise<TestCyclesDto[]> {
+        const response = await this.zephyrScaleClient.get<TestCyclesDto[]>('/testcycles', query);
         return response;
     }
 
