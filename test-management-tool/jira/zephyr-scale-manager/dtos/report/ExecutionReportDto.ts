@@ -1,9 +1,9 @@
 import { TestCaseResultDto } from "./TestCaseResultDto";
 import { TestCycleResultSummaryDto } from "./TestCycleResultSummaryDto";
 
-//customized dto
+
 export interface ExecutionReportDto {
-    headers: string[];
+    headers: [];
     testCaseKeyResults: Record<string, TestCaseResultDto>;
     testCycleKeySummary: Record<string, TestCycleResultSummaryDto>;
 }
