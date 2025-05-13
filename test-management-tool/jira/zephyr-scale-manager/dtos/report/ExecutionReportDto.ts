@@ -3,7 +3,7 @@ import { TestCycleResultSummaryDto } from "./TestCycleResultSummaryDto";
 
 
 export interface ExecutionReportDto {
-    headers: [];
+    headers: string[];
     testCaseKeyResults: Record<string, TestCaseResultDto>;
     testCycleKeySummary: Record<string, TestCycleResultSummaryDto>;
 }

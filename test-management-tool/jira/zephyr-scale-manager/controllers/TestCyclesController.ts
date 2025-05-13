@@ -1,3 +1,4 @@
+import { TestCyclesDto } from "../dtos/TestCyclesDto";
 import { TestCyclesService } from "../services/TestCyclesService";
 
 export class TestCyclesController {
@@ -13,10 +14,9 @@ export class TestCyclesController {
                 startAt:startAt,
                 maxResults:maxResults
             });
-            // const test = testCycles.find((testCycle) => {
-            //     console.log(`Test Cycle ID: ${testCycle.total}`);
-            // });
+            const jsonString = JSON.stringify(response);
+            const jsonResponse = JSON.parse(jsonString);
 
-        return response;
+        return jsonResponse;
     }
 }
