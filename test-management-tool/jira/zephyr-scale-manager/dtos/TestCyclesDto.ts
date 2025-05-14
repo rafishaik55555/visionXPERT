@@ -1,5 +1,4 @@
 //https://api.zephyrscale.smartbear.com/v2/testcycles
-
 import { TestCycleDto } from './TestCycleDto';
 
 export interface TestCyclesDto {
@@ -11,7 +10,7 @@ export interface TestCyclesDto {
   values: TestCycleDto[];
 }
 
-export interface TestCycleQueryDto {
+export interface TestCyclesQueryDto {
   projectKey?: string;
   folderId?: number;
   jiraProjectVersionId?: string;

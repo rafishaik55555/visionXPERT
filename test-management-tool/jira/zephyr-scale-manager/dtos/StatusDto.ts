@@ -1,0 +1,1 @@
+//https://api.zephyrscale.smartbear.com/v2/statuses/{statusId}

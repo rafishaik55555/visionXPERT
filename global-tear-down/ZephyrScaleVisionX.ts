@@ -1,9 +1,6 @@
-import test from 'node:test';
 import { TestCyclesController } from '../test-management-tool/jira/zephyr-scale-manager/controllers/TestCyclesController';
 import { ExecutionReportDto} from '../test-management-tool/jira/zephyr-scale-manager/dtos/report/ExecutionReportDto';
-import { TestCyclesDto } from 'test-management-tool/jira/zephyr-scale-manager/dtos/TestCyclesDto';
 import { TestCycleDto } from 'test-management-tool/jira/zephyr-scale-manager/dtos/TestCycleDto';
-import { json } from 'stream/consumers';
 import { TestCycleResultSummaryDto } from 'test-management-tool/jira/zephyr-scale-manager/dtos/report/TestCycleResultSummaryDto';
 
 async function ZephyrScaleVisionx() {
@@ -12,7 +9,9 @@ async function ZephyrScaleVisionx() {
     const testCycleController = new TestCyclesController(auth);
 
     const response = await testCycleController.getTestCyclesFromFolder(13704643, 1, 2);
-    console.log('Fetched Test Cycles:', JSON.stringify(response, null, 2));
+    //console.log('Fetched Test Cycles:', JSON.stringify(response, null, 2));
+    const startAt = response.total > 2 ? response.total - 2 : 0;
+    const testCycles = await testCycleController.getTestCyclesFromFolder(13704643, startAt,2);
 
     let executionReportDto: ExecutionReportDto = {
         headers: [],
@@ -21,13 +20,15 @@ async function ZephyrScaleVisionx() {
     };
 
     // Iterate over the test cycle
-    response.values.forEach((testCycle: TestCycleDto) => {
+    testCycles.values.forEach((testCycle: TestCycleDto) => {
         executionReportDto.headers.push(testCycle.key, testCycle.plannedStartDate, testCycle.description);
         executionReportDto.testCycleKeySummary[testCycle.key] = {} as TestCycleResultSummaryDto;
         executionReportDto.testCycleKeySummary[testCycle.key].testCycleKey = testCycle.key;
         executionReportDto.testCycleKeySummary[testCycle.key].testCycleDate = testCycle.plannedStartDate;
         executionReportDto.testCycleKeySummary[testCycle.key].testCycleDescription = testCycle.description;
         console.log(executionReportDto);
+        var result = testCycleController.GetTestKeysAndResultsFromTestCycle(testCycle.key);
+        //result.k
     });
 }
 export default ZephyrScaleVisionx;
