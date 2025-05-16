@@ -3,6 +3,6 @@ export interface TestCycleResultSummaryDto {
     testCycleKey: string;
     testCycleDate: string;
     testCycleDescription: string;
-    resultCount: Record<string, number>;
+    resultCount: Map<string, number>;
     total: number;
 }

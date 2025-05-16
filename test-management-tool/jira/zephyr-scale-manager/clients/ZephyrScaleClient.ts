@@ -13,7 +13,7 @@ export class ZephyrScaleClient {
             },
         });
 
-        // Add request interceptor to log the final URL with query parameters
+        //Add request interceptor to log the final URL with query parameters
         // this.apiClient.interceptors.request.use((config) => {
         //     const queryParams = config.params ? `?${new URLSearchParams(config.params).toString()}` : '';
         //     const finalUrl = `${config.baseURL}${config.url}${queryParams}`;
@@ -24,7 +24,19 @@ export class ZephyrScaleClient {
 
     async get<T>(url: string, params?: Record<string, any>): Promise<T> {
         const response = await this.apiClient.get(url, { params });
-        return response.data;
+        if (await response.data === undefined) {
+            throw new Error("Response is undefined");
+        }
+        return await response.data;
+    }
+
+    async getRequest<T>(url: string): Promise<T> {
+        const response = await this.apiClient.get(url);
+        console.log("Client Response:", await response.data);
+        if (await response.data === undefined) {
+            throw new Error("Response is undefined");
+        }
+        return await response.data;
     }
 
     // async post<T>(url: string, data: any): Promise<T> {

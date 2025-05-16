@@ -8,8 +8,8 @@ export class TestCyclesService {
         this.zephyrScaleClient = new ZephyrScaleClient(apiToken);
     }
 
-    async getTestCycles(query: TestCyclesQueryDto): Promise<TestCyclesDto[]> {
-        const response = await this.zephyrScaleClient.get<TestCyclesDto[]>('/testcycles', query);
+    async getTestCycles(query: TestCyclesQueryDto): Promise<TestCyclesDto> {
+        const response = await this.zephyrScaleClient.get<TestCyclesDto>('/testcycles', query);
         return response;
     }
 

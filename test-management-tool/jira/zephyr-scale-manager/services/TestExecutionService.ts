@@ -1,5 +1,5 @@
 import { ZephyrScaleClient } from "../clients/ZephyrScaleClient";
-import { TestExecutionQueryDto, TestExecutionsDto } from "../dtos/TestExecutionsDto";
+import { TestExecutionsQueryDto, TestExecutionsDto } from "../dtos/TestExecutionsDto";
 
 export class TestExecutionService {
     private zephyrScaleClient: ZephyrScaleClient;
@@ -8,8 +8,8 @@ export class TestExecutionService {
         this.zephyrScaleClient = new ZephyrScaleClient(apiToken);
     }
 
-    async getTestExecutions(query: TestExecutionQueryDto): Promise<TestExecutionsDto[]> {
-        const response = await this.zephyrScaleClient.get<TestExecutionsDto[]>('/testexecutions', query);
+    async getTestExecutions(query: TestExecutionsQueryDto): Promise<TestExecutionsDto> {
+        const response = await this.zephyrScaleClient.get<TestExecutionsDto>('/testexecutions', query);
         return response;
     }
 }

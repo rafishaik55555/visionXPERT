@@ -2,5 +2,6 @@
 import { LinkDto } from "./LinkDto";
 
 export interface TestExecutionDto {
-    testExecutionStatus: LinkDto[]
+    testCase: LinkDto,
+    testExecutionStatus: LinkDto
 }

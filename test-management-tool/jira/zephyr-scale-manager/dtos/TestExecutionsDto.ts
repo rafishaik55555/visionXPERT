@@ -2,10 +2,15 @@
 import { TestExecutionDto } from "./TestExecutionDto";
 
 export interface TestExecutionsDto {
+    next: string;
+    startAt: number;
+    maxResults: number;
+    total: number;
+    isLast: boolean;
     values: TestExecutionDto[];
 }
 
-export interface TestExecutionQueryDto {
+export interface TestExecutionsQueryDto {
     testCycle?: string;
     onlyLastExecutions?: boolean;
     startAt?: number;
