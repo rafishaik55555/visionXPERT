@@ -2,11 +2,16 @@ import { TestCyclesController } from '../test-management-tool/jira/zephyr-scale-
 import { ExecutionReportDto} from '../test-management-tool/jira/zephyr-scale-manager/dtos/report/ExecutionReportDto';
 import { TestCycleResultSummaryDto } from 'test-management-tool/jira/zephyr-scale-manager/dtos/report/TestCycleResultSummaryDto';
 import { TestCaseResultDto } from 'test-management-tool/jira/zephyr-scale-manager/dtos/report/TestCaseResultDto';
+import { TestCaseService } from 'test-management-tool/jira/zephyr-scale-manager/services/TestCaseService';
+
 
 async function ZephyrScaleVisionx() {
 
-    const auth = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjb250ZXh0Ijp7ImJhc2VVcmwiOiJodHRwczovL3Zpc2lvbi13ZWIuYXRsYXNzaWFuLm5ldCIsInVzZXIiOnsiYWNjb3VudElkIjoiNWRkZDkzZGQzMzg0NzIwZDE4NzkzOWYxIiwidG9rZW5JZCI6IjM3NTdlN2EyLTc0MzItNGM5MC05ZTRhLWI1YWExNjdhM2UyNCJ9fSwiaXNzIjoiY29tLmthbm9haC50ZXN0LW1hbmFnZXIiLCJzdWIiOiI2N2UzZjliMS04OGM1LTMxYTctOTdmNC03NDIwN2ZkNmQ5ZjUiLCJleHAiOjE3NzEwNzQ0MDUsImlhdCI6MTczOTUzODQwNX0.T3xFidfZ_EdGRIM4E2M1bySC4Crk3lgix7KsE4r5YZY'; // Replace with your actual auth token
-    const testCycleController = new TestCyclesController(auth);
+    const jiraUsername = 'ibrahim.reyes@essilor.com';
+    const jiraPassword = 'ATATT3xFfGF0IIUqYxrbcBf0T-Dgbqq3ZHoTAv7MR8ZJ4uQd3fSK6XsiZk3yYW0X5qBJZDSA9oi-O9U72CKA8yy-eeYtxvIV-ImNFv95UkPTZIFTZKqToMUBLOlrv4Th1RU4pMbyE9qzp7vjo-vz0Et0Xn7-u331k5-skw7yeV1NCEY8cvcBGvQ=0B034DCC';
+    const zephyrAuth = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjb250ZXh0Ijp7ImJhc2VVcmwiOiJodHRwczovL3Zpc2lvbi13ZWIuYXRsYXNzaWFuLm5ldCIsInVzZXIiOnsiYWNjb3VudElkIjoiNWRkZDkzZGQzMzg0NzIwZDE4NzkzOWYxIiwidG9rZW5JZCI6IjM3NTdlN2EyLTc0MzItNGM5MC05ZTRhLWI1YWExNjdhM2UyNCJ9fSwiaXNzIjoiY29tLmthbm9haC50ZXN0LW1hbmFnZXIiLCJzdWIiOiI2N2UzZjliMS04OGM1LTMxYTctOTdmNC03NDIwN2ZkNmQ5ZjUiLCJleHAiOjE3NzEwNzQ0MDUsImlhdCI6MTczOTUzODQwNX0.T3xFidfZ_EdGRIM4E2M1bySC4Crk3lgix7KsE4r5YZY'; // Replace with your actual auth token
+    const testCycleController = new TestCyclesController(zephyrAuth);
+    const testCaseService = new TestCaseService(zephyrAuth);
 
     const response = await testCycleController.getTestCyclesFromFolder(13704643, 1, 2);
     const startAt =  response.total > 2 ? response.total - 2 : 0;
@@ -49,7 +54,13 @@ async function ZephyrScaleVisionx() {
                 const tcResult = {} as TestCaseResultDto;
                 tcResult.testCaseKey = testCaseKey;
 
-                const testCase = 
+                const testCase = await testCaseService.getTestCase(testCaseKey);
+                tcResult.testCaseDescription = testCase.name.length > 100 ? testCase.name.substring(0, 100) + '...' : testCase.name;
+                tcResult.testCycleKeyResult[testCycleDto.key] = resultKey;
+
+                if (testCase.owner.accountId !== undefined) {
+
+                }
             }
 
             console.log(

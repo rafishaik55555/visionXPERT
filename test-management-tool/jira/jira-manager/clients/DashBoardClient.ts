@@ -1,4 +1,4 @@
-import { DashBoardController } from './controllers/DashBoardController';
+import { DashBoardController } from '../controllers/DashBoardController';
 
 export class DashBoardClient {
   private readonly jiraUrl: string;
