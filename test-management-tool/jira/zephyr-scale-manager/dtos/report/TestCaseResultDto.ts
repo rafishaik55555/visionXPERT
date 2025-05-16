@@ -3,5 +3,5 @@ export interface TestCaseResultDto {
   testCaseKey: string;
   testCaseDescription: string;
   testCasesOwner: string;
-  testCycleKeyResult: Map<string, string>;
+  testCycleKeyResult: Record<string, string>;
 }

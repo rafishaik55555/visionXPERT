@@ -32,20 +32,17 @@ async function ZephyrScaleVisionx() {
         const results = await testCycleController.GetTestKeysAndResultsFromTestCycle(testCycleDto.key);
         //console.log('Test result:', results);
 
-        //count  the result
-        for (const testCaseKey of results.keys()) {
+        // If results is an object, iterate over its keys
+        for (const testCaseKey of Object.keys(results)) {
             //console.log('Test case key:', testCaseKey);
-            const resultKey = results.get(testCaseKey);
-            const resultCountMap = executionReportDto.testCycleKeySummary[testCycleDto.key].resultCount = new Map<string, number>();
+            const resultKey = results[testCaseKey];
+            const resultCountMap = executionReportDto.testCycleKeySummary[testCycleDto.key].resultCount = executionReportDto.testCycleKeySummary[testCycleDto.key].resultCount || {};
             if (resultKey !== undefined) {
 
-                if (resultCountMap.has(resultKey)) {
-                    resultCountMap.set(
-                        resultKey,
-                        resultCountMap.get(resultKey)! + 1
-                    );
+                if (resultCountMap[resultKey]) {
+                    resultCountMap[resultKey] += 1;
                 } else {
-                    resultCountMap.set(resultKey, 1);
+                    resultCountMap[resultKey] = 1;
                 }
             } else {
                 throw new Error(`Result key not found for test case key: ${testCaseKey}`);
@@ -53,15 +50,14 @@ async function ZephyrScaleVisionx() {
             // Print resultCountMap after each update
             console.log(
                 `resultCountMap for testCycleKey ${testCycleDto.key}:`,
-                Object.fromEntries(resultCountMap)
+                resultCountMap
             );
 
             console.log(
                 "executionReportDto:",
-                JSON.stringify(executionReportDto.testCycleKeySummary.resultCount, null, 2)
+                JSON.stringify(executionReportDto, null, 2)
             );
         }
-
     }
 }
 export default ZephyrScaleVisionx;

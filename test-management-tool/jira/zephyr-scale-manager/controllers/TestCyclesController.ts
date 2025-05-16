@@ -28,7 +28,7 @@ export class TestCyclesController {
         return response;
     }
 
-    async GetTestKeysAndResultsFromTestCycle(testCycleKey: string): Promise<Map<string, string>> {
+    async GetTestKeysAndResultsFromTestCycle(testCycleKey: string): Promise<Record<string, string>> {
         const response = await this.testExecutionService.getTestExecutions({
             testCycle: testCycleKey,
             onlyLastExecutions: true,
@@ -39,30 +39,30 @@ export class TestCyclesController {
 
         if(response.total === 0) {
             console.log(`****** No test executions found for test cycle: ${testCycleKey} ******`);
-            return new Map<string, string>();
+            return {}
         }
 
-        const testIdsStatus: Map<string, string> = new Map<string, string>();
-        const cachedStatus: Map<string, string> = new Map<string, string>();
+        const testIdsStatus: Record<string, string> = {};
+        const cachedStatus: Record<string, string> = {};
 
         for (const value of response.values as TestExecutionDto[]) {
             const statusId = value.testExecutionStatus.self.split('/').pop() ?? "";
-            if (!cachedStatus.has(statusId)) {
+            if (!cachedStatus[statusId]) {
                 const status = await this.testStatusService.getStatus(value.testExecutionStatus.self);
                 console.log(`****** CACHED: ${statusId} - ${status.name} ******`);
-                cachedStatus.set(statusId, status.name);
+                cachedStatus[statusId] = status.name;
             }
 
             const regex = /testcases\/([\w\d-]*)\//;
             const match = value.testCase.self.match(regex);
             const tcKey = match ? match[1] : "";
-            console.log(`****** TEST CASE: ${tcKey} - ${cachedStatus.get(statusId)} ******`);
+            console.log(`****** TEST CASE: ${tcKey} - ${cachedStatus[statusId]} ******`);
 
-            if (!testIdsStatus.has(tcKey)) {
-                testIdsStatus.set(tcKey, cachedStatus.get(statusId) ?? "");
+            if (!testIdsStatus[tcKey]) {
+                testIdsStatus[tcKey] = cachedStatus[statusId] ?? "";
                 console.log(testIdsStatus);
             } else {
-                console.log(`****** IGNORING: Result for this test case is duplicated: ${tcKey} - ${cachedStatus.get(statusId)} ******`);
+                console.log(`****** IGNORING: Result for this test case is duplicated: ${tcKey} - ${cachedStatus[statusId]} ******`);
             }
         }
 
