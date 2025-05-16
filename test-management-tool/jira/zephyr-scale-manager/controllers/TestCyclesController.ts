@@ -2,10 +2,8 @@ import { TestExecutionService } from "../services/TestExecutionService";
 import { TestCyclesService } from "../services/TestCyclesService";
 import { TestExecutionDto } from "../dtos/TestExecutionDto";
 import { TestStatusService} from "../services/TestStatusService";
-import { StatusDto } from "../dtos/StatusDto";
-import { TestExecutionsDto } from "../dtos/TestExecutionsDto";
 import { TestCyclesDto } from "../dtos/TestCyclesDto";
-import { T } from "node_modules/@faker-js/faker/dist/airline-CBNP41sR";
+
 
 export class TestCyclesController {
     private testCycleService: TestCyclesService; // Replace `any` with the actual type of your service
