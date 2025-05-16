@@ -24,8 +24,6 @@ export class TestCyclesController {
             startAt:startAt,
             maxResults:maxResults
         });
-        // const jsonString = JSON.stringify(response);
-        // const jsonResponse = JSON.parse(jsonString);
 
         return response;
     }
@@ -51,10 +49,8 @@ export class TestCyclesController {
             const statusId = value.testExecutionStatus.self.split('/').pop() ?? "";
             if (!cachedStatus.has(statusId)) {
                 const status = await this.testStatusService.getStatus(value.testExecutionStatus.self);
-
                 console.log(`****** CACHED: ${statusId} - ${status.name} ******`);
                 cachedStatus.set(statusId, status.name);
-                console.log(cachedStatus);
             }
 
             const regex = /testcases\/([\w\d-]*)\//;
@@ -64,6 +60,7 @@ export class TestCyclesController {
 
             if (!testIdsStatus.has(tcKey)) {
                 testIdsStatus.set(tcKey, cachedStatus.get(statusId) ?? "");
+                console.log(testIdsStatus);
             } else {
                 console.log(`****** IGNORING: Result for this test case is duplicated: ${tcKey} - ${cachedStatus.get(statusId)} ******`);
             }

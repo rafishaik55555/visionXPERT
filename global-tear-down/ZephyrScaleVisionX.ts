@@ -27,51 +27,41 @@ async function ZephyrScaleVisionx() {
         executionReportDto.testCycleKeySummary[testCycleDto.key].testCycleDate = testCycleDto.plannedStartDate;
         executionReportDto.testCycleKeySummary[testCycleDto.key].testCycleDescription = testCycleDto.description;
 
-
-        console.log(JSON.stringify(executionReportDto, null, 2));
+        //console.log(JSON.stringify(executionReportDto, null, 2));
+        console.log('Test cycle key:', testCycleDto.key);
         const results = await testCycleController.GetTestKeysAndResultsFromTestCycle(testCycleDto.key);
-        console.log('Test result:', results);
+        //console.log('Test result:', results);
 
+        //count  the result
         for (const testCaseKey of results.keys()) {
-             console.log('Test case key:', testCaseKey);
-            if (!executionReportDto.testCycleKeySummary[testCycleDto.key].resultCount.has(testCaseKey)) {
-                executionReportDto.testCycleKeySummary[testCycleDto.key].resultCount.set(testCaseKey, 1);
+            //console.log('Test case key:', testCaseKey);
+            const resultKey = results.get(testCaseKey);
+            const resultCountMap = executionReportDto.testCycleKeySummary[testCycleDto.key].resultCount = new Map<string, number>();
+            if (resultKey !== undefined) {
+
+                if (resultCountMap.has(resultKey)) {
+                    resultCountMap.set(
+                        resultKey,
+                        resultCountMap.get(resultKey)! + 1
+                    );
+                } else {
+                    resultCountMap.set(resultKey, 1);
+                }
+            } else {
+                throw new Error(`Result key not found for test case key: ${testCaseKey}`);
             }
+            // Print resultCountMap after each update
+            console.log(
+                `resultCountMap for testCycleKey ${testCycleDto.key}:`,
+                Object.fromEntries(resultCountMap)
+            );
+
+            console.log(
+                "executionReportDto:",
+                JSON.stringify(executionReportDto.testCycleKeySummary.resultCount, null, 2)
+            );
         }
 
-        // Object.keys(results).forEach(testCaseKey => {
-        //      console.log('Test case key:', JSON.stringify(executionReportDto.testCycleKeySummary[testCycleDto.key].resultCount.get(testCaseKey), null, 2));
-        // });
-
-        // Object.keys(result).forEach(testCaseKey => {
-        //     if (executionReportDto.testCycleKeySummary[testCycleDto.key].resultCount.has(testCaseKey)) {
-        //         executionReportDto.testCycleKeySummary[testCycleDto.key].resultCount.set(
-        //             testCaseKey,
-        //             executionReportDto.testCycleKeySummary[testCycleDto.key].resultCount.get(testCaseKey)! + 1
-        //         );
-        //     }
-        // });
-        console.log(JSON.stringify(executionReportDto, null, 2));
     }
-    // testCycles.values.forEach(async (testCycleDto: TestCycleDto) => {
-
-    //     executionReportDto.headers.push(testCycleDto.key, testCycleDto.plannedStartDate, testCycleDto.description);
-    //     executionReportDto.testCycleKeySummary[testCycleDto.key] = {} as TestCycleResultSummaryDto;
-    //     executionReportDto.testCycleKeySummary[testCycleDto.key].testCycleKey = testCycleDto.key;
-    //     executionReportDto.testCycleKeySummary[testCycleDto.key].testCycleDate = testCycleDto.plannedStartDate;
-    //     executionReportDto.testCycleKeySummary[testCycleDto.key].testCycleDescription = testCycleDto.description;
-
-    //     console.log(JSON.stringify(executionReportDto, null, 2));
-    //     const result =  await testCycleController.GetTestKeysAndResultsFromTestCycle(testCycleDto.key);
-    //     console.log('Test result:', JSON.stringify(result, null, 2));
-
-    //     Object.keys(result).forEach(testCaseKey => {
-    //         if(executionReportDto.testCycleKeySummary[testCycleDto.key].resultCount.has(testCaseKey)) {
-    //            executionReportDto.testCycleKeySummary[testCycleDto.key].resultCount.set(testCaseKey, executionReportDto.testCycleKeySummary[testCaseKey].resultCount.get(testCaseKey)! + 1);
-    //         }
-    //     });
-    //     console.log(JSON.stringify(result, null, 2));
-    //     console.log(JSON.stringify(executionReportDto, null, 2));
-    // });
 }
 export default ZephyrScaleVisionx;
