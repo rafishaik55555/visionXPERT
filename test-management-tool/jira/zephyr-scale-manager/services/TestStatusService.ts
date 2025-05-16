@@ -11,7 +11,7 @@ export class TestStatusService {
     }
 
     async getStatus(path: string): Promise<StatusDto> {
-        const response = await this.zephyrScaleClient.getRequest<StatusDto>(path);
+        const response = await this.zephyrScaleClient.get<StatusDto>(path);
         return response;
     }
 }

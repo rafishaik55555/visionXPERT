@@ -34,7 +34,6 @@ export class TestCyclesController {
             startAt: 0
         });
 
-
         if(response.total === 0) {
             console.log(`****** No test executions found for test cycle: ${testCycleKey} ******`);
             return {}

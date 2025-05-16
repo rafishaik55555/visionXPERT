@@ -22,28 +22,20 @@ export class ZephyrScaleClient {
         // });
     }
 
-    async get<T>(url: string, params?: Record<string, any>): Promise<T> {
-        const response = await this.apiClient.get(url, { params });
+    async get<T>(path: string, params?: Record<string, any>): Promise<T> {
+        const response = await this.apiClient.get(path, { params });
         if (await response.data === undefined) {
             throw new Error("Response is undefined");
         }
         return await response.data;
     }
 
-    async getRequest<T>(url: string): Promise<T> {
-        const response = await this.apiClient.get(url);
-        if (await response.data === undefined) {
-            throw new Error("Response is undefined");
-        }
-        return await response.data;
+    async post<T>(path: string,bodyData: String, params?: Record<string, any>): Promise<T> {
+        const response = await this.apiClient.post(path, bodyData, { params });
+        return response.data;
     }
 
-    // async post<T>(url: string, data: any): Promise<T> {
-    //     const response = await this.apiClient.post(url, data);
-    //     return response.data;
-    // }
-
-    // async delete(url: string): Promise<void> {
-    //     await this.apiClient.delete(url);
-    // }
+    async delete(url: string): Promise<void> {
+        await this.apiClient.delete(url);
+    }
 }
