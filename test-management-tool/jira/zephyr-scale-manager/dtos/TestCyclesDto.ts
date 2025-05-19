@@ -1,4 +1,4 @@
-//https://api.zephyrscale.smartbear.com/v2/testcycles
+// https://api.zephyrscale.smartbear.com/v2/testcycles
 import { TestCycleDto } from './TestCycleDto';
 
 export interface TestCyclesDto {

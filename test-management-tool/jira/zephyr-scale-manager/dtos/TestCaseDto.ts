@@ -1,9 +1,9 @@
-//https://api.zephyrscale.smartbear.com/v2/testcases/{testCaseKey}
+// https://api.zephyrscale.smartbear.com/v2/testcases/{testCaseKey}
 
-import { LinkDto } from "./LinkDto";
+import { LinkDto } from './LinkDto';
 
 export interface TestCaseDto {
-    key: string;
-    name: string;
-    owner: LinkDto;
+  key: string;
+  name: string;
+  owner: LinkDto;
 }

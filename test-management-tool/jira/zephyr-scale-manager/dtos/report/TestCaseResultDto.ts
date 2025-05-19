@@ -1,4 +1,4 @@
-//customized dto
+// customized dto
 export interface TestCaseResultDto {
   testCaseKey: string;
   testCaseDescription: string;
