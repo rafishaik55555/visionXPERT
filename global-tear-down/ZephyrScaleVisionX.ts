@@ -35,7 +35,6 @@ async function ZephyrScaleVisionx() {
         const result = await testCycleController.GetTestKeysAndResultsFromTestCycle(testCycleDto.key);
 
         for (const testCaseKey of Object.keys(result)) {
-            //console.log('Test case key:', testCaseKey);
             const resultKey = result[testCaseKey];
             const resultCountMap = executionReportDto.testCycleKeySummary[testCycleDto.key].resultCount = executionReportDto.testCycleKeySummary[testCycleDto.key].resultCount || {};
             if (resultKey !== undefined) {
@@ -48,14 +47,15 @@ async function ZephyrScaleVisionx() {
             } else {
                 throw new Error(`Result key not found for test case key: ${testCaseKey}`);
             }
-            //Add results
-            let testCaseKeyResultsSummary = executionReportDto.testCaseKeyResults[testCaseKey] = {} as TestCaseResultDto;
-            if(testCaseKey in testCaseKeyResultsSummary) {
-                testCaseKeyResultsSummary.testCycleKeyResult = {};
-                if (!testCaseKeyResultsSummary.testCycleKeyResult[testCycleDto.key]) {
-                    testCaseKeyResultsSummary.testCycleKeyResult[testCycleDto.key] = result[testCaseKey];
+            //Add value in testCycKeyresult
+            executionReportDto.testCaseKeyResults = executionReportDto.testCaseKeyResults || {};
+            if(testCaseKey in executionReportDto.testCaseKeyResults) {
+                executionReportDto.testCaseKeyResults[testCaseKey].testCycleKeyResult = executionReportDto.testCaseKeyResults[testCaseKey].testCycleKeyResult || {};
+                if (!executionReportDto.testCaseKeyResults[testCaseKey].testCycleKeyResult[testCycleDto.key]) {
+                    executionReportDto.testCaseKeyResults[testCaseKey].testCycleKeyResult[testCycleDto.key] = result[testCaseKey];
                 }
             }else {
+                //Assigning test case key to testCaseKey property
                 const testCaseResultDto = {} as TestCaseResultDto;
                 testCaseResultDto.testCaseKey = testCaseKey;
 
