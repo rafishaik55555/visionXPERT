@@ -20,9 +20,9 @@ export class DashBoardClient {
 
   // will obsolete this method in the future since we need to have customized html report for teams
   async captureGadgetImage(): Promise<void> {
-    // const dashboardId = await this.dashBoardController.retrieveGadgetLink(this.dashboardName);
-    // const gadgetId = await this.dashBoardController.retrieveGadget(this.dashboardName, this.gagetTitle);
-    // const dashboardUrl = `${this.jiraUrl}/jira/dashboards/${dashboardId}?maximized=${gadgetId}`;
-    // console.log('Dashboard URL:', dashboardUrl);
+    const dashboardId = await this.dashBoardController.retrieveGadgetLink(this.dashboardName);
+    const gadgetId = await this.dashBoardController.retrieveGadget(this.dashboardName, this.gagetTitle);
+    const dashboardUrl = `${this.jiraUrl}/jira/dashboards/${dashboardId}?maximized=${gadgetId}`;
+    console.log('Dashboard URL:', dashboardUrl);
   }
 }

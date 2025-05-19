@@ -4,18 +4,18 @@ import axios, { AxiosInstance } from "axios";
 export class JiraClient {
     private apiClient: AxiosInstance;
     private readonly userName: string;
-    private readonly userAuthKey: string;
+    private readonly userToken: string;
 
-    constructor(usernName: string, userAuthKey: string) {
+    constructor(usernName: string, userToken: string) {
         this.userName = usernName;
-        this.userAuthKey = userAuthKey;
-        const authToken = Buffer.from(`${this.userName}:${this.userAuthKey}`).toString('base64');
+        this.userToken = userToken;
+        const authToken = Buffer.from(`${this.userName}:${this.userToken}`).toString('base64');
         this.apiClient = axios.create({
-            baseURL: "https://vision-web.atlassian.net",
+            baseURL: "https://vision-web.atlassian.net/rest/api/2",
             headers: {
-                'Authorization': `Bearer ${authToken}`,
-                'Content-Type': "application/json",
-            },
+                'Authorization': `Basic ${authToken}`,
+                'Content-Type': `application/json`
+            }
         });
 
         //Add request interceptor to log the final URL with query parameters

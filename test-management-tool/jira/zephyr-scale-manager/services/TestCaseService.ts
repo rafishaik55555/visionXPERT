@@ -9,7 +9,7 @@ export class TestCaseService {
     }
 
     async getTestCase(testCaseKey: string): Promise<TestCaseDto> {
-        const response = await this.zephyrScaleClient.get<TestCaseDto>(`/testcycles/${testCaseKey}`);
+        const response = await this.zephyrScaleClient.get<TestCaseDto>(`/testcases/${testCaseKey}`);
         return response;
     }
 

@@ -1,5 +1,3 @@
-//https://api.zephyrscale.smartbear.com/v2/statuses/{statusId}
-
 import { ZephyrScaleClient } from "../clients/ZephyrScaleClient";
 import { StatusDto } from "../dtos/StatusDto";
 

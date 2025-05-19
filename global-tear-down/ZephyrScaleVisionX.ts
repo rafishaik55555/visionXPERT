@@ -3,12 +3,13 @@ import { ExecutionReportDto} from '../test-management-tool/jira/zephyr-scale-man
 import { TestCycleResultSummaryDto } from 'test-management-tool/jira/zephyr-scale-manager/dtos/report/TestCycleResultSummaryDto';
 import { TestCaseResultDto } from 'test-management-tool/jira/zephyr-scale-manager/dtos/report/TestCaseResultDto';
 import { TestCaseService } from 'test-management-tool/jira/zephyr-scale-manager/services/TestCaseService';
-
+import { UserService } from 'test-management-tool/jira/jira-manager/services/UserService';
 
 async function ZephyrScaleVisionx() {
 
     const jiraUsername = 'ibrahim.reyes@essilor.com';
-    const jiraPassword = 'ATATT3xFfGF0IIUqYxrbcBf0T-Dgbqq3ZHoTAv7MR8ZJ4uQd3fSK6XsiZk3yYW0X5qBJZDSA9oi-O9U72CKA8yy-eeYtxvIV-ImNFv95UkPTZIFTZKqToMUBLOlrv4Th1RU4pMbyE9qzp7vjo-vz0Et0Xn7-u331k5-skw7yeV1NCEY8cvcBGvQ=0B034DCC';
+    const jiraUserToken = 'ATATT3xFfGF0IIUqYxrbcBf0T-Dgbqq3ZHoTAv7MR8ZJ4uQd3fSK6XsiZk3yYW0X5qBJZDSA9oi-O9U72CKA8yy-eeYtxvIV-ImNFv95UkPTZIFTZKqToMUBLOlrv4Th1RU4pMbyE9qzp7vjo-vz0Et0Xn7-u331k5-skw7yeV1NCEY8cvcBGvQ=0B034DCC';
+    const userService = new UserService(jiraUsername, jiraUserToken);
     const zephyrAuth = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjb250ZXh0Ijp7ImJhc2VVcmwiOiJodHRwczovL3Zpc2lvbi13ZWIuYXRsYXNzaWFuLm5ldCIsInVzZXIiOnsiYWNjb3VudElkIjoiNWRkZDkzZGQzMzg0NzIwZDE4NzkzOWYxIiwidG9rZW5JZCI6IjM3NTdlN2EyLTc0MzItNGM5MC05ZTRhLWI1YWExNjdhM2UyNCJ9fSwiaXNzIjoiY29tLmthbm9haC50ZXN0LW1hbmFnZXIiLCJzdWIiOiI2N2UzZjliMS04OGM1LTMxYTctOTdmNC03NDIwN2ZkNmQ5ZjUiLCJleHAiOjE3NzEwNzQ0MDUsImlhdCI6MTczOTUzODQwNX0.T3xFidfZ_EdGRIM4E2M1bySC4Crk3lgix7KsE4r5YZY'; // Replace with your actual auth token
     const testCycleController = new TestCyclesController(zephyrAuth);
     const testCaseService = new TestCaseService(zephyrAuth);
@@ -48,21 +49,31 @@ async function ZephyrScaleVisionx() {
                 throw new Error(`Result key not found for test case key: ${testCaseKey}`);
             }
             //Add results
-            if(executionReportDto.testCaseKeyResults[testCaseKey]) {
-                executionReportDto.testCaseKeyResults[testCaseKey].testCycleKeyResult[testCycleDto.key] = resultKey;
-            }else {
-                const tcResult = {} as TestCaseResultDto;
-                tcResult.testCaseKey = testCaseKey;
-
-                const testCase = await testCaseService.getTestCase(testCaseKey);
-                tcResult.testCaseDescription = testCase.name.length > 100 ? testCase.name.substring(0, 100) + '...' : testCase.name;
-                tcResult.testCycleKeyResult[testCycleDto.key] = resultKey;
-
-                if (testCase.owner.accountId !== undefined) {
-
+            let testCaseKeyResultsSummary = executionReportDto.testCaseKeyResults[testCaseKey] = {} as TestCaseResultDto;
+            if(testCaseKey in testCaseKeyResultsSummary) {
+                testCaseKeyResultsSummary.testCycleKeyResult = {};
+                if (!testCaseKeyResultsSummary.testCycleKeyResult[testCycleDto.key]) {
+                    testCaseKeyResultsSummary.testCycleKeyResult[testCycleDto.key] = result[testCaseKey];
                 }
-            }
+            }else {
+                const testCaseResultDto = {} as TestCaseResultDto;
+                testCaseResultDto.testCaseKey = testCaseKey;
 
+                //TC description
+                testCaseResultDto.testCycleKeyResult = {};
+                const testCase = await testCaseService.getTestCase(testCaseKey);
+                testCaseResultDto.testCaseDescription = testCase.name.length > 100 ? testCase.name.substring(0, 100) + '...' : testCase.name;
+                testCaseResultDto.testCycleKeyResult[testCycleDto.key] = resultKey;
+
+                //TC owner
+                if (testCase.owner.accountId !== undefined) {
+                    const user = await userService.getUser({ accountId: testCase.owner.accountId });
+                    testCaseResultDto.testCasesOwner = user.displayName;
+                } else {
+                    testCaseResultDto.testCasesOwner = 'Unassigned';
+                }
+                executionReportDto.testCaseKeyResults[testCaseKey] = testCaseResultDto;
+            }
             console.log(
                 "executionReportDto:",
                 JSON.stringify(executionReportDto, null, 2)

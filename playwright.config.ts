@@ -139,5 +139,6 @@ export default defineConfig({
   ],
   /* for testing only */
   /* Specify the post script file */
-    globalTeardown: './global-tear-down/ZephyrScaleVisionX.ts'//'./example.ts'
-});
+  globalTeardown: './global-tear-down/ZephyrScaleVisionX.ts'
+  // globalTeardown: './global-tear-down/globalTeardown.ts'
+  });
