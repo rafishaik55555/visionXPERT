@@ -1,25 +1,37 @@
+// clients/ZephyrScaleClient.ts
 import axios, { AxiosInstance } from 'axios';
 
 export class ZephyrScaleClient {
-  private readonly apiClient: AxiosInstance;
+  private apiClient: AxiosInstance;
 
-  constructor(private readonly baseUrl: string, private readonly authToken: string) {
+  constructor(apiToken: string) {
     this.apiClient = axios.create({
-      baseURL: this.baseUrl,
+      baseURL: 'https://api.zephyrscale.smartbear.com/v2',
       headers: {
-        Authorization: `Bearer ${this.authToken}`,
-        'Content-Type': 'application/json',
-      },
+        'Authorization': `Bearer ${apiToken}`,
+        'Content-Type': 'application/json'
+      }
     });
+
+    // Add request interceptor to log the final URL with query parameters
+    // this.apiClient.interceptors.request.use((config) => {
+    //     const queryParams = config.params ? `?${new URLSearchParams(config.params).toString()}` : '';
+    //     const finalUrl = `${config.baseURL}${config.url}${queryParams}`;
+    //     console.log("Final URL:", finalUrl);
+    //     return config;
+    // });
   }
 
-  async get<T>(url: string, params?: Record<string, any>): Promise<T> {
-    const response = await this.apiClient.get<T>(url, { params });
-    return response.data;
+  async get<T>(path: string, params?: Record<string, any>): Promise<T> {
+    const response = await this.apiClient.get(path, { params });
+    if (await response.data === undefined) {
+      throw new Error('Response is undefined');
+    }
+    return await response.data;
   }
 
-  async post<T>(url: string, data: any): Promise<T> {
-    const response = await this.apiClient.post<T>(url, data);
+  async post<T>(path: string, bodyData: string, params?: Record<string, any>): Promise<T> {
+    const response = await this.apiClient.post(path, bodyData, { params });
     return response.data;
   }
 

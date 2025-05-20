@@ -3,14 +3,14 @@ import axios, { AxiosInstance } from 'axios';
 export class DashboardService {
   private readonly apiClient: AxiosInstance;
   private readonly baseUrl: string;
-  private readonly username: string;
-  private readonly password: string;
+  private readonly userName: string;
+  private readonly userAuthKey: string;
 
-  constructor(baseUrl: string, username: string, password: string) {
+  constructor(baseUrl: string, userName: string, userAuthKey: string) {
     this.baseUrl = baseUrl;
-    this.username = username;
-    this.password = password;
-    const authToken = Buffer.from(`${this.username}:${this.password}`).toString('base64');
+    this.userName = userName;
+    this.userAuthKey = userAuthKey;
+    const authToken = Buffer.from(`${this.userName}:${this.userAuthKey}`).toString('base64');
     this.apiClient = axios.create({
       baseURL: this.baseUrl,
       headers: {
