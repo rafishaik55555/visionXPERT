@@ -82,7 +82,7 @@ export default defineConfig({
         // storageState: STORAGE_STATE_LOGIN,
         launchOptions: {
           args: ['--disable-web-security', '--start-maximized'],
-          headless: process.env.BROWSER_MODE ? undefined : false
+          headless: process.env.BROWSER_MODE ? undefined : true
         }
       }
     },
