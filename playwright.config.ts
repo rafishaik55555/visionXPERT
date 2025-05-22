@@ -82,7 +82,7 @@ export default defineConfig({
         // storageState: STORAGE_STATE_LOGIN,
         launchOptions: {
           args: ['--disable-web-security', '--start-maximized'],
-          headless: process.env.BROWSER_MODE ? undefined : true
+          headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
     },
@@ -96,7 +96,7 @@ export default defineConfig({
         userAgent: Constants.AUTOMATION_USER_AGENT,
         launchOptions: {
           args: ['--disable-web-security', '--start-maximized'],
-          headless: process.env.BROWSER_MODE ? undefined : false
+          headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
     },
@@ -110,7 +110,7 @@ export default defineConfig({
         userAgent: Constants.AUTOMATION_USER_AGENT,
         launchOptions: {
           args: ['--disable-web-security', '--start-maximized'],
-          headless: process.env.BROWSER_MODE ? undefined : false
+          headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
     },
@@ -126,7 +126,7 @@ export default defineConfig({
         deviceScaleFactor: 1, // Zoom out by reducing the scale factor
         launchOptions: {
           args: ['--disable-web-security', '--start-maximized'],
-          headless: process.env.BROWSER_MODE ? undefined : false
+          headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
     }
