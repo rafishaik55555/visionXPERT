@@ -4,9 +4,9 @@ import axios, { AxiosInstance } from 'axios';
 export class ZephyrScaleClient {
   private apiClient: AxiosInstance;
 
-  constructor(apiToken: string) {
+  constructor(url: string, apiToken: string) {
     this.apiClient = axios.create({
-      baseURL: 'https://api.zephyrscale.smartbear.com/v2',
+      baseURL: `${url}`,
       headers: {
         'Authorization': `Bearer ${apiToken}`,
         'Content-Type': 'application/json'

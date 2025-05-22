@@ -1,4 +1,5 @@
 import { test, expect } from '@test-setup/BaseTest';
+import { APPCONFIG } from 'config/env';
 
 test.describe('Login > Validate user is unable to login with invalid credentials', { tag: '@smoke' }, () => {
   test('[T44891]', async ({ loginPage }) => {
@@ -24,7 +25,7 @@ test.describe('Login > Verify user can successfully log into VisionX', { tag: '@
     await loginPage.navigate();
     await loginPage.login();
     const userFullName = await headerPage.get_userIconUsername_label();
-    expect(userFullName).toContain('GeminiSITUser1'); // temporary hardcoded user firstname
+    expect(userFullName).toContain(APPCONFIG.Pp1.VisionX.App.User.AdminRole.UserFirstName);
     await expect(page).toHaveURL(/dashboard/);
   });
 });

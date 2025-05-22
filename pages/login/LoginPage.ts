@@ -1,4 +1,4 @@
-import { CONFIG } from '../../config/env.admin.stage';
+import { APPCONFIG } from '../../config/env';
 import { DashBoardPage } from '@pages/home/dashboard/DashBoardPage';
 import { type Page, type Locator } from '@playwright/test';
 
@@ -21,11 +21,11 @@ export class LoginPage {
 
   // Navigate to the login page using environment variable for BASE_URL
   async navigate() {
-    await this.page.goto(`${CONFIG.BASE_URL}/`);
+    await this.page.goto(`${APPCONFIG.Pp1.VisionX.App.URL}`);
   }
 
   // Perform login using credentials from environment variables
-  async login(username = CONFIG.ADMIN_USER, password = CONFIG.ADMIN_PASS) {
+  async login(username = APPCONFIG.Pp1.VisionX.App.User.AdminRole.Username, password =APPCONFIG.Pp1.VisionX.App.User.AdminRole.Password) {
     const dashBoardPage = new DashBoardPage(this.page);
 
     await this.userNameTextBox.fill(username);
