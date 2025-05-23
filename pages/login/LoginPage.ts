@@ -35,6 +35,7 @@ export class LoginPage {
     await this.signInButton.click();
 
     await dashBoardPage.dashBoardLazyLoad.waitFor({ state: 'attached' });
+    await dashBoardPage.dashBoardLazyLoad.waitFor({ state: 'visible' });
     await dashBoardPage.dashBoardLazyLoad.waitFor({ state: 'hidden' });
   }
 
