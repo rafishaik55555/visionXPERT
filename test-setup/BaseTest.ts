@@ -18,6 +18,7 @@ export const test = baseTest.extend<HookFixture>({
   page: async ({ context }, use) => {
     // This code runs before each test
     const page = await context.newPage();
+    await page.addStyleTag({ content: '* { animation: none !important; transition: none !important; }' });
     page.setDefaultTimeout(60000); // Set timeout for action (60 seconds)
     page.setDefaultNavigationTimeout(120000); // Set timeout for navigating the page (120 seconds)
     await use(page);
