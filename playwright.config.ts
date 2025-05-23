@@ -80,8 +80,9 @@ export default defineConfig({
         userAgent: Constants.AUTOMATION_USER_AGENT,
         // Set the storage state here if you have only one user to login.
         // storageState: STORAGE_STATE_LOGIN,
+        viewport: { width: 1280, height: 800 },
         launchOptions: {
-          args: ['--disable-web-security', '--start-maximized'],
+          args: ['--use-gl=egl','--disable-web-security', '--start-maximized', '--no-sandbox'],
           headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
@@ -94,8 +95,9 @@ export default defineConfig({
         channel: 'msedge',
         testIdAttribute: 'data-test',
         userAgent: Constants.AUTOMATION_USER_AGENT,
+        viewport: { width: 1280, height: 800 },
         launchOptions: {
-          args: ['--disable-web-security', '--start-maximized'],
+          args: ['--use-gl=egl','--disable-web-security', '--start-maximized', '--no-sandbox'],
           headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
@@ -108,8 +110,9 @@ export default defineConfig({
         channel: 'firefox',
         testIdAttribute: 'data-test',
         userAgent: Constants.AUTOMATION_USER_AGENT,
+        viewport: { width: 1280, height: 800 },
         launchOptions: {
-          args: ['--disable-web-security', '--start-maximized'],
+          args: ['--use-gl=egl','--disable-web-security', '--start-maximized', '--no-sandbox'],
           headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
@@ -122,10 +125,10 @@ export default defineConfig({
         channel: 'webkit',
         testIdAttribute: 'data-test',
         userAgent: Constants.AUTOMATION_USER_AGENT,
-        viewport: { width: 1260, height: 800 },
+        viewport: { width: 1280, height: 800 },
         deviceScaleFactor: 1, // Zoom out by reducing the scale factor
         launchOptions: {
-          args: ['--disable-web-security', '--start-maximized'],
+          args: ['--use-gl=egl','--disable-web-security', '--start-maximized', '--no-sandbox'],
           headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
