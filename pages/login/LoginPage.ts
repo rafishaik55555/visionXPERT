@@ -26,21 +26,14 @@ export class LoginPage {
 
   // Perform login using credentials from environment variables
   async login(username = APPCONFIG.Pp1.VisionX.App.User.AdminRole.Username, password =APPCONFIG.Pp1.VisionX.App.User.AdminRole.Password) {
-    const dashBoardPage = new DashBoardPage(this.page);
+    //const dashBoardPage = new DashBoardPage(this.page);
 
     await this.userNameTextBox.fill(username);
     await this.signInButton.click();
     await this.userNameTextBox.fill(username);
     await this.passwordTextBox.fill(password);
     await this.signInButton.click();
-
-    await dashBoardPage.dashBoardLazyLoad.waitFor({ state: 'attached' });
-    await this.page.waitForFunction(() => {
-      const element = document.querySelector('.mfeWaiter');
-      return element && window.getComputedStyle(element).opacity === '1';
-    });
-    //await dashBoardPage.dashBoardLazyLoad.waitFor({ state: 'visible' });
-    await dashBoardPage.dashBoardLazyLoad.waitFor({ state: 'hidden' });
+    await this.page.reload({ waitUntil: 'networkidle' });
   }
 
   async fill_up_userName_textBox(username: string): Promise<void> {
