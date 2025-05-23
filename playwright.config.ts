@@ -71,11 +71,11 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
+      name: 'chrome',
       use: {
         browserName: 'chromium', // Use Chromium-based browsers
         ...devices['Desktop Chrome'],
-        channel: 'chromium',
+        channel: 'chrome',
         testIdAttribute: 'data-test',
         userAgent: Constants.AUTOMATION_USER_AGENT,
         // Set the storage state here if you have only one user to login.
