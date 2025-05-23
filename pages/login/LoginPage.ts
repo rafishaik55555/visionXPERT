@@ -35,7 +35,11 @@ export class LoginPage {
     await this.signInButton.click();
 
     await dashBoardPage.dashBoardLazyLoad.waitFor({ state: 'attached' });
-    await dashBoardPage.dashBoardLazyLoad.waitFor({ state: 'visible' });
+    await this.page.waitForFunction(() => {
+      const element = document.querySelector('.mfeWaiter');
+      return element && window.getComputedStyle(element).opacity === '1';
+    });
+    //await dashBoardPage.dashBoardLazyLoad.waitFor({ state: 'visible' });
     await dashBoardPage.dashBoardLazyLoad.waitFor({ state: 'hidden' });
   }
 
