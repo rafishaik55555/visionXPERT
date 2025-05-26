@@ -83,7 +83,11 @@ async function ZephyrScaleVisionx() {
   }
   //generateChart(executionReportDto);
   //generateReportHTML(executionReportDto);
-  FileSystem.writeFileSync('chartreport.html', generateReportHTML(executionReportDto), 'utf8');
+
+  //for chart report
+  FileSystem.writeFileSync('chartreport.html', generateChart(executionReportDto), 'utf8');
+  //for summary test report
+  FileSystem.writeFileSync('report.html', generateReportHTML(executionReportDto), 'utf8');
 }
 export default ZephyrScaleVisionx;
 
