@@ -5,6 +5,7 @@ import { TestCaseResultDto } from 'test-management-tool/jira/zephyr-scale-manage
 import { TestCaseService } from 'test-management-tool/jira/zephyr-scale-manager/services/TestCaseService';
 import { UserService } from 'test-management-tool/jira/jira-manager/services/UserService';
 import { TESTMNGTCONFIG } from '../config/env';
+import FileSystem from 'fs';
 
 
 async function ZephyrScaleVisionx() {
@@ -80,7 +81,9 @@ async function ZephyrScaleVisionx() {
       }
     }
   }
-  generateChart(executionReportDto);
+  //generateChart(executionReportDto);
+  //generateReportHTML(executionReportDto);
+  FileSystem.writeFileSync('report.html', generateReportHTML(executionReportDto), 'utf8');
 }
 export default ZephyrScaleVisionx;
 
@@ -112,4 +115,19 @@ function generateChart(executionReport: ExecutionReportDto): string {
     }
   });
   return `<img src="${chartUrl}cht=bvg&chco=00FF00,FF0000&chs=800x250&chbh=25,1,25&chd=a:${pass.join(',')}|${fail.join(',')}&chxt=x,y&chxl=0:${testCycleLabel.join('')}&chdl=Pass%7CFail&chm=N,00FF00,0,0,15,,e|N,FF0000,1,0,15,,e">`;
+}
+
+
+function generateReportHTML(executionReport: ExecutionReportDto): string {
+  const html: string[] = [];
+
+  // Print
+  html.push("<html><head><style>table, th, td { border: 1px solid black; border-collapse: collapse } </style></head><body><h1>Regression Tests</h1>");
+
+  // Chart
+  html.push(generateChart(executionReport));
+  html.push("</br><table>");
+  html.push("</table></body></html>");
+
+  return html.join("");
 }
