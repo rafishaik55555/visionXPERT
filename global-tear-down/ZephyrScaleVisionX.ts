@@ -122,15 +122,86 @@ function generateChart(executionReport: ExecutionReportDto): string {
 }
 
 
-function generateReportHTML(executionReport: ExecutionReportDto): string {
+export function generateReportHTML(executionReport: ExecutionReportDto): string {
   const html: string[] = [];
 
   // Print
-  html.push("<html><head><style>table, th, td { border: 1px solid black; border-collapse: collapse } </style></head><body><h1>Regression Tests</h1>");
+
+  html.push(
+    `<html><head><style>table, th, td { border: 1px solid black; border-collapse: collapse } </style></head><body><h1>Regression Tests</h1>`
+  );
 
   // Chart
   html.push(generateChart(executionReport));
   html.push("</br><table>");
+
+  // Summary
+  const statusList = ["Pass", "Fail", "Blocked"];
+  statusList.forEach((status) => {
+    html.push("<tr><td></td><td></td>");
+    html.push(`<td align='right'>${status}</td>`);
+    Object.values(executionReport.testCycleKeySummary).forEach((testCycleResultSummary) => {
+      try {
+        html.push(`<td align='center'>${testCycleResultSummary.resultCount[status] || 0}</td>`);
+      } catch {
+        html.push("<td align='center'>0</td>");
+        console.error("Status does not exist!");
+      }
+    });
+    html.push("</tr>");
+  });
+
+  // Total
+  html.push("<tr style='font-weight: bold;'><td></td><td></td><td align='right'>Total</td>");
+  Object.keys(executionReport.testCycleKeySummary).forEach((testCycleKey) => {
+    const total = Object.values(executionReport.testCycleKeySummary[testCycleKey].resultCount).reduce(
+      (sum, count) => sum + count,
+      0
+    );
+    html.push(`<td align='center'>${total}</td>`);
+  });
+
+  // Header
+  html.push("<tr style='background-color:lightgrey'>");
+  executionReport.headers.forEach((header) => {
+    if (header && header.includes("|")) {
+      const keyDateUrl = header.split("|");
+      html.push(
+        `<th><a href="${keyDateUrl[2]}">${keyDateUrl[0]}</br>${keyDateUrl[1].split("T")[0]}</a></th>`
+      );
+    } else {
+      html.push(`<th>${header}</th>`);
+    }
+  });
+  html.push("</tr>");
+
+  const JIRA_TC_URL =
+    "https://vision-web.atlassian.net/projects/AB?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/testCase/";
+
+  // Results
+  Object.keys(executionReport.testCaseKeyResults).forEach((testKey) => {
+    // TC Key
+    html.push(`<tr><td><a href='${JIRA_TC_URL}${testKey}'>${testKey}</a></td>`);
+    // TC Description
+    html.push(`<td>${executionReport.testCaseKeyResults[testKey].testCaseDescription}</td>`);
+    // TC Owner
+    html.push(`<td>${executionReport.testCaseKeyResults[testKey].testCasesOwner}</td>`);
+    // Results
+    Object.keys(executionReport.testCycleKeySummary).forEach((testCycleKey) => {
+      const result = executionReport.testCaseKeyResults[testKey].testCycleKeyResult[testCycleKey];
+      if (result) {
+        if (result === "Pass") {
+          html.push(`<td align='center' style='background-color:#00FF00'>${result}</td>`);
+        } else if (result === "Fail") {
+          html.push(`<td align='center' style='background-color:#FF0000'>${result}</td>`);
+        } else {
+          html.push(`<td>${result}</td>`);
+        }
+      } else {
+        html.push("<td>Not Run</td>");
+      }
+    });
+  });
   html.push("</table></body></html>");
 
   return html.join("");
