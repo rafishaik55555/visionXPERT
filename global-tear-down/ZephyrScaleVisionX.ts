@@ -18,13 +18,9 @@ async function ZephyrScaleVisionx() {
   const testCycleController = new TestCyclesController(zephyrUrl,zephyrAuth);
   const testCaseService = new TestCaseService(zephyrUrl,zephyrAuth);
 
-  // const response = await testCycleController.getTestCyclesFromFolder(13704643);
-  // const startAt = response.total > 10 ? response.total - 10 : 0;
-  // const testCycles = await testCycleController.getTestCyclesFromFolder(13704643, startAt, response.total);
-
   const response = await testCycleController.getTestCyclesFromFolder(13704643);
   const startAt = response.total > 10 ? response.total - 10 : 0;
-  const testCycles = await testCycleController.getTestCyclesFromFolder(13704643, startAt, 2);
+  const testCycles = await testCycleController.getTestCyclesFromFolder(13704643, startAt, response.total);
 
   let executionReportDto: ExecutionReportDto = {
     headers: ['Test Case ID', 'Description', 'Owner'],
