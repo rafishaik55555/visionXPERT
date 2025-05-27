@@ -18,13 +18,13 @@ async function ZephyrScaleVisionx() {
   const testCycleController = new TestCyclesController(zephyrUrl,zephyrAuth);
   const testCaseService = new TestCaseService(zephyrUrl,zephyrAuth);
 
-  const response = await testCycleController.getTestCyclesFromFolder(13704643);
-  const startAt = response.total > 10 ? response.total - 10 : 0;
-  const testCycles = await testCycleController.getTestCyclesFromFolder(13704643, startAt, response.total);
-
   // const response = await testCycleController.getTestCyclesFromFolder(13704643);
   // const startAt = response.total > 10 ? response.total - 10 : 0;
-  // const testCycles = await testCycleController.getTestCyclesFromFolder(13704643, startAt, 2);
+  // const testCycles = await testCycleController.getTestCyclesFromFolder(13704643, startAt, response.total);
+
+  const response = await testCycleController.getTestCyclesFromFolder(13704643);
+  const startAt = response.total > 10 ? response.total - 10 : 0;
+  const testCycles = await testCycleController.getTestCyclesFromFolder(13704643, startAt, 2);
 
   let executionReportDto: ExecutionReportDto = {
     headers: ['Test Case ID', 'Description', 'Owner'],
@@ -35,7 +35,7 @@ async function ZephyrScaleVisionx() {
   // Iterate over the test cycle
   for (const testCycleDto of testCycles.values) {
     // Add test cycle key, date, and description to the headers
-    executionReportDto.headers.push(testCycleDto.key, testCycleDto.plannedStartDate, testCycleDto.description);
+    executionReportDto.headers.push(`${testCycleDto.key}|${testCycleDto.plannedStartDate}|${testCycleDto.description}`);
     // Add test cycle key summary
     executionReportDto.testCycleKeySummary[testCycleDto.key] = {} as TestCycleResultSummaryDto;
     executionReportDto.testCycleKeySummary[testCycleDto.key].testCycleKey = testCycleDto.key;
@@ -168,8 +168,8 @@ export function generateReportHTML(executionReport: ExecutionReportDto): string 
   // Header
   html.push("<tr style='background-color:lightgrey'>");
   executionReport.headers.forEach((header) => {
-    if (header.includes("-")) {
-      const keyDateUrl = header.split("-");
+    if (header.includes("|")) {
+      const keyDateUrl = header.split("|");
       html.push(
         `<th><a href="${keyDateUrl[2]}">${keyDateUrl[0]}</br>${keyDateUrl[1].split("T")[0]}</a></th>`
       );
