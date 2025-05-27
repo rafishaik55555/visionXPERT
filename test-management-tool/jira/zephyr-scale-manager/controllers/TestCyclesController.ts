@@ -17,7 +17,7 @@ export class TestCyclesController {
     this.testStatusService = new TestStatusService(url,auth);
   }
 
-  async getTestCyclesFromFolder(folderId: number, startAt: number, maxResults: number): Promise<TestCyclesDto> {
+  async getTestCyclesFromFolder(folderId: number, startAt?: number, maxResults?: number): Promise<TestCyclesDto> {
     const response = await this.testCycleService.getTestCycles({
       folderId: folderId,
       startAt: startAt,
