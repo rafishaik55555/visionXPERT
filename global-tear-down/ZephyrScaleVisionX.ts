@@ -18,12 +18,12 @@ async function ZephyrScaleVisionx() {
   const testCycleController = new TestCyclesController(zephyrUrl,zephyrAuth);
   const testCaseService = new TestCaseService(zephyrUrl,zephyrAuth);
 
-  const response = await testCycleController.getTestCyclesFromFolder(13704643, 1, 2);
-  const startAt = response.total > 2 ? response.total - 2 : 0;
-  const testCycles = await testCycleController.getTestCyclesFromFolder(13704643, startAt, 2);
+  const response = await testCycleController.getTestCyclesFromFolder(13704643, 1, 0);
+  const startAt = response.total > 1 ? response.total - 1 : 0;
+  const testCycles = await testCycleController.getTestCyclesFromFolder(13704643, startAt, 10);
 
   let executionReportDto: ExecutionReportDto = {
-    headers: [],
+    headers: ['Test Case ID', 'Description', 'Owner'],
     testCaseKeyResults: {},
     testCycleKeySummary: {}
   };
@@ -176,7 +176,7 @@ export function generateReportHTML(executionReport: ExecutionReportDto): string 
   html.push("</tr>");
 
   const JIRA_TC_URL =
-    "https://vision-web.atlassian.net/projects/AB?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/testCase/";
+    "https://vision-web.atlassian.net/projects/GEM?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/testCase/";
 
   // Results
   Object.keys(executionReport.testCaseKeyResults).forEach((testKey) => {
