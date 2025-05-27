@@ -50,7 +50,7 @@ export default defineConfig({
       projectKey: 'GEM', // <-- Replace with your project key
       authorizationToken: TESTMNGTCONFIG.ZephyrScale.Credentials.ZephyrAuth,
       testCycle: {
-        name: process.env.ZEPHYR_TESTCYCLE_NAME,//`Automated Playwright Run - ${new Date().toISOString()}`,
+        name: process.env.ZEPHYR_TESTCYCLE_NAME || `Automated Playwright Run - ${new Date().toISOString()}`,
         folderId: '13704643', // process.env.ZEPYHR_TESTCYCLE_FOLDER_ID, // <-- Replace with your folder ID
         description: process.env.ZEPHYR_TESTCYCLE_DESCRIPTION || 'Sample description for the test cycle',
       }
