@@ -1,24 +1,29 @@
 import { TestCyclesController } from '../test-management-tool/jira/zephyr-scale-manager/controllers/TestCyclesController';
 import { ExecutionReportDto } from '../test-management-tool/jira/zephyr-scale-manager/dtos/report/ExecutionReportDto';
+import { TESTMNGTCONFIG } from '../config/env';
 import { TestCycleResultSummaryDto } from 'test-management-tool/jira/zephyr-scale-manager/dtos/report/TestCycleResultSummaryDto';
 import { TestCaseResultDto } from 'test-management-tool/jira/zephyr-scale-manager/dtos/report/TestCaseResultDto';
 import { TestCaseService } from 'test-management-tool/jira/zephyr-scale-manager/services/TestCaseService';
 import { UserService } from 'test-management-tool/jira/jira-manager/services/UserService';
+import { Logger } from 'utilities/logger/Logger';
+import fileSystem from 'fs';
 
 async function ZephyrScaleVisionx() {
-  const jiraUsername = 'ibrahim.reyes@essilor.com';
-  const jiraUserToken = 'ATATT3xFfGF0IIUqYxrbcBf0T-Dgbqq3ZHoTAv7MR8ZJ4uQd3fSK6XsiZk3yYW0X5qBJZDSA9oi-O9U72CKA8yy-eeYtxvIV-ImNFv95UkPTZIFTZKqToMUBLOlrv4Th1RU4pMbyE9qzp7vjo-vz0Et0Xn7-u331k5-skw7yeV1NCEY8cvcBGvQ=0B034DCC';
-  const userService = new UserService(jiraUsername, jiraUserToken);
-  const zephyrAuth = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjb250ZXh0Ijp7ImJhc2VVcmwiOiJodHRwczovL3Zpc2lvbi13ZWIuYXRsYXNzaWFuLm5ldCIsInVzZXIiOnsiYWNjb3VudElkIjoiNWRkZDkzZGQzMzg0NzIwZDE4NzkzOWYxIiwidG9rZW5JZCI6IjM3NTdlN2EyLTc0MzItNGM5MC05ZTRhLWI1YWExNjdhM2UyNCJ9fSwiaXNzIjoiY29tLmthbm9haC50ZXN0LW1hbmFnZXIiLCJzdWIiOiI2N2UzZjliMS04OGM1LTMxYTctOTdmNC03NDIwN2ZkNmQ5ZjUiLCJleHAiOjE3NzEwNzQ0MDUsImlhdCI6MTczOTUzODQwNX0.T3xFidfZ_EdGRIM4E2M1bySC4Crk3lgix7KsE4r5YZY'; // Replace with your actual auth token
-  const testCycleController = new TestCyclesController(zephyrAuth);
-  const testCaseService = new TestCaseService(zephyrAuth);
+  const jiraUrl = TESTMNGTCONFIG.Jira.URL;
+  const jiraUsername = TESTMNGTCONFIG.Jira.Credentials.JiraUser;
+  const jiraUserToken = TESTMNGTCONFIG.Jira.Credentials.JiraToken;
+  const userService = new UserService(jiraUrl, jiraUsername, jiraUserToken);
+  const zephyrAuth = TESTMNGTCONFIG.ZephyrScale.Credentials.ZephyrAuth;
+  const zephyrUrl = TESTMNGTCONFIG.ZephyrScale.URL;
+  const testCycleController = new TestCyclesController(zephyrUrl, zephyrAuth);
+  const testCaseService = new TestCaseService(zephyrUrl, zephyrAuth);
 
-  const response = await testCycleController.getTestCyclesFromFolder(13704643, 1, 2);
-  const startAt = response.total > 2 ? response.total - 2 : 0;
-  const testCycles = await testCycleController.getTestCyclesFromFolder(13704643, startAt, 2);
+  const response = await testCycleController.getTestCyclesFromFolder(13704643);
+  const startAt = response.total > 10 ? response.total - 10 : 0;
+  const testCycles = await testCycleController.getTestCyclesFromFolder(13704643, startAt, response.total);
 
   let executionReportDto: ExecutionReportDto = {
-    headers: [],
+    headers: ['Test Case ID', 'Description', 'Owner'],
     testCaseKeyResults: {},
     testCycleKeySummary: {}
   };
@@ -26,7 +31,7 @@ async function ZephyrScaleVisionx() {
   // Iterate over the test cycle
   for (const testCycleDto of testCycles.values) {
     // Add test cycle key, date, and description to the headers
-    executionReportDto.headers.push(testCycleDto.key, testCycleDto.plannedStartDate, testCycleDto.description);
+    executionReportDto.headers.push(`${testCycleDto.key}|${testCycleDto.plannedStartDate}|${testCycleDto.description}`);
     // Add test cycle key summary
     executionReportDto.testCycleKeySummary[testCycleDto.key] = {} as TestCycleResultSummaryDto;
     executionReportDto.testCycleKeySummary[testCycleDto.key].testCycleKey = testCycleDto.key;
@@ -76,7 +81,10 @@ async function ZephyrScaleVisionx() {
       }
     }
   }
-  generateChart(executionReportDto);
+  // for chart report
+  fileSystem.writeFileSync('chartreport.html', generateChart(executionReportDto), 'utf8');
+  // for summary test report
+  fileSystem.writeFileSync('report.html', generateReportHTML(executionReportDto), 'utf8');
 }
 export default ZephyrScaleVisionx;
 
@@ -108,4 +116,87 @@ function generateChart(executionReport: ExecutionReportDto): string {
     }
   });
   return `<img src="${chartUrl}cht=bvg&chco=00FF00,FF0000&chs=800x250&chbh=25,1,25&chd=a:${pass.join(',')}|${fail.join(',')}&chxt=x,y&chxl=0:${testCycleLabel.join('')}&chdl=Pass%7CFail&chm=N,00FF00,0,0,15,,e|N,FF0000,1,0,15,,e">`;
+}
+
+export function generateReportHTML(executionReport: ExecutionReportDto): string {
+  const html: string[] = [];
+  const logger = new Logger();
+  // Print
+  html.push(
+    `<html><head><style>table, th, td { border: 1px solid black; border-collapse: collapse } </style></head><body><h1>Regression Tests</h1>`
+  );
+  // Chart
+  html.push(generateChart(executionReport));
+  html.push('</br><table>');
+
+  // Summary
+  const statusList = ['Pass', 'Fail', 'Blocked'];
+  statusList.forEach((status) => {
+    html.push('<tr><td></td><td></td>');
+    html.push(`<td align='right'>${status}</td>`);
+    Object.values(executionReport.testCycleKeySummary).forEach((testCycleResultSummary) => {
+      try {
+        html.push(`<td align='center'>${testCycleResultSummary.resultCount[status] || 0}</td>`);
+      } catch {
+        html.push('<td align=\'center\'>0</td>');
+        logger.error('Status does not exist!');
+      }
+    });
+    html.push('</tr>');
+  });
+
+  // Total
+  html.push('<tr style=\'font-weight: bold;\'><td></td><td></td><td align=\'right\'>Total</td>');
+  Object.keys(executionReport.testCycleKeySummary).forEach((testCycleKey) => {
+    const total = Object.values(executionReport.testCycleKeySummary[testCycleKey].resultCount).reduce(
+      (sum, count) => sum + count,
+      0
+    );
+    html.push(`<td align='center'>${total}</td>`);
+  });
+
+  // Header
+  html.push('<tr style=\'background-color:lightgrey\'>');
+  executionReport.headers.forEach((header) => {
+    if (header.includes('|')) {
+      const keyDateUrl = header.split('|');
+      html.push(
+        `<th><a href="${keyDateUrl[2]}">${keyDateUrl[0]}</br>${keyDateUrl[1].split('T')[0]}</a></th>`
+      );
+    } else {
+      html.push(`<th>${header}</th>`);
+    }
+  });
+  html.push('</tr>');
+
+  const JIRA_TC_URL
+    = 'https://vision-web.atlassian.net/projects/GEM?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/testCase/';
+
+  // Results
+  Object.keys(executionReport.testCaseKeyResults).forEach((testKey) => {
+    // TC Key
+    html.push(`<tr><td><a href='${JIRA_TC_URL}${testKey}'>${testKey}</a></td>`);
+    // TC Description
+    html.push(`<td>${executionReport.testCaseKeyResults[testKey].testCaseDescription}</td>`);
+    // TC Owner
+    html.push(`<td>${executionReport.testCaseKeyResults[testKey].testCasesOwner}</td>`);
+    // Results
+    Object.keys(executionReport.testCycleKeySummary).forEach((testCycleKey) => {
+      const result = executionReport.testCaseKeyResults[testKey].testCycleKeyResult[testCycleKey];
+      if (result) {
+        if (result === 'Pass') {
+          html.push(`<td align='center' style='background-color:#00FF00'>${result}</td>`);
+        } else if (result === 'Fail') {
+          html.push(`<td align='center' style='background-color:#FF0000'>${result}</td>`);
+        } else {
+          html.push(`<td>${result}</td>`);
+        }
+      } else {
+        html.push('<td>Not Run</td>');
+      }
+    });
+  });
+  html.push('</table></body></html>');
+
+  return html.join('');
 }

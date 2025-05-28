@@ -9,8 +9,8 @@ dotenv.config({ path: `config/.env.${ENV}` });
 // Export environment-specific settings
 export const CONFIG = {
   ENVIRONMENT: ENV,
-  BASE_URL: 'https://stg.visionx.solutions/dashboard',
-  ADMIN_USER: 'geminisituser1@outlook.com',
-  ADMIN_PASS: 'C7!4IMj6'
+  BASE_URL: process.env.BASE_URL as string,
+  ADMIN_USER: process.env.ADMIN_USER as string,
+  ADMIN_PASS: process.env.ADMIN_PASS as string
 //   API_KEY: process.env.API_KEY as string,
 };

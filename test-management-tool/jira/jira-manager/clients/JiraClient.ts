@@ -6,12 +6,12 @@ export class JiraClient {
   private readonly userName: string;
   private readonly userToken: string;
 
-  constructor(usernName: string, userToken: string) {
+  constructor(url: string, usernName: string, userToken: string) {
     this.userName = usernName;
     this.userToken = userToken;
     const authToken = Buffer.from(`${this.userName}:${this.userToken}`).toString('base64');
     this.apiClient = axios.create({
-      baseURL: 'https://vision-web.atlassian.net/rest/api/2',
+      baseURL: `${url}`,
       headers: {
         'Authorization': `Basic ${authToken}`,
         'Content-Type': `application/json`

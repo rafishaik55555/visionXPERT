@@ -4,8 +4,8 @@ import { TestCaseDto } from '../dtos/TestCaseDto';
 export class TestCaseService {
   private zephyrScaleClient: ZephyrScaleClient;
 
-  constructor(apiToken: string) {
-    this.zephyrScaleClient = new ZephyrScaleClient(apiToken);
+  constructor(url: string, apiToken: string) {
+    this.zephyrScaleClient = new ZephyrScaleClient(url, apiToken);
   }
 
   async getTestCase(testCaseKey: string): Promise<TestCaseDto> {

@@ -1,3 +1,4 @@
+import { APPCONFIG } from '../../config/env';
 import { APIRequestContext } from '@playwright/test';
 import { PatientData } from '@helpers/api/types/CreatePatientObj';
 import { RandomDataGenerator } from '@helpers/random-data-generator/RandomDataGenerator';
@@ -11,10 +12,10 @@ export class PatientApiHelper {
   async createPatient(): Promise<number> {
     const randomDataGenerator = new RandomDataGenerator();
     // temporary hardcoded values for testing
-    const baseUrl = 'https://pp1-gmnupr-api.visionx.solutions'; // process.env.baseURL;
-    const orgId = '200547'; // process.env.OrgId;
-    const basicAuthUser = 'UpriseClient'; // process.env.BasicAuthUser;
-    const basicAuthPwd = 'b8RQNiXLBdi3UOIrfT0JseNfY7PfJAwi'; // process.env.BasicAuthPwd;
+    const baseUrl = APPCONFIG.Pp1.VisionX.Api.URL; // process.env.baseURL;
+    const orgId = APPCONFIG.Pp1.VisionX.Api.EnvironmentDetails.OrganizationId; // process.env.OrgId;
+    const basicAuthUser = APPCONFIG.Pp1.VisionX.Api.EnvironmentDetails.BasicAuthUsername; // process.env.BasicAuthUser;
+    const basicAuthPwd = APPCONFIG.Pp1.VisionX.Api.EnvironmentDetails.BasicAuthPassword; // process.env.BasicAuthPwd;
 
     const headers = {
       'Content-Type': 'application/json',
@@ -158,10 +159,10 @@ export class PatientApiHelper {
 
   async retrievePatientDetails(patientId: number) {
     // temporary hardcoded values for testing
-    const baseUrl = 'https://pp1-gmnupr-api.visionx.solutions'; // process.env.baseURL;
-    const orgId = '200547'; // process.env.OrgId;
-    const basicAuthUser = 'UpriseClient'; // process.env.BasicAuthUser;
-    const basicAuthPwd = 'b8RQNiXLBdi3UOIrfT0JseNfY7PfJAwi'; // process.env.BasicAuthPwd;
+    const baseUrl = APPCONFIG.Pp1.VisionX.Api.URL; // process.env.baseURL;
+    const orgId = APPCONFIG.Pp1.VisionX.Api.EnvironmentDetails.OrganizationId; // process.env.OrgId;
+    const basicAuthUser = APPCONFIG.Pp1.VisionX.Api.EnvironmentDetails.BasicAuthUsername; // process.env.BasicAuthUser;
+    const basicAuthPwd = APPCONFIG.Pp1.VisionX.Api.EnvironmentDetails.BasicAuthPassword; // process.env.BasicAuthPwd;;
 
     const headers = {
       'Content-Type': 'application/json',

@@ -1,5 +1,6 @@
 import { Constants } from './utilities/constants';
 import { defineConfig, devices } from '@playwright/test';
+import { TESTMNGTCONFIG } from 'config/env';
 
 /**
  * Read environment variables from file.
@@ -43,17 +44,17 @@ export default defineConfig({
           }
         }
       }
-    ]
+    ],
     // temporary commented out for zephyr integration since jira cycle will get populated by test runs. Solution create a post script that will delete the test cycle from local run
-    // ,['playwright-zephyr/lib/src/cloud', {
-    //   projectKey: 'GEM', // <-- Replace with your project key
-    //   authorizationToken: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjb250ZXh0Ijp7ImJhc2VVcmwiOiJodHRwczovL3Zpc2lvbi13ZWIuYXRsYXNzaWFuLm5ldCIsInVzZXIiOnsiYWNjb3VudElkIjoiNWRkZDkzZGQzMzg0NzIwZDE4NzkzOWYxIiwidG9rZW5JZCI6IjM3NTdlN2EyLTc0MzItNGM5MC05ZTRhLWI1YWExNjdhM2UyNCJ9fSwiaXNzIjoiY29tLmthbm9haC50ZXN0LW1hbmFnZXIiLCJzdWIiOiI2N2UzZjliMS04OGM1LTMxYTctOTdmNC03NDIwN2ZkNmQ5ZjUiLCJleHAiOjE3NzEwNzQ0MDUsImlhdCI6MTczOTUzODQwNX0.T3xFidfZ_EdGRIM4E2M1bySC4Crk3lgix7KsE4r5YZY', // process.env.ZEPHYR_AUTH_TOKEN, // <-- Replace with your authorization token
-    //   nodeInternalTlsRejectUnauthorized: false, // set true if we are going to run in cicd
-    //   testCycle: {
-    //     name: `Automated Playwright Run - ${new Date().toISOString()}`,
-    //     folderId: '13704643' // process.env.ZEPYHR_TESTCYCLE_FOLDER_ID, // <-- Replace with your folder ID
-    //   }
-    // }]
+    ['playwright-zephyr/lib/src/cloud', {
+      projectKey: 'GEM',
+      authorizationToken: TESTMNGTCONFIG.ZephyrScale.Credentials.ZephyrAuth,
+      testCycle: {
+        name: process.env.ZEPHYR_TESTCYCLE_NAME || `Automated Playwright Run (Local machine) - ${new Date().toISOString()}`,
+        folderId: process.env.ZEPYHR_TESTCYCLE_FOLDER_ID || '22639031', // test cycle name for folderid 22639031 is "Local Run"
+        description: process.env.ZEPHYR_TESTCYCLE_DESCRIPTION || 'Sample description for local run'
+      }
+    }]
   ],
 
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
@@ -71,18 +72,19 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
+      name: 'chrome',
       use: {
         browserName: 'chromium', // Use Chromium-based browsers
         ...devices['Desktop Chrome'],
-        channel: 'chromium',
+        channel: 'chrome',
         testIdAttribute: 'data-test',
         userAgent: Constants.AUTOMATION_USER_AGENT,
         // Set the storage state here if you have only one user to login.
         // storageState: STORAGE_STATE_LOGIN,
+        viewport: { width: 1280, height: 800 },
         launchOptions: {
-          args: ['--disable-web-security', '--start-maximized'],
-          headless: process.env.BROWSER_MODE ? undefined : false
+          args: ['--use-gl=egl', '--disable-web-security', '--start-maximized', '--no-sandbox'],
+          headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
     },
@@ -94,9 +96,10 @@ export default defineConfig({
         channel: 'msedge',
         testIdAttribute: 'data-test',
         userAgent: Constants.AUTOMATION_USER_AGENT,
+        viewport: { width: 1280, height: 800 },
         launchOptions: {
-          args: ['--disable-web-security', '--start-maximized'],
-          headless: process.env.BROWSER_MODE ? undefined : false
+          args: ['--use-gl=egl', '--disable-web-security', '--start-maximized', '--no-sandbox'],
+          headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
     },
@@ -108,9 +111,10 @@ export default defineConfig({
         channel: 'firefox',
         testIdAttribute: 'data-test',
         userAgent: Constants.AUTOMATION_USER_AGENT,
+        viewport: { width: 1280, height: 800 },
         launchOptions: {
-          args: ['--disable-web-security', '--start-maximized'],
-          headless: process.env.BROWSER_MODE ? undefined : false
+          args: ['--use-gl=egl', '--disable-web-security', '--start-maximized', '--no-sandbox'],
+          headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
     },
@@ -122,11 +126,11 @@ export default defineConfig({
         channel: 'webkit',
         testIdAttribute: 'data-test',
         userAgent: Constants.AUTOMATION_USER_AGENT,
-        viewport: { width: 1260, height: 800 },
+        viewport: { width: 1280, height: 800 },
         deviceScaleFactor: 1, // Zoom out by reducing the scale factor
         launchOptions: {
-          args: ['--disable-web-security', '--start-maximized'],
-          headless: process.env.BROWSER_MODE ? undefined : false
+          args: ['--use-gl=egl', '--disable-web-security', '--start-maximized', '--no-sandbox'],
+          headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
     }

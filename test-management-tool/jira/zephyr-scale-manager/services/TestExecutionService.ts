@@ -4,8 +4,8 @@ import { TestExecutionsQueryDto, TestExecutionsDto } from '../dtos/TestExecution
 export class TestExecutionService {
   private zephyrScaleClient: ZephyrScaleClient;
 
-  constructor(apiToken: string) {
-    this.zephyrScaleClient = new ZephyrScaleClient(apiToken);
+  constructor(url: string, apiToken: string) {
+    this.zephyrScaleClient = new ZephyrScaleClient(url, apiToken);
   }
 
   async getTestExecutions(query: TestExecutionsQueryDto): Promise<TestExecutionsDto> {

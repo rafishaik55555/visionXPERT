@@ -1,5 +1,4 @@
-import { CONFIG } from '../../config/env.admin.stage';
-import { DashBoardPage } from '@pages/home/dashboard/DashBoardPage';
+import { APPCONFIG } from '../../config/env';
 import { type Page, type Locator } from '@playwright/test';
 
 export class LoginPage {
@@ -21,22 +20,18 @@ export class LoginPage {
 
   // Navigate to the login page using environment variable for BASE_URL
   async navigate() {
-    await this.page.goto(`${CONFIG.BASE_URL}/`);
+    await this.page.goto(`${APPCONFIG.Pp1.VisionX.App.URL}`);
+    await this.page.reload({ waitUntil: 'networkidle' });
   }
 
   // Perform login using credentials from environment variables
-  async login(username = CONFIG.ADMIN_USER, password = CONFIG.ADMIN_PASS) {
-    const dashBoardPage = new DashBoardPage(this.page);
-
+  async login(username = APPCONFIG.Pp1.VisionX.App.User.AdminRole.Username, password = APPCONFIG.Pp1.VisionX.App.User.AdminRole.Password) {
     await this.userNameTextBox.fill(username);
     await this.signInButton.click();
     await this.userNameTextBox.fill(username);
     await this.passwordTextBox.fill(password);
     await this.signInButton.click();
-
-    await dashBoardPage.dashBoardLazyLoad.waitFor({ state: 'attached' });
-    await dashBoardPage.dashBoardLazyLoad.waitFor({ state: 'visible' });
-    await dashBoardPage.dashBoardLazyLoad.waitFor({ state: 'hidden' });
+    await this.page.reload({ waitUntil: 'networkidle' });
   }
 
   async fill_up_userName_textBox(username: string): Promise<void> {

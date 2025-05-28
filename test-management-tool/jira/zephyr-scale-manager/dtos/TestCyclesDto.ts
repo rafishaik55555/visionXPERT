@@ -14,6 +14,6 @@ export interface TestCyclesQueryDto {
   projectKey?: string;
   folderId?: number;
   jiraProjectVersionId?: string;
-  maxResults: number;
-  startAt: number;
+  maxResults?: number;
+  startAt?: number;
 }
