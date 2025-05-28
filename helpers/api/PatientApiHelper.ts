@@ -11,11 +11,10 @@ export class PatientApiHelper {
 
   async createPatient(): Promise<number> {
     const randomDataGenerator = new RandomDataGenerator();
-    // temporary hardcoded values for testing
-    const baseUrl = APPCONFIG.Pp1.VisionX.Api.URL; // process.env.baseURL;
-    const orgId = APPCONFIG.Pp1.VisionX.Api.EnvironmentDetails.OrganizationId; // process.env.OrgId;
-    const basicAuthUser = APPCONFIG.Pp1.VisionX.Api.EnvironmentDetails.BasicAuthUsername; // process.env.BasicAuthUser;
-    const basicAuthPwd = APPCONFIG.Pp1.VisionX.Api.EnvironmentDetails.BasicAuthPassword; // process.env.BasicAuthPwd;
+    const baseUrl = APPCONFIG.Pp1.VisionX.Api.URL;
+    const orgId = APPCONFIG.Pp1.VisionX.Api.EnvironmentDetails.OrganizationId;
+    const basicAuthUser = APPCONFIG.Pp1.VisionX.Api.EnvironmentDetails.BasicAuthUsername;
+    const basicAuthPwd = APPCONFIG.Pp1.VisionX.Api.EnvironmentDetails.BasicAuthPassword;
 
     const headers = {
       'Content-Type': 'application/json',
@@ -36,7 +35,7 @@ export class PatientApiHelper {
       const responseLocations = await locationResponse.json();
 
       // Selecting a location in the provided Org
-      const location = responseLocations.find((loc: { status?: string; id: string }) => loc.status === 'Enabled' || loc.status === undefined);
+      const location = responseLocations.find((loc: { status?: string; name: string }) => loc.status === 'Enabled' && loc.name === APPCONFIG.Pp1.VisionX.App.User.AdminRole.Location);
       if (!location) {
         throw new Error('No enabled location found in the organization.');
       }

@@ -16,7 +16,7 @@ export const APPCONFIG = {
           AdminRole: {
             Organization: 'VisionX',
             OrganizationId: '200547',
-            Location: 'VisionX Location',
+            Location: 'VisionX Location ',
             Username: 'geminisituser1@outlook.com',
             Password: '8Xi+Vjw2£0fv',
             UserFirstName: 'GeminiSITUser1',
@@ -25,7 +25,7 @@ export const APPCONFIG = {
         }
       },
       Api: {
-        URL: 'https://pp1-gmnupr-api.luxgroup.net',
+        URL: 'https://pp1-gmnupr-api.visionx.solutions',
         EnvironmentDetails: {
           BasicAuthUsername: 'UpriseClient',
           BasicAuthPassword: 'b8RQNiXLBdi3UOIrfT0JseNfY7PfJAwi',
