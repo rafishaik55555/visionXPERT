@@ -11,10 +11,10 @@ export class TestCyclesController {
   private testStatusService: TestStatusService;
   private logger = new Logger();
 
-  constructor(url: string,auth: any) {
-    this.testCycleService = new TestCyclesService(url,auth);
-    this.testExecutionService = new TestExecutionService(url,auth);
-    this.testStatusService = new TestStatusService(url,auth);
+  constructor(url: string, auth: any) {
+    this.testCycleService = new TestCyclesService(url, auth);
+    this.testExecutionService = new TestExecutionService(url, auth);
+    this.testStatusService = new TestStatusService(url, auth);
   }
 
   async getTestCyclesFromFolder(folderId: number, startAt?: number, maxResults?: number): Promise<TestCyclesDto> {

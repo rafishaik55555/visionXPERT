@@ -5,7 +5,7 @@ export class TestStatusService {
   private zephyrScaleClient: ZephyrScaleClient;
 
   constructor(url: string, apiToken: string) {
-    this.zephyrScaleClient = new ZephyrScaleClient(url,apiToken);
+    this.zephyrScaleClient = new ZephyrScaleClient(url, apiToken);
   }
 
   async getStatus(path: string): Promise<StatusDto> {

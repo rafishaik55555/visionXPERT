@@ -44,15 +44,15 @@ export default defineConfig({
           }
         }
       }
-    ]
+    ],
     // temporary commented out for zephyr integration since jira cycle will get populated by test runs. Solution create a post script that will delete the test cycle from local run
-    ,['playwright-zephyr/lib/src/cloud', {
-      projectKey: 'GEM', // <-- Replace with your project key
+    ['playwright-zephyr/lib/src/cloud', {
+      projectKey: 'GEM',
       authorizationToken: TESTMNGTCONFIG.ZephyrScale.Credentials.ZephyrAuth,
       testCycle: {
-        name: process.env.ZEPHYR_TESTCYCLE_NAME || `Automated Playwright Run - ${new Date().toISOString()}`,
-        folderId: '15662197',//'13704643',// process.env.ZEPYHR_TESTCYCLE_FOLDER_ID, // <-- Replace with your folder ID
-        description: process.env.ZEPHYR_TESTCYCLE_DESCRIPTION || 'Sample description for the test cycle',
+        name: process.env.ZEPHYR_TESTCYCLE_NAME || `Automated Playwright Run (Local machine) - ${new Date().toISOString()}`,
+        folderId: process.env.ZEPYHR_TESTCYCLE_FOLDER_ID || '13704643', // test cycle name for folder 13704643 is "Smoke tests - PP1"
+        description: process.env.ZEPHYR_TESTCYCLE_DESCRIPTION || 'Sample description for local run'
       }
     }]
   ],
@@ -83,7 +83,7 @@ export default defineConfig({
         // storageState: STORAGE_STATE_LOGIN,
         viewport: { width: 1280, height: 800 },
         launchOptions: {
-          args: ['--use-gl=egl','--disable-web-security', '--start-maximized', '--no-sandbox'],
+          args: ['--use-gl=egl', '--disable-web-security', '--start-maximized', '--no-sandbox'],
           headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
@@ -98,7 +98,7 @@ export default defineConfig({
         userAgent: Constants.AUTOMATION_USER_AGENT,
         viewport: { width: 1280, height: 800 },
         launchOptions: {
-          args: ['--use-gl=egl','--disable-web-security', '--start-maximized', '--no-sandbox'],
+          args: ['--use-gl=egl', '--disable-web-security', '--start-maximized', '--no-sandbox'],
           headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
@@ -113,7 +113,7 @@ export default defineConfig({
         userAgent: Constants.AUTOMATION_USER_AGENT,
         viewport: { width: 1280, height: 800 },
         launchOptions: {
-          args: ['--use-gl=egl','--disable-web-security', '--start-maximized', '--no-sandbox'],
+          args: ['--use-gl=egl', '--disable-web-security', '--start-maximized', '--no-sandbox'],
           headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
@@ -129,7 +129,7 @@ export default defineConfig({
         viewport: { width: 1280, height: 800 },
         deviceScaleFactor: 1, // Zoom out by reducing the scale factor
         launchOptions: {
-          args: ['--use-gl=egl','--disable-web-security', '--start-maximized', '--no-sandbox'],
+          args: ['--use-gl=egl', '--disable-web-security', '--start-maximized', '--no-sandbox'],
           headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }

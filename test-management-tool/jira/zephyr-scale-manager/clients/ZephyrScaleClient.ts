@@ -24,9 +24,6 @@ export class ZephyrScaleClient {
 
   async get<T>(path: string, params?: Record<string, any>): Promise<T> {
     const response = await this.apiClient.get(path, { params });
-    if (await response.data === undefined) {
-      throw new Error('Response is undefined');
-    }
     return await response.data;
   }
 

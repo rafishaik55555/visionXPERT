@@ -1,5 +1,4 @@
 import { APPCONFIG } from '../../config/env';
-import { DashBoardPage } from '@pages/home/dashboard/DashBoardPage';
 import { type Page, type Locator } from '@playwright/test';
 
 export class LoginPage {
@@ -25,7 +24,7 @@ export class LoginPage {
   }
 
   // Perform login using credentials from environment variables
-  async login(username = APPCONFIG.Pp1.VisionX.App.User.AdminRole.Username, password =APPCONFIG.Pp1.VisionX.App.User.AdminRole.Password) {
+  async login(username = APPCONFIG.Pp1.VisionX.App.User.AdminRole.Username, password = APPCONFIG.Pp1.VisionX.App.User.AdminRole.Password) {
     await this.userNameTextBox.fill(username);
     await this.signInButton.click();
     await this.userNameTextBox.fill(username);

@@ -1,22 +1,22 @@
 import { TestCyclesController } from '../test-management-tool/jira/zephyr-scale-manager/controllers/TestCyclesController';
 import { ExecutionReportDto } from '../test-management-tool/jira/zephyr-scale-manager/dtos/report/ExecutionReportDto';
+import { TESTMNGTCONFIG } from '../config/env';
 import { TestCycleResultSummaryDto } from 'test-management-tool/jira/zephyr-scale-manager/dtos/report/TestCycleResultSummaryDto';
 import { TestCaseResultDto } from 'test-management-tool/jira/zephyr-scale-manager/dtos/report/TestCaseResultDto';
 import { TestCaseService } from 'test-management-tool/jira/zephyr-scale-manager/services/TestCaseService';
 import { UserService } from 'test-management-tool/jira/jira-manager/services/UserService';
-import { TESTMNGTCONFIG } from '../config/env';
+import { Logger } from 'utilities/logger/Logger';
 import FileSystem from 'fs';
-
 
 async function ZephyrScaleVisionx() {
   const jiraUrl = TESTMNGTCONFIG.Jira.URL;
   const jiraUsername = TESTMNGTCONFIG.Jira.Credentials.JiraUser;
   const jiraUserToken = TESTMNGTCONFIG.Jira.Credentials.JiraToken;
-  const userService = new UserService(jiraUrl,jiraUsername, jiraUserToken);
+  const userService = new UserService(jiraUrl, jiraUsername, jiraUserToken);
   const zephyrAuth = TESTMNGTCONFIG.ZephyrScale.Credentials.ZephyrAuth;
   const zephyrUrl = TESTMNGTCONFIG.ZephyrScale.URL;
-  const testCycleController = new TestCyclesController(zephyrUrl,zephyrAuth);
-  const testCaseService = new TestCaseService(zephyrUrl,zephyrAuth);
+  const testCycleController = new TestCyclesController(zephyrUrl, zephyrAuth);
+  const testCaseService = new TestCaseService(zephyrUrl, zephyrAuth);
 
   const response = await testCycleController.getTestCyclesFromFolder(13704643);
   const startAt = response.total > 10 ? response.total - 10 : 0;
@@ -81,12 +81,12 @@ async function ZephyrScaleVisionx() {
       }
     }
   }
-  //generateChart(executionReportDto);
-  //generateReportHTML(executionReportDto);
+  // generateChart(executionReportDto);
+  // generateReportHTML(executionReportDto);
 
-  //for chart report
+  // for chart report
   FileSystem.writeFileSync('chartreport.html', generateChart(executionReportDto), 'utf8');
-  //for summary test report
+  // for summary test report
   FileSystem.writeFileSync('report.html', generateReportHTML(executionReportDto), 'utf8');
 }
 export default ZephyrScaleVisionx;
@@ -121,38 +121,35 @@ function generateChart(executionReport: ExecutionReportDto): string {
   return `<img src="${chartUrl}cht=bvg&chco=00FF00,FF0000&chs=800x250&chbh=25,1,25&chd=a:${pass.join(',')}|${fail.join(',')}&chxt=x,y&chxl=0:${testCycleLabel.join('')}&chdl=Pass%7CFail&chm=N,00FF00,0,0,15,,e|N,FF0000,1,0,15,,e">`;
 }
 
-
 export function generateReportHTML(executionReport: ExecutionReportDto): string {
   const html: string[] = [];
-
+  const logger = new Logger();
   // Print
-
   html.push(
     `<html><head><style>table, th, td { border: 1px solid black; border-collapse: collapse } </style></head><body><h1>Regression Tests</h1>`
   );
-
   // Chart
   html.push(generateChart(executionReport));
-  html.push("</br><table>");
+  html.push('</br><table>');
 
   // Summary
-  const statusList = ["Pass", "Fail", "Blocked"];
+  const statusList = ['Pass', 'Fail', 'Blocked'];
   statusList.forEach((status) => {
-    html.push("<tr><td></td><td></td>");
+    html.push('<tr><td></td><td></td>');
     html.push(`<td align='right'>${status}</td>`);
     Object.values(executionReport.testCycleKeySummary).forEach((testCycleResultSummary) => {
       try {
         html.push(`<td align='center'>${testCycleResultSummary.resultCount[status] || 0}</td>`);
       } catch {
-        html.push("<td align='center'>0</td>");
-        console.error("Status does not exist!");
+        html.push('<td align=\'center\'>0</td>');
+        logger.error('Status does not exist!');
       }
     });
-    html.push("</tr>");
+    html.push('</tr>');
   });
 
   // Total
-  html.push("<tr style='font-weight: bold;'><td></td><td></td><td align='right'>Total</td>");
+  html.push('<tr style=\'font-weight: bold;\'><td></td><td></td><td align=\'right\'>Total</td>');
   Object.keys(executionReport.testCycleKeySummary).forEach((testCycleKey) => {
     const total = Object.values(executionReport.testCycleKeySummary[testCycleKey].resultCount).reduce(
       (sum, count) => sum + count,
@@ -162,21 +159,21 @@ export function generateReportHTML(executionReport: ExecutionReportDto): string 
   });
 
   // Header
-  html.push("<tr style='background-color:lightgrey'>");
+  html.push('<tr style=\'background-color:lightgrey\'>');
   executionReport.headers.forEach((header) => {
-    if (header.includes("|")) {
-      const keyDateUrl = header.split("|");
+    if (header.includes('|')) {
+      const keyDateUrl = header.split('|');
       html.push(
-        `<th><a href="${keyDateUrl[2]}">${keyDateUrl[0]}</br>${keyDateUrl[1].split("T")[0]}</a></th>`
+        `<th><a href="${keyDateUrl[2]}">${keyDateUrl[0]}</br>${keyDateUrl[1].split('T')[0]}</a></th>`
       );
     } else {
       html.push(`<th>${header}</th>`);
     }
   });
-  html.push("</tr>");
+  html.push('</tr>');
 
-  const JIRA_TC_URL =
-    "https://vision-web.atlassian.net/projects/GEM?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/testCase/";
+  const JIRA_TC_URL
+    = 'https://vision-web.atlassian.net/projects/GEM?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/testCase/';
 
   // Results
   Object.keys(executionReport.testCaseKeyResults).forEach((testKey) => {
@@ -190,19 +187,19 @@ export function generateReportHTML(executionReport: ExecutionReportDto): string 
     Object.keys(executionReport.testCycleKeySummary).forEach((testCycleKey) => {
       const result = executionReport.testCaseKeyResults[testKey].testCycleKeyResult[testCycleKey];
       if (result) {
-        if (result === "Pass") {
+        if (result === 'Pass') {
           html.push(`<td align='center' style='background-color:#00FF00'>${result}</td>`);
-        } else if (result === "Fail") {
+        } else if (result === 'Fail') {
           html.push(`<td align='center' style='background-color:#FF0000'>${result}</td>`);
         } else {
           html.push(`<td>${result}</td>`);
         }
       } else {
-        html.push("<td>Not Run</td>");
+        html.push('<td>Not Run</td>');
       }
     });
   });
-  html.push("</table></body></html>");
+  html.push('</table></body></html>');
 
-  return html.join("");
+  return html.join('');
 }
