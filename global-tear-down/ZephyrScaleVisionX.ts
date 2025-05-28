@@ -6,7 +6,7 @@ import { TestCaseResultDto } from 'test-management-tool/jira/zephyr-scale-manage
 import { TestCaseService } from 'test-management-tool/jira/zephyr-scale-manager/services/TestCaseService';
 import { UserService } from 'test-management-tool/jira/jira-manager/services/UserService';
 import { Logger } from 'utilities/logger/Logger';
-import FileSystem from 'fs';
+import fileSystem from 'fs';
 
 async function ZephyrScaleVisionx() {
   const jiraUrl = TESTMNGTCONFIG.Jira.URL;
@@ -81,11 +81,10 @@ async function ZephyrScaleVisionx() {
       }
     }
   }
-
   // for chart report
-  FileSystem.writeFileSync('resources/temp/chartreport.html', generateChart(executionReportDto), 'utf8');
+  fileSystem.writeFileSync('chartreport.html', generateChart(executionReportDto), 'utf8');
   // for summary test report
-  FileSystem.writeFileSync('resources/temp/report.html', generateReportHTML(executionReportDto), 'utf8');
+  fileSystem.writeFileSync('report.html', generateReportHTML(executionReportDto), 'utf8');
 }
 export default ZephyrScaleVisionx;
 
