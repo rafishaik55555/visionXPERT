@@ -51,7 +51,7 @@ export default defineConfig({
       authorizationToken: TESTMNGTCONFIG.ZephyrScale.Credentials.ZephyrAuth,
       testCycle: {
         name: process.env.ZEPHYR_TESTCYCLE_NAME || `Automated Playwright Run (Local machine) - ${new Date().toISOString()}`,
-        folderId: process.env.ZEPYHR_TESTCYCLE_FOLDER_ID || '13704643', // test cycle name for folder 13704643 is "Smoke tests - PP1"
+        folderId: process.env.ZEPYHR_TESTCYCLE_FOLDER_ID || '22639031', // test cycle name for folderid 22639031 is "Local Run"
         description: process.env.ZEPHYR_TESTCYCLE_DESCRIPTION || 'Sample description for local run'
       }
     }]
