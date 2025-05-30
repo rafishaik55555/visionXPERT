@@ -25,7 +25,7 @@ export class LoginPage {
   }
 
   // Perform login using credentials from environment variables
-  async login(username = APPCONFIG.Pp1.VisionX.App.User.AdminRole.Username, password = APPCONFIG.Pp1.VisionX.App.User.AdminRole.Password) {
+  async login(username = APPCONFIG.Pp1.VisionX.App.Users.OrgManager.Username, password = APPCONFIG.Pp1.VisionX.App.Users.OrgManager.Password) {
     await this.userNameTextBox.fill(username);
     await this.signInButton.click();
     await this.userNameTextBox.fill(username);

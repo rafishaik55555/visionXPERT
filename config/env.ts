@@ -12,8 +12,8 @@ export const APPCONFIG = {
     VisionX: {
       App: {
         URL: 'https://stg.visionx.solutions/',
-        User: {
-          AdminRole: {
+        Users: {
+          Admin: {
             Organization: 'VisionX',
             OrganizationId: '200547',
             Location: 'VisionX Location ',
@@ -22,29 +22,51 @@ export const APPCONFIG = {
             UserFirstName: 'GeminiSITUser1',
             UserLastName: 'GeminiSITUser1'
           },
-          SubAdminRole: {
-            OrganizationId: '200547',
-            Location: 'VisionX Location ',
-            Username: 'geminisituser1@outlook.com',
-            Password: '8Xi+Vjw2£0fv',
-            UserFirstName: 'GeminiSITUser1',
-            UserLastName: 'GeminiSITUser1'
+          OrgManager: {
+            Organization: 'VisionX Automation',
+            OrganizationId: '200759',
+            Location: 'VisionX Automation Location 1',
+            Username: 'visionxAutoManager@mailinator.com',
+            Password: '5fqbvd*X4#',
+            FirstName: 'Manager',
+            LastName: 'Automation'
+          },
+          Doctor: {
+            Organization: 'VisionX Automation',
+            OrganizationId: '200759',
+            Location: 'VisionX Automation Location 1',
+            Username: 'visionxAutoDoctor@mailinator.com',
+            Password: '',
+            FirstName: 'Doctor',
+            LastName: 'Automation'
+          },
+          Technichian: {
+            Organization: 'VisionX Automation',
+            OrganizationId: '200759',
+            Location: 'VisionX Automation Location 1',
+            Username: 'visionxAutoManager@mailinator.com',
+            Password: '',
+            FirstName: 'Technician',
+            LastName: 'Automation'
           }
         },
         Module: {
-          Dashboard: {
-            widget: {
-              todaysTaskWidget: 'TASKS', // <---- xpath contains
-              messagesWidget: 'MESSAGES',
-              dailyAppointmentWidget: 'Daily DAILY_APPOINTMENTS',
-              nextExamWidget: 'NEXT_EXAMS',
-              patientTypeWidget: 'PATIENT_TYPE',
-              conductedExamsWidget: 'CONDUCTED_EXAMS',
-              appointmentWidget: 'APPOINTMENTS',
-              ongoingExamWidget: 'ONGOING_EXAMS',
-              totalExamWidget: 'TOTAL_EXAMS',
-              examAverageWidget: 'EXAM_AVERAGE',
-              totalExamAveTimeWidget: 'TOTAL_EXAM_AVG_TIME'
+          Dashboard:{
+            widgets: {
+              TodaysTaskWidget: 'TASKS',
+              MessagesWidget: 'MESSAGES',
+              DailyAppointmentsWidget: 'DAILY_APPOINTMENTS',
+              NextExamWidget: 'NEXT_EXAMS',
+              PatientTypeWidget: 'PATIENT_TYPE',
+              ConductedExamsWidget: 'CONDUCTED_EXAMS',
+              AppointmentsWidget: 'APPOINTMENTS',
+              OngoingExamWidget: 'ONGOING_EXAMS',
+              TotalExamWidget: 'TOTAL_EXAMS',
+              ExamAverageTimeWidget: 'EXAMS_AVG_TIME',
+              TotalExamAveTimeWidget: 'TOTAL_EXAM_AVG_TIME',
+              PreTestAverageTimeWidget: 'PRE_TEST_AVG_TIME_EXAMS',
+              WeeklyAppointMentWidget: 'WEEKLY_APPOINTMENTS',
+              PatientPresenceWidget: 'PATIENT_PRESENCE'
             }
           }
         }
