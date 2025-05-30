@@ -22,7 +22,14 @@ export const APPCONFIG = {
             UserFirstName: 'GeminiSITUser1',
             UserLastName: 'GeminiSITUser1'
           }
-        }
+        },
+        Module: {
+          Dashboard: {
+            widget: {
+              todaysTask: 'Today\'s Tasks',  //<---- xpath contains
+              messages: 'Messages',
+              DailyAppointments: 'Daily Appointments'
+          }
       },
       Api: {
         URL: 'https://pp1-gmnupr-api.visionx.solutions',
