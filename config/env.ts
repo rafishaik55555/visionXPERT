@@ -30,8 +30,10 @@ export const APPCONFIG = {
               messages: 'Messages',
               DailyAppointments: 'Daily Appointments'
           }
-      },
-      Api: {
+        }
+      }
+    },
+    Api: {
         URL: 'https://pp1-gmnupr-api.visionx.solutions',
         EnvironmentDetails: {
           BasicAuthUsername: 'UpriseClient',
