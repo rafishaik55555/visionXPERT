@@ -28,7 +28,7 @@ export class DashBoardPage {
     await this.createNewOrderButton.click();
   }
 
-  async widgetElement(name: string) {
+  async widgetElement(name: string): Promise<Locator> {
     const element = this.page.locator(`//div[@type='${name}']`).first();
     return element;
   }
