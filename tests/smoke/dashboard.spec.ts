@@ -7,7 +7,6 @@ test.describe('Verify Home/My Dashboard Page loads as expected', { tag: '@smoke'
       loginPage,
       dashBoardPage
     }) => {
-
     await loginPage.navigate();
     await loginPage.login();
 

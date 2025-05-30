@@ -34,7 +34,7 @@ export const APPCONFIG = {
         Module: {
           Dashboard: {
             widget: {
-              todaysTaskWidget: 'TASKS',  //<---- xpath contains
+              todaysTaskWidget: 'TASKS', // <---- xpath contains
               messagesWidget: 'MESSAGES',
               dailyAppointmentWidget: 'Daily DAILY_APPOINTMENTS',
               nextExamWidget: 'NEXT_EXAMS',
@@ -46,10 +46,10 @@ export const APPCONFIG = {
               examAverageWidget: 'EXAM_AVERAGE',
               totalExamAveTimeWidget: 'TOTAL_EXAM_AVG_TIME'
             }
-          },
+          }
         }
-    },
-    Api: {
+      },
+      Api: {
         URL: 'https://pp1-gmnupr-api.visionx.solutions',
         EnvironmentDetails: {
           BasicAuthUsername: 'UpriseClient',

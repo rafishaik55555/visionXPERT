@@ -28,10 +28,9 @@ export class DashBoardPage {
     await this.createNewOrderButton.click();
   }
 
-  //preparation for different organization tesdata design from env.ts
+  // preparation for different organization tesdata design from env.ts
   async widgetElement(name: string) {
     const element = this.page.locator(`//div[@type='${name}']`).first();
     return element;
   }
-
 }
