@@ -2,27 +2,27 @@ import { type Locator, type Page } from '@playwright/test';
 
 export class DashBoardPage {
   private readonly createNewButton: Locator;
-  private readonly appointmentWidget: Locator;
-  private readonly todaysTaskWidget: Locator;
-  private readonly messagesWidget: Locator;
-  private readonly dailyAppointmentWidget: Locator;
-  private readonly nextExamWidget: Locator;
-  private readonly patientTypeWidget: Locator;
-  private readonly conductedExamsWidget: Locator;
-  private readonly ongoingExamWidget: Locator;
-  private readonly totalExamWidget: Locator;
-  private readonly examAverageWidget: Locator;
-  private readonly totalExamAveTimeWidget: Locator;
+  readonly appointmentWidget: Locator;
+  readonly todaysTaskWidget: Locator;
+  readonly messagesWidget: Locator;
+  readonly dailyAppointmentWidget: Locator;
+  readonly nextExamWidget: Locator;
+  readonly patientTypeWidget: Locator;
+  readonly conductedExamsWidget: Locator;
+  readonly ongoingExamWidget: Locator;
+  readonly totalExamWidget: Locator;
+  readonly examAverageWidget: Locator;
+  readonly totalExamAveTimeWidget: Locator;
 
   private readonly createNewTaskButton: Locator;
   private readonly createNewMessageButton: Locator;
   private readonly createNewOrderButton: Locator;
-  private readonly createNewInvoiceButton: Locator;
-  private readonly createNewAppointmentButton: Locator;
+  readonly createNewInvoiceButton: Locator;
+  readonly createNewAppointmentButton: Locator;
 
   public readonly dashBoardLazyLoad: Locator;
 
-  constructor(page: Page) {
+  constructor(private page: Page) {
     this.createNewButton = page.locator('//span[text()="Create a new"]');
     this.createNewTaskButton = page.locator('//li[@role="menuitem"]/span[text()="Task"]');
     this.createNewMessageButton = page.locator('//li[@role="menuitem"]/span[text()="Message"]');
@@ -51,4 +51,11 @@ export class DashBoardPage {
     await this.createNewOrderButton.waitFor({ state: 'visible' });
     await this.createNewOrderButton.click();
   }
+
+  //preparation for different organization tesdata design from env.ts
+  async widgetElement(name: string) {
+    const element = this.page.locator(`//div[@type='${name}']`).first();
+    return element;
+  }
+
 }

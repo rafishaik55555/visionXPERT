@@ -21,17 +21,33 @@ export const APPCONFIG = {
             Password: '8Xi+Vjw2£0fv',
             UserFirstName: 'GeminiSITUser1',
             UserLastName: 'GeminiSITUser1'
+          },
+          SubAdminRole: {
+            OrganizationId: '200547',
+            Location: 'VisionX Location ',
+            Username: 'geminisituser1@outlook.com',
+            Password: '8Xi+Vjw2£0fv',
+            UserFirstName: 'GeminiSITUser1',
+            UserLastName: 'GeminiSITUser1'
           }
         },
         Module: {
           Dashboard: {
             widget: {
-              todaysTask: 'Today\'s Tasks',  //<---- xpath contains
-              messages: 'Messages',
-              DailyAppointments: 'Daily Appointments'
-          }
+              todaysTaskWidget: 'TASKS',  //<---- xpath contains
+              messagesWidget: 'MESSAGES',
+              dailyAppointmentWidget: 'Daily DAILY_APPOINTMENTS',
+              nextExamWidget: 'NEXT_EXAMS',
+              patientTypeWidget: 'PATIENT_TYPE',
+              conductedExamsWidget: 'CONDUCTED_EXAMS',
+              appointmentWidget: 'APPOINTMENTS',
+              ongoingExamWidget: 'ONGOING_EXAMS',
+              totalExamWidget: 'TOTAL_EXAMS',
+              examAverageWidget: 'EXAM_AVERAGE',
+              totalExamAveTimeWidget: 'TOTAL_EXAM_AVG_TIME'
+            }
+          },
         }
-      }
     },
     Api: {
         URL: 'https://pp1-gmnupr-api.visionx.solutions',
