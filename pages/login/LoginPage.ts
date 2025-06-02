@@ -21,7 +21,6 @@ export class LoginPage {
   // Navigate to the login page using environment variable for BASE_URL
   async navigate() {
     await this.page.goto(`${APPCONFIG.Pp1.VisionX.App.URL}`);
-    await this.page.reload({ waitUntil: 'networkidle' });
   }
 
   // Perform login using credentials from environment variables
@@ -31,6 +30,7 @@ export class LoginPage {
     await this.userNameTextBox.fill(username);
     await this.passwordTextBox.fill(password);
     await this.signInButton.click();
+    await this.page.waitForLoadState('networkidle'); // Wait for the page to load after login
     await this.page.reload({ waitUntil: 'networkidle' });
   }
 

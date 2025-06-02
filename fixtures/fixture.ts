@@ -21,11 +21,12 @@ import { StandardContactsOrder } from '@pages/order/StandardContacts';
 import { AppointmentModalPage } from '@pages/appointment/AppointmentModalPage';
 import { AppointmentSearchPage } from '@pages/appointment/appointment-search-page/AppointmentSearchPage';
 import { SettingsPage } from '@pages/settings/SettingsPage';
-import { SettingsOrganizationSearchPage } from '@pages/settings/setup/SettingsOrganizationSearchPage';
-import { SettingsUserManagementSearchPage } from '@pages/settings/setup/SettingsUserManagementSearchPage';
+import { OrganizationSearchPage } from '@pages/settings/setup-tab/OrganizationSearchPage';
+import { UserManagementSearchPage } from '@pages/settings/setup-tab/UserManagementSearchPage';
 import { RandomDataGenerator } from '@helpers/random-data-generator/RandomDataGenerator';
 import { PatientAdvanceSearchPage } from '@pages/patient/PatientAdvanceSearchPage';
 import { FilterByPatientPage } from '@pages/appointment/appointment-search-page/modal/FilterByPatientPage';
+import { CeateNewUserAndStaffPage } from '@pages/settings/setup-tab/CeateNewUserAndStaffPage';
 
 const pageFixtures = base.extend<PageType>({
 
@@ -104,12 +105,12 @@ const pageFixtures = base.extend<PageType>({
     await use(new SettingsPage(page));
   },
 
-  settingsOrganizationSearchPage: async ({ page }, use) => {
-    await use(new SettingsOrganizationSearchPage(page));
+  organizationSearchPage: async ({ page }, use) => {
+    await use(new OrganizationSearchPage(page));
   },
 
-  settingsUserManagementSearchPage: async ({ page }, use) => {
-    await use(new SettingsUserManagementSearchPage(page));
+  userManagementSearchPage: async ({ page }, use) => {
+    await use(new UserManagementSearchPage(page));
   },
 
   patientAdvanceSearchPage: async ({ page }, use) => {
@@ -118,6 +119,10 @@ const pageFixtures = base.extend<PageType>({
 
   filterByPatientPage: async ({ page }, use) => {
     await use(new FilterByPatientPage(page));
+  },
+
+  createNewUserAndStaffPage: async ({ page }, use) => {
+    await use(new CeateNewUserAndStaffPage(page));
   }
 });
 

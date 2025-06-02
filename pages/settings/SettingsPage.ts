@@ -1,7 +1,6 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class SettingsPage {
-  private readonly page: Page;
   private readonly setupMenu: Locator;
   private readonly organizationTab: Locator;
   private readonly locationTab: Locator;
@@ -9,7 +8,6 @@ export class SettingsPage {
 
   // create and edit page object
   constructor(page: Page) {
-    this.page = page;
     this.setupMenu = page.locator('//heading4[text()="Setup"]');
     this.organizationTab = page.locator('//button/span[text()="Organization"]');
     this.locationTab = page.locator('//button/span[text()="Location"]');

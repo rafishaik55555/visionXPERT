@@ -13,7 +13,7 @@ export const APPCONFIG = {
       App: {
         URL: 'https://stg.visionx.solutions/',
         Users: {
-          Admin: {
+          SuperAdmin: {
             Organization: 'VisionX',
             OrganizationId: '200547',
             Location: 'VisionX Location ',
