@@ -1,6 +1,6 @@
 import { type Locator, type Page } from '@playwright/test';
 
-export class SettingsOrganizationSearchPage {
+export class OrganizationSearchPage {
   private readonly legalNameList: Locator;
 
   // create and edit page object

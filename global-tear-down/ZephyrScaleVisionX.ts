@@ -5,7 +5,7 @@ import { TestCycleResultSummaryDto } from 'test-management-tool/jira/zephyr-scal
 import { TestCaseResultDto } from 'test-management-tool/jira/zephyr-scale-manager/dtos/report/TestCaseResultDto';
 import { TestCaseService } from 'test-management-tool/jira/zephyr-scale-manager/services/TestCaseService';
 import { UserService } from 'test-management-tool/jira/jira-manager/services/UserService';
-import { Logger } from 'utilities/logger/Logger';
+import { Logger } from '@utilities/logger-utils/Logger';
 import fileSystem from 'fs';
 
 async function ZephyrScaleVisionx() {

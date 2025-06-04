@@ -16,10 +16,12 @@ import { FrameOnlyOrder } from '@pages/order/FrameOnly';
 import { AppointmentModalPage } from '@pages/appointment/AppointmentModalPage';
 import { AppointmentSearchPage } from '@pages/appointment/appointment-search-page/AppointmentSearchPage';
 import { SettingsPage } from '@pages/settings/SettingsPage';
-import { SettingsOrganizationSearchPage } from '@pages/settings/setup/SettingsOrganizationSearchPage';
-import { SettingsUserManagementSearchPage } from '@pages/settings/setup/SettingsUserManagementSearchPage';
+import { OrganizationSearchPage } from '@pages/settings/setup-tab/OrganizationSearchPage';
+import { UserManagementSearchPage } from '@pages/settings/setup-tab/UserManagementSearchPage';
 import { PatientAdvanceSearchPage } from '@pages/patient/PatientAdvanceSearchPage';
 import { FilterByPatientPage } from '@pages/appointment/appointment-search-page/modal/FilterByPatientPage';
+import { CeateNewUserAndStaffPage } from '@pages/settings/setup-tab/CeateNewUserAndStaffPage';
+import { ResetPasswordPage } from '@pages/login/forgot-password/ResetPasswordPage';
 
 export interface PageFixtures {
   // patient POM
@@ -38,6 +40,7 @@ export interface PageFixtures {
 
   // login POM
   loginPage: LoginPage;
+  resetPasswordPage: ResetPasswordPage;
 
   // recall POM
   recallSearchPage: RecallSearchPage;
@@ -62,8 +65,10 @@ export interface PageFixtures {
   // settings pom
   settingsPage: SettingsPage;
   // settings > setup
-  settingsOrganizationSearchPage: SettingsOrganizationSearchPage;
-  settingsUserManagementSearchPage: SettingsUserManagementSearchPage;
+  organizationSearchPage: OrganizationSearchPage;
+  userManagementSearchPage: UserManagementSearchPage;
+  // settings > setup > user management
+  createNewUserAndStaffPage: CeateNewUserAndStaffPage;
 }
 
 export interface PageType extends PageFixtures {}

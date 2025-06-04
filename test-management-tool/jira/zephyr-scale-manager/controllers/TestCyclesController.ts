@@ -3,7 +3,7 @@ import { TestCyclesService } from '../services/TestCyclesService';
 import { TestExecutionDto } from '../dtos/TestExecutionDto';
 import { TestStatusService } from '../services/TestStatusService';
 import { TestCyclesDto } from '../dtos/TestCyclesDto';
-import { Logger } from 'utilities/logger/Logger';
+import { Logger } from '@utilities/logger-utils/Logger';
 
 export class TestCyclesController {
   private testCycleService: TestCyclesService;

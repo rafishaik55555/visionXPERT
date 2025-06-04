@@ -11,7 +11,7 @@ export class HeaderPage {
   constructor(page: Page) {
     this.userIcon_dropDown = page.locator('//div[@class="css-1pa3me4"]');
     this.userIconMessage_link = page.locator('//div[@class="css-txnsmm"]//span[contains(@class, "MuiTypography-root") and contains(text(),"Message")]');
-    this.userIconUsername_label = page.locator('//div[@class="css-txnsmm"]//span[contains(@class, "css-1w33xfm")]');
+    this.userIconUsername_label = page.locator('//div[@class="css-8y4j9b"]//span[contains(@class, "css-w9g110")]');
     this.location_link = page.locator('//header[@class="css-1q774qx"]//button[contains(@class,"css-yl8ayw")]');
     this.searchPatient_link = page.locator('//header[contains(@class,"luxheader-section")]//button[text()="Search patient"]');
     this.searchPatient_textBox = page.locator('//header[contains(@class,"luxheader-section")]//button[@icon="SearchIcon"]/following-sibling::input[@type="text"]');
@@ -27,7 +27,7 @@ export class HeaderPage {
     await element.click();
   }
 
-  async get_userIconUsername_label(): Promise<string> {
+  async get_userIconUsername_label_text(): Promise<string> {
     const userIconDropDownElem = this.userIcon_dropDown;
     const element = this.userIconUsername_label;
     await userIconDropDownElem.click();

@@ -16,7 +16,8 @@ export class RandomDataGenerator {
 
   // Function to generate a random last name with a unique identifier
   generateRandomLastNameWithUUID = async () => {
-    const lastName = faker.person.lastName().replace(',', '');
+    // Remove any special characters from the last name
+    const lastName = faker.person.lastName().replace(/[^a-zA-Z0-9\s]/g, '');
     const uuid = faker.string.uuid().slice(0, 7);
     return `${lastName}-${uuid}`;
   };

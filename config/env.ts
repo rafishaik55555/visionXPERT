@@ -13,7 +13,7 @@ export const APPCONFIG = {
       App: {
         URL: 'https://stg.visionx.solutions/',
         Users: {
-          Admin: {
+          SuperAdmin: {
             Organization: 'VisionX',
             OrganizationId: '200547',
             Location: 'VisionX Location ',
@@ -51,7 +51,7 @@ export const APPCONFIG = {
           }
         },
         Module: {
-          Dashboard:{
+          Dashboard: {
             widgets: {
               TodaysTaskWidget: 'TASKS',
               MessagesWidget: 'MESSAGES',
@@ -97,6 +97,16 @@ export const TESTMNGTCONFIG = {
     Credentials:
       {
         ZephyrAuth: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjb250ZXh0Ijp7ImJhc2VVcmwiOiJodHRwczovL3Zpc2lvbi13ZWIuYXRsYXNzaWFuLm5ldCIsInVzZXIiOnsiYWNjb3VudElkIjoiNWRkZDkzZGQzMzg0NzIwZDE4NzkzOWYxIiwidG9rZW5JZCI6IjM3NTdlN2EyLTc0MzItNGM5MC05ZTRhLWI1YWExNjdhM2UyNCJ9fSwiaXNzIjoiY29tLmthbm9haC50ZXN0LW1hbmFnZXIiLCJzdWIiOiI2N2UzZjliMS04OGM1LTMxYTctOTdmNC03NDIwN2ZkNmQ5ZjUiLCJleHAiOjE3NzEwNzQ0MDUsImlhdCI6MTczOTUzODQwNX0.T3xFidfZ_EdGRIM4E2M1bySC4Crk3lgix7KsE4r5YZY'
+      }
+  }
+};
+
+export const HELPERCONFIG = {
+  Mailinator: {
+    Domain: 'team506446.testinator.com',
+    Credentials:
+      {
+        Token: '39cfec049de44e0dba81db110d677d91'
       }
   }
 };

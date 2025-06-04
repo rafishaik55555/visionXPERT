@@ -25,7 +25,7 @@ test.describe('Login > Verify user can successfully log into VisionX', { tag: '@
     await loginPage.navigate();
     await loginPage.login();
     const userFullName = await headerPage.get_userIconUsername_label();
-    expect(userFullName).toContain(APPCONFIG.Pp1.VisionX.App.User.AdminRole.UserFirstName);
+    expect(userFullName).toContain(APPCONFIG.Pp1.VisionX.App.Users.OrgManager.FirstName);
     await expect(page).toHaveURL(/dashboard/);
   });
 });
