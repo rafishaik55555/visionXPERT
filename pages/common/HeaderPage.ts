@@ -27,7 +27,7 @@ export class HeaderPage {
     await element.click();
   }
 
-  async get_userIconUsername_label(): Promise<string> {
+  async get_userIconUsername_label_text(): Promise<string> {
     const userIconDropDownElem = this.userIcon_dropDown;
     const element = this.userIconUsername_label;
     await userIconDropDownElem.click();

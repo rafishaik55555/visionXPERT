@@ -48,7 +48,7 @@ test.describe('UserMngmnt > Create/Logon with New User', { tag: '@smoke' }, () =
     await resetPasswordPage.fill_up_newPassword_textBox(APPCONFIG.Pp1.VisionX.App.Users.OrgManager.Password);
     await resetPasswordPage.fill_up_confirmPassword_textBox(APPCONFIG.Pp1.VisionX.App.Users.OrgManager.Password);
     await resetPasswordPage.click_submit_button();
-    const usernameLabelElem = await headerPage.get_userIconUsername_label();
+    const usernameLabelElem = await headerPage.get_userIconUsername_label_text();
     expect(usernameLabelElem).toEqual(`${firstname} ${lastname}`);
   });
 });
