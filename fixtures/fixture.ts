@@ -1,6 +1,7 @@
 import { test as base, mergeTests } from '@playwright/test';
 import { PageType } from '@fixtures/types/PageType';
 import { TestDataType } from '@fixtures/types/TestDataType';
+import { Mailinator } from '@utilities/email-utils/Mailinator';
 // pom
 import { LoginPage } from '@pages/login/LoginPage';
 import { HeaderPage } from '@pages/common/HeaderPage';
@@ -27,6 +28,7 @@ import { RandomDataGenerator } from '@helpers/random-data-generator/RandomDataGe
 import { PatientAdvanceSearchPage } from '@pages/patient/PatientAdvanceSearchPage';
 import { FilterByPatientPage } from '@pages/appointment/appointment-search-page/modal/FilterByPatientPage';
 import { CeateNewUserAndStaffPage } from '@pages/settings/setup-tab/CeateNewUserAndStaffPage';
+import { ResetPasswordPage } from '@pages/login/forgot-password/ResetPasswordPage';
 
 const pageFixtures = base.extend<PageType>({
 
@@ -123,7 +125,12 @@ const pageFixtures = base.extend<PageType>({
 
   createNewUserAndStaffPage: async ({ page }, use) => {
     await use(new CeateNewUserAndStaffPage(page));
+  },
+
+  resetPasswordPage: async ({ page }, use) => {
+    await use(new ResetPasswordPage(page));
   }
+
 });
 
 // fixtures for test data
@@ -134,6 +141,10 @@ export const helperFixtures = base.extend<TestDataType>({
   randomDataGenerator: async ({}, use) => {
     const dataGenerator = new RandomDataGenerator();
     await use(dataGenerator);
+  },
+  mailinator: async ({}, use) => {
+    const emailGenerator = new Mailinator();
+    await use(emailGenerator);
   }
 });
 

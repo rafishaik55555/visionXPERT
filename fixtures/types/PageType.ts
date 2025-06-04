@@ -21,6 +21,7 @@ import { UserManagementSearchPage } from '@pages/settings/setup-tab/UserManageme
 import { PatientAdvanceSearchPage } from '@pages/patient/PatientAdvanceSearchPage';
 import { FilterByPatientPage } from '@pages/appointment/appointment-search-page/modal/FilterByPatientPage';
 import { CeateNewUserAndStaffPage } from '@pages/settings/setup-tab/CeateNewUserAndStaffPage';
+import { ResetPasswordPage } from '@pages/login/forgot-password/ResetPasswordPage';
 
 export interface PageFixtures {
   // patient POM
@@ -39,6 +40,7 @@ export interface PageFixtures {
 
   // login POM
   loginPage: LoginPage;
+  resetPasswordPage: ResetPasswordPage;
 
   // recall POM
   recallSearchPage: RecallSearchPage;

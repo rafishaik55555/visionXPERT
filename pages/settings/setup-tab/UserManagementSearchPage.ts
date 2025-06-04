@@ -9,7 +9,7 @@ export class UserManagementSearchPage {
   constructor(page: Page) {
     this.page = page;
     this.searchUserField = page.locator('//input[@placeholder="Search User"]');
-    this.newUserButton = page.locator("//button[text()='New User']");
+    this.newUserButton = page.locator('//button[text()="New User"]');
   }
 
   async fill_up_searchUserField(firstName: string): Promise<void> {

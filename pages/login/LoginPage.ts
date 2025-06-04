@@ -2,12 +2,14 @@ import { APPCONFIG } from '../../config/env';
 import { type Page, type Locator } from '@playwright/test';
 
 export class LoginPage {
-  readonly page: Page;
-  readonly userNameTextBox: Locator;
-  readonly passwordTextBox: Locator;
-  readonly loginButton: Locator;
-  readonly errorMessage: Locator;
-  readonly signInButton: Locator;
+  private readonly page: Page;
+  private readonly userNameTextBox: Locator;
+  private readonly passwordTextBox: Locator;
+  private readonly loginButton: Locator;
+  private readonly errorMessage: Locator;
+  private readonly signInButton: Locator;
+  private readonly forgotPasswordLink: Locator;
+  private readonly submitButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -16,6 +18,8 @@ export class LoginPage {
     this.loginButton = page.locator('button[type="submit"]');
     this.errorMessage = page.locator('//span[contains(@class,"css-diwxsd")]');
     this.signInButton = page.locator('button:has-text("Sign In")');
+    this.forgotPasswordLink = page.locator('//span[@data-kc-msg="doForgotPassword"][text()="Forgot Password"]');
+    this.submitButton = page.locator('//button[@type="submit"][text()="Submit"]');
   }
 
   // Navigate to the login page using environment variable for BASE_URL
@@ -61,5 +65,15 @@ export class LoginPage {
   async getErrorMessage() {
     const element = this.errorMessage;
     return element.textContent();
+  }
+
+  async click_forgotPasswordLink(): Promise<void> {
+    const element = this.forgotPasswordLink;
+    await element.click();
+  }
+
+  async click_submitButton(): Promise<void> {
+    const element = this.submitButton;
+    await element.click();
   }
 }

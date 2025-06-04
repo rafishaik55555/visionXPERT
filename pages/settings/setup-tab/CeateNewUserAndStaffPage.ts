@@ -9,18 +9,19 @@ export class CeateNewUserAndStaffPage {
   private readonly role_org_field: Locator;
   private readonly role_loc_field: Locator;
   private readonly saveButton: Locator;
-
+  private readonly closeButton: Locator;
 
   // create and edit page object
   constructor(page: Page) {
     this.page = page;
-    this.loginEmailTextBox = page.locator("//input[@name='username']");
-    this.lastNameTextBox = page.locator("//input[@name='lastName']");
-    this.firstNameTextBox = page.locator("//input[@name='firstName']");
-    this.emailContactTextBox = page.locator("//input[@name='email']");
+    this.loginEmailTextBox = page.locator('//input[@name="username"]');
+    this.lastNameTextBox = page.locator('//input[@name="lastName"]');
+    this.firstNameTextBox = page.locator('//input[@name="firstName"]');
+    this.emailContactTextBox = page.locator('//input[@name="email"]');
     this.role_org_field = page.locator(`//div[text()="Organization"]/following-sibling::div//input`);
     this.role_loc_field = page.locator(`//div[text()="Organization"]/following-sibling::div//input`);
-    this.saveButton = page.locator("//button[text()='Save']");
+    this.saveButton = page.locator('//button[text()="Save"]');
+    this.closeButton = page.locator('//button[text()="Close"]');
   }
 
   async input_logInEmail_textBox(userName: string): Promise<void> {
@@ -69,6 +70,11 @@ export class CeateNewUserAndStaffPage {
 
   async click_save_button(): Promise<void> {
     const element = this.saveButton;
+    await element.click();
+  }
+
+  async click_close_button(): Promise<void> {
+    const element = this.closeButton;
     await element.click();
   }
 }
