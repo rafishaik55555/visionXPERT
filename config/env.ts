@@ -72,11 +72,10 @@ export const APPCONFIG = {
         }
       },
       Api: {
-        URL: 'https://pp1-gmnupr-api.visionx.solutions',
+        URL: 'https://pp1-gmnupr-api.visionx.solutions',//'https://pp1-gmnupr-api.luxgroup.net',//
         EnvironmentDetails: {
           BasicAuthUsername: 'UpriseClient',
           BasicAuthPassword: 'b8RQNiXLBdi3UOIrfT0JseNfY7PfJAwi',
-          OrganizationId: '200547'
         }
       }
     }
