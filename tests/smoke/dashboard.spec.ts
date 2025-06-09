@@ -2,7 +2,7 @@ import { test, expect } from '@test-setup/BaseTest';
 import { APPCONFIG } from 'config/env';
 
 test.describe('Verify Home/My Dashboard Page loads as expected', { tag: '@smoke' }, () => {
-  test('[GEM-T42616]', async (
+  test('[T42616]', async (
     {
       loginPage,
       dashBoardPage
