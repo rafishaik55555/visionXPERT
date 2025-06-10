@@ -4,11 +4,13 @@ export class PatientViewPage {
   private readonly patientNameLink: Locator;
   private readonly invoiceButton: Locator;
   private readonly appointmentPlusIconButton: Locator;
+  private readonly prePaymentButton: Locator;
 
   constructor(private page: Page) {
     this.patientNameLink = page.locator('//h2[contains(@class, "css-1losl1b")]');
     this.invoiceButton = page.locator('//h3[contains(@class, "css-1smjy7h")][text()="Invoice"]');
     this.appointmentPlusIconButton = page.locator('//heading2[text()="Appointments"]/parent::div//button[@icon="PlusIcon"]');
+    this.prePaymentButton = page.locator('//button[text()="Pre-Payment"]');
   }
 
   async appointment_date_and_time_label_element(): Promise<Locator> {
@@ -41,6 +43,11 @@ export class PatientViewPage {
     const element = this.appointmentPlusIconButton;
     await element.waitFor({ state: 'attached' });
     await element.waitFor({ state: 'visible' });
+    await element.click();
+  }
+
+  async click_prePayment_button(): Promise<void> {
+    const element = this.prePaymentButton;
     await element.click();
   }
 }

@@ -13,15 +13,16 @@ import { PrescriptionOrderModal } from '@pages/order/PrescriptionOrderModal';
 import { EyeglassesOrder } from '@pages/order/Eyeglasses';
 import { StandardContactsOrder } from '@pages/order/StandardContacts';
 import { FrameOnlyOrder } from '@pages/order/FrameOnly';
-import { AppointmentModalPage } from '@pages/appointment/AppointmentModalPage';
-import { AppointmentSearchPage } from '@pages/appointment/appointment-search-page/AppointmentSearchPage';
+import { AppointmentModalPage } from '@pages/patient/appointment/AppointmentModalPage';
+import { AppointmentSearchPage } from '@pages/patient/appointment/appointment-search-page/AppointmentSearchPage';
 import { SettingsPage } from '@pages/settings/SettingsPage';
 import { OrganizationSearchPage } from '@pages/settings/setup-tab/OrganizationSearchPage';
 import { UserManagementSearchPage } from '@pages/settings/setup-tab/UserManagementSearchPage';
 import { PatientAdvanceSearchPage } from '@pages/patient/PatientAdvanceSearchPage';
-import { FilterByPatientPage } from '@pages/appointment/appointment-search-page/modal/FilterByPatientPage';
+import { FilterByPatientPage } from '@pages/patient/appointment/appointment-search-page/modal/FilterByPatientPage';
 import { CeateNewUserAndStaffPage } from '@pages/settings/setup-tab/CeateNewUserAndStaffPage';
 import { ResetPasswordPage } from '@pages/login/forgot-password/ResetPasswordPage';
+import { PrePaymentModalPage } from '@pages/patient/pre-payment/PrePaymentModalPage';
 
 export interface PageFixtures {
   // patient POM
@@ -30,6 +31,14 @@ export interface PageFixtures {
   patientViewPage: PatientViewPage;
   patientSearchModal: PatientSearchModal;
   patientAdvanceSearchPage: PatientAdvanceSearchPage;
+
+  // appointment POM
+  appointmentModalPage: AppointmentModalPage;
+  appointmentSearchPage: AppointmentSearchPage;
+  filterByPatientPage: FilterByPatientPage;
+
+  // prep-payment POM
+  prePaymentModalPage: PrePaymentModalPage;
 
   // common POM
   headerPage: HeaderPage;
@@ -56,11 +65,6 @@ export interface PageFixtures {
   eyeglassesOrder: EyeglassesOrder;
   standardContactsOrder: StandardContactsOrder;
   frameOnlyOrder: FrameOnlyOrder;
-
-  // appointment POM
-  appointmentModalPage: AppointmentModalPage;
-  appointmentSearchPage: AppointmentSearchPage;
-  filterByPatientPage: FilterByPatientPage;
 
   // settings pom
   settingsPage: SettingsPage;

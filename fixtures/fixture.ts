@@ -19,16 +19,17 @@ import { PrescriptionOrderModal } from '@pages/order/PrescriptionOrderModal';
 import { EyeglassesOrder } from '@pages/order/Eyeglasses';
 import { FrameOnlyOrder } from '@pages/order/FrameOnly';
 import { StandardContactsOrder } from '@pages/order/StandardContacts';
-import { AppointmentModalPage } from '@pages/appointment/AppointmentModalPage';
-import { AppointmentSearchPage } from '@pages/appointment/appointment-search-page/AppointmentSearchPage';
+import { AppointmentModalPage } from '@pages/patient/appointment/AppointmentModalPage';
+import { AppointmentSearchPage } from '@pages/patient/appointment/appointment-search-page/AppointmentSearchPage';
 import { SettingsPage } from '@pages/settings/SettingsPage';
 import { OrganizationSearchPage } from '@pages/settings/setup-tab/OrganizationSearchPage';
 import { UserManagementSearchPage } from '@pages/settings/setup-tab/UserManagementSearchPage';
 import { RandomDataGenerator } from '@helpers/random-data-generator/RandomDataGenerator';
 import { PatientAdvanceSearchPage } from '@pages/patient/PatientAdvanceSearchPage';
-import { FilterByPatientPage } from '@pages/appointment/appointment-search-page/modal/FilterByPatientPage';
+import { FilterByPatientPage } from '@pages/patient/appointment/appointment-search-page/modal/FilterByPatientPage';
 import { CeateNewUserAndStaffPage } from '@pages/settings/setup-tab/CeateNewUserAndStaffPage';
 import { ResetPasswordPage } from '@pages/login/forgot-password/ResetPasswordPage';
+import { PrePaymentModalPage } from '@pages/patient/pre-payment/PrePaymentModalPage';
 
 const pageFixtures = base.extend<PageType>({
 
@@ -129,6 +130,10 @@ const pageFixtures = base.extend<PageType>({
 
   resetPasswordPage: async ({ page }, use) => {
     await use(new ResetPasswordPage(page));
+  },
+
+  prePaymentModalPage: async ({ page }, use) => {
+    await use(new PrePaymentModalPage(page));
   }
 
 });
