@@ -1,18 +1,25 @@
 import { Constants } from './utilities/constants';
 import { defineConfig, devices } from '@playwright/test';
 import { TESTMNGTCONFIG } from 'config/env';
+import { config as dotenvConfig } from 'dotenv';
+import os from 'os';
 
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
-import { config as dotenvConfig } from 'dotenv';
 
 dotenvConfig();
 
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
+
+// Set the percentage you want (e.g., 75%)
+const percentage = 0.75;
+const cpuCount = os.cpus().length;
+const workers = Math.max(1, Math.floor(cpuCount * percentage));
+
 export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
@@ -20,9 +27,9 @@ export default defineConfig({
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
-  retries: process.env.CI ? 2 : 0,
+  retries: process.env.CI ? 1 : 0,
   /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
+  workers,//workers: process.env.CI ? 2 : undefined, //
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ['junit', { outputFile: 'xml-reports/junit-results.xml' }],

@@ -1,6 +1,6 @@
 import { test, expect } from '@test-setup/BaseTest';
 
-test.describe('Verify user is able to schedule an appointment for a new patient', { tag: '@smoke' }, () => {
+test.describe('Verify user is able to schedule an appointment for a new patient', { tag: '@smoke'}, () => {
   test('[T44155]', async (
     {
       loginPage,

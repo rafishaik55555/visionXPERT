@@ -2,48 +2,48 @@ import { type Locator, type Page } from '@playwright/test';
 
 export class AppointmentModalPage {
   private readonly page: Page;
-  private readonly appointmentType_cmb: Locator;
-  private readonly doctor_cmb: Locator;
-  private readonly scheduleMethod_cmb: Locator;
-  private readonly next_button: Locator;
-  private readonly schedule_appointment_button: Locator;
-  private readonly timeslot_lazy_load: Locator;
+  private readonly appointmentTypeCmb: Locator;
+  private readonly doctorCmb: Locator;
+  private readonly scheduleMethodCmb: Locator;
+  private readonly nextButton: Locator;
+  private readonly scheduleAppointmentButton: Locator;
+  private readonly timeslotLazyLoad: Locator;
 
   // create and edit page object
   constructor(page: Page) {
     this.page = page;
-    this.appointmentType_cmb = page.locator('//div[@aria-labelledby="appointment-type"]');
-    this.doctor_cmb = page.locator('//div[@aria-labelledby="resource"]');
-    this.scheduleMethod_cmb = page.locator('//div[@aria-labelledby="scheduling-method"]');
-    this.next_button = page.locator('//heading3[text()="Appointment Details"]/ancestor::div[contains(@class,"lux-modal-content")]//button[text()="Next"]');
-    this.schedule_appointment_button = page.locator('//button[text()="Schedule Appointment"]');
-    this.timeslot_lazy_load = page.locator('//div[@data-testid="lux-loading-view"]');
+    this.appointmentTypeCmb = page.locator('//div[@aria-labelledby="appointment-type"]');
+    this.doctorCmb = page.locator('//div[@aria-labelledby="resource"]');
+    this.scheduleMethodCmb = page.locator('//div[@aria-labelledby="scheduling-method"]');
+    this.nextButton = page.locator('//heading3[text()="Appointment Details"]/ancestor::div[contains(@class,"lux-modal-content")]//button[text()="Next"]');
+    this.scheduleAppointmentButton = page.locator('//button[text()="Schedule Appointment"]');
+    this.timeslotLazyLoad = page.locator('//div[@data-testid="lux-loading-view"]');
   }
 
   async click_appointmentType_cmb(): Promise<void> {
-    const locator = this.appointmentType_cmb;
-    await locator.click();
+    const element = this.appointmentTypeCmb;
+    await element.click();
   }
 
   async click_doctor_cmb(): Promise<void> {
-    const locator = this.doctor_cmb;
-    await locator.click();
+    const element = this.doctorCmb;
+    await element.click();
   }
 
   async click_scheduleMethod_cmb(): Promise<void> {
-    const locator = this.scheduleMethod_cmb;
-    await locator.scrollIntoViewIfNeeded();
-    await locator.click();
+    const element = this.scheduleMethodCmb;
+    await element.scrollIntoViewIfNeeded();
+    await element.click();
   }
 
   async click_schedule_appointment_button(): Promise<void> {
-    const locator = this.schedule_appointment_button;
-    await locator.isEnabled();
-    await locator.click();
+    const element = this.scheduleAppointmentButton;
+    await element.isEnabled();
+    await element.click();
   }
 
   async click_next_button(): Promise<void> {
-    await this.next_button.isEnabled();
+    await this.nextButton.isEnabled();
     // js click
     await this.page.evaluate(() => {
       const xpath = '//heading3[text()="Appointment Details"]/ancestor::div[contains(@class,"lux-modal-content")]//button[text()="Next"]';
@@ -63,30 +63,30 @@ export class AppointmentModalPage {
   }
 
   async click_appointmentType_dropDown_contains(appointmentType: string): Promise<void> {
-    const locator = this.page.locator(`//ul[@aria-labelledby="appointment-type"]/li/span[text()="${appointmentType}"]`);
-    await locator.click();
+    const element = this.page.locator(`//ul[@aria-labelledby="appointment-type"]/li/span[text()="${appointmentType}"]`);
+    await element.click();
   }
 
   async click_doctor_dropDown_contains(doctor: string): Promise<void> {
-    const locator = this.page.locator(`//ul[@aria-labelledby="resource"]/li/span[text()="${doctor}"]`);
+    const element = this.page.locator(`//ul[@aria-labelledby="resource"]/li/span[text()="${doctor}"]`);
     const [response] = await Promise.all([
       this.page.waitForResponse(
         response =>
           response.url().includes('/search?healthcareServiceId') && response.status() === 200
       ), // Wait for the API call to complete
-      locator.click() // Trigger the API call
+      element.click() // Trigger the API call
     ]);
 
     if (!response) {
       throw new Error('No avialble times slot for this doctor');
     }
-    await this.timeslot_lazy_load.waitFor({ state: 'attached' });
-    await this.timeslot_lazy_load.waitFor({ state: 'detached' });
+    await this.timeslotLazyLoad.waitFor({ state: 'attached' });
+    await this.timeslotLazyLoad.waitFor({ state: 'detached' });
   }
 
   async click_scheduleMethod_dropDown_contains(scheduleMethod: string): Promise<void> {
-    const locator = this.page.locator(`//ul[@aria-labelledby="scheduling-method"]/li/span[text()="${scheduleMethod}"]`);
-    await locator.click({ force: true });
+    const element = this.page.locator(`//ul[@aria-labelledby="scheduling-method"]/li/span[text()="${scheduleMethod}"]`);
+    await element.click({ force: true });
   }
 
   async click_appointmentTime_button(): Promise<void> {
@@ -102,8 +102,8 @@ export class AppointmentModalPage {
     if (!response) {
       throw new Error('No avialble times slot for this doctor');
     }
-    await this.timeslot_lazy_load.waitFor({ state: 'attached' });
-    await this.timeslot_lazy_load.waitFor({ state: 'detached' });
+    await this.timeslotLazyLoad.waitFor({ state: 'attached' });
+    await this.timeslotLazyLoad.waitFor({ state: 'detached' });
   }
 
   async click_appointmentTime_dropDown_contains(appointmentTime: string): Promise<void> {
