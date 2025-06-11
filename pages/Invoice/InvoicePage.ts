@@ -162,4 +162,14 @@ export class InvoicePage {
   async verifyInvoiceHeaderVisible() {
     await this.invoiceHeader.waitFor({ state: 'visible' });
   }
+
+  // Handles selecting an option from a dynamically generated MUI dropdown panel.
+  async selectDropdownOption(trigger: Locator, optionText: string) {
+    await trigger.click();
+    const dropdownPanel = this.page.locator('div.MuiAutocomplete-popper');
+    await dropdownPanel.waitFor({ state: 'visible' });
+    const option = dropdownPanel.locator(`li:has-text("${optionText}")`);
+    await option.waitFor({ state: 'visible' });
+    await option.click();
+  }
 }
