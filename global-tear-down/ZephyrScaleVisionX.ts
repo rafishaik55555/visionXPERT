@@ -18,6 +18,8 @@ async function ZephyrScaleVisionx() {
   const testCycleController = new TestCyclesController(zephyrUrl, zephyrAuth);
   const testCaseService = new TestCaseService(zephyrUrl, zephyrAuth);
 
+  const logger = new Logger();
+
   const response = await testCycleController.getTestCyclesFromFolder(13704643);
   const startAt = response.total > 10 ? response.total - 10 : 0;
   const testCycles = await testCycleController.getTestCyclesFromFolder(13704643, startAt, response.total);
@@ -84,7 +86,9 @@ async function ZephyrScaleVisionx() {
   // for chart report
   fileSystem.writeFileSync('chartreport.html', generateChart(executionReportDto), 'utf8');
   // for summary test report
+  logger.info('HTML chartreport generated successfully...');
   fileSystem.writeFileSync('report.html', generateReportHTML(executionReportDto), 'utf8');
+  logger.info('HTML report generated successfully!');
 }
 export default ZephyrScaleVisionx;
 
@@ -121,6 +125,7 @@ function generateChart(executionReport: ExecutionReportDto): string {
 export function generateReportHTML(executionReport: ExecutionReportDto): string {
   const html: string[] = [];
   const logger = new Logger();
+
   // Print
   html.push(
     `<html><head><style>table, th, td { border: 1px solid black; border-collapse: collapse } </style></head><body><h1>Regression Tests</h1>`
