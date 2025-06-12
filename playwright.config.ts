@@ -53,15 +53,18 @@ export default defineConfig({
       }
     ],
     // temporary commented out for zephyr integration since jira cycle will get populated by test runs. Solution create a post script that will delete the test cycle from local run
-    ['playwright-zephyr/lib/src/cloud', {
-      projectKey: 'GEM',
-      authorizationToken: TESTMNGTCONFIG.ZephyrScale.Credentials.ZephyrAuth,
-      testCycle: {
-        name: process.env.ZEPHYR_TESTCYCLE_NAME || `Automated Playwright Run (Local machine) - ${new Date().toISOString()}`,
-        folderId: process.env.ZEPYHR_TESTCYCLE_FOLDER_ID || '22639031', // test cycle name for folderid 22639031 is "Local Run"
-        description: process.env.ZEPHYR_TESTCYCLE_DESCRIPTION || 'Sample description for local run'
+    [
+      'playwright-zephyr/lib/src/cloud',
+      {
+        projectKey: 'GEM',
+        authorizationToken: TESTMNGTCONFIG.ZephyrScale.Credentials.ZephyrAuth,
+        testCycle: {
+          name: process.env.ZEPHYR_TESTCYCLE_NAME || `Automated Playwright Run (Local machine) - ${new Date().toISOString()}`,
+          folderId: process.env.ZEPYHR_TESTCYCLE_FOLDER_ID || '22639031', // test cycle name for folderid 22639031 is "Local Run"
+          description: process.env.ZEPHYR_TESTCYCLE_DESCRIPTION || 'Sample description for local run'
+        }
       }
-    }]
+    ]
   ],
 
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
