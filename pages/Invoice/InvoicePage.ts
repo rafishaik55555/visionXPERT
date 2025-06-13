@@ -151,7 +151,7 @@ export class InvoicePage {
     await this.paymentButton.click();
   }
 
-  async getTotalBalance(): Promise<string> {
+  async getTotalBalance(): Promise<unknown> {
     return await this.totalPatientBalance.textContent();
   }
 
