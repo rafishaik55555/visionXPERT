@@ -19,8 +19,8 @@ export class PatientSearchPage {
     await element.click();
   }
 
-  async click_patientName_link_contains(patientLastName: string): Promise<void> {
-    const element = this.page.locator(`//heading3[text()="Patient Search"]/parent::div//span[contains(text(),"${patientLastName}")]`);
+  async click_patientName_link_contains(patientFullName: string): Promise<void> {
+    const element = this.page.locator(`//div[@col-id="firstName"]//button[contains(text(), "${patientFullName}")]`);
     await element.click();
   }
 }

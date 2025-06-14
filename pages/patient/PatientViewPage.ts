@@ -7,10 +7,14 @@ export class PatientViewPage {
   private readonly prePaymentButton: Locator;
 
   constructor(private page: Page) {
+    //----- profile section
     this.patientNameLink = page.locator('//h2[contains(@class, "css-1losl1b")]');
-    this.invoiceButton = page.locator('//h3[contains(@class, "css-1smjy7h")][text()="Invoice"]');
+    //----- appointment section
     this.appointmentPlusIconButton = page.locator('//heading2[text()="Appointments"]/parent::div//button[@icon="PlusIcon"]');
+    //----- create new section
     this.prePaymentButton = page.locator('//button[text()="Pre-Payment"]');
+     this.invoiceButton = page.locator('//h3[contains(@class, "css-1smjy7h")][text()="Invoice"]');
+
   }
 
   async appointment_date_and_time_label_element(): Promise<Locator> {

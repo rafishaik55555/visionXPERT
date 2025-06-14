@@ -12,28 +12,27 @@ export class PrePaymentModalPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.amountTextBox = page.locator('input[@name="payments.0.amount"]');
-    this.paymentField = page.locator('div[@name="payments.0.paymentMethod"]');
-    this.lastFourDigitsTextBox = page.locator('input[@name="payments.0.lastFourDigits"]');
-    this.postPaymentButton = page.locator('button[text()="Post Payment"]');
-    this.checkNumberTextBox = page.locator('input[@name="payments.0.checkNumber"]');
-    this.otherTextField = page.locator('input[@name="payments.0.other"]');
+    this.amountTextBox = page.locator('//input[@name="payments.0.amount"]');
+    this.paymentField = page.locator('//input[@name="payments.0.paymentMethod"]');
+    this.lastFourDigitsTextBox = page.locator('//input[@name="payments.0.lastFourDigits"]');
+    this.postPaymentButton = page.locator('//button[text()="Post Payment"]');
+    this.checkNumberTextBox = page.locator('//input[@name="payments.0.checkNumber"]');
+    this.otherTextField = page.locator('//input[@name="payments.0.other"]');
     this.closeButton = page.locator('//button[@icon="CloseIcon"]');
   }
 
-  async click_appointmentType_cmb(): Promise<void> {
+  async input_amount_textBox(amount: string): Promise<void> {
     const element = this.amountTextBox;
-    await element.click();
+    await element.fill(amount);
   }
 
-  async fillup_payment_field(paymentMethod: string): Promise<void> {
+  async input_payment_field(paymentMethod: string): Promise<void> {
     const element = this.paymentField;
-    await element.click();
     await element.fill(paymentMethod);
     await element.press('Enter');
   }
 
-  async fillup_cardType_checkBox(cardType: string): Promise<void> {
+  async input_cardType_checkBox(cardType: string): Promise<void> {
     const cardTypeCheckBox = this.page.locator(`//span[text()="${cardType}"]/preceding-sibling::span/input[@name="CardTypes"]`);
     await cardTypeCheckBox.click();
   }
@@ -43,6 +42,11 @@ export class PrePaymentModalPage {
     await element.click();
     const otherPaymentOptionElem = this.page.locator(`//div[@id="menu-payments.0.other"]//li[text()="${otherPaymentOption}"]`);
     await otherPaymentOptionElem.click();
+  }
+
+  async click_postPayment_button(): Promise<void> {
+    const element = this.postPaymentButton;
+    await element.click();
   }
 
   async click_close_button(): Promise<void> {
