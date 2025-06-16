@@ -22,5 +22,6 @@ export class PatientSearchPage {
   async click_patientName_link_contains(patientFullName: string): Promise<void> {
     const element = this.page.locator(`//div[@col-id="firstName"]//button[contains(text(), "${patientFullName}")]`);
     await element.click();
+    this.page.waitForLoadState('networkidle');
   }
 }

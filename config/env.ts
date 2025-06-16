@@ -68,14 +68,17 @@ export const APPCONFIG = {
               WeeklyAppointMentWidget: 'WEEKLY_APPOINTMENTS',
               PatientPresenceWidget: 'PATIENT_PRESENCE'
             }
+          },
+          Products: {
+      
           }
-        }
-      },
-      Api: {
-        URL: 'https://pp1-gmnupr-api.visionx.solutions', // 'https://pp1-gmnupr-api.luxgroup.net',//
-        EnvironmentDetails: {
-          BasicAuthUsername: 'UpriseClient',
-          BasicAuthPassword: 'b8RQNiXLBdi3UOIrfT0JseNfY7PfJAwi'
+        },
+        Api: {
+          URL: 'https://pp1-gmnupr-api.visionx.solutions', // 'https://pp1-gmnupr-api.luxgroup.net',//
+          EnvironmentDetails: {
+            BasicAuthUsername: 'UpriseClient',
+            BasicAuthPassword: 'b8RQNiXLBdi3UOIrfT0JseNfY7PfJAwi'
+          }
         }
       }
     }

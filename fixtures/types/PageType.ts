@@ -23,6 +23,7 @@ import { FilterByPatientPage } from '@pages/patient/appointment/appointment-sear
 import { CeateNewUserAndStaffPage } from '@pages/settings/setup-tab/CeateNewUserAndStaffPage';
 import { ResetPasswordPage } from '@pages/login/forgot-password/ResetPasswordPage';
 import { PrePaymentModalPage } from '@pages/patient/pre-payment/PrePaymentModalPage';
+import { InvoicePage } from '@pages/invoice/InvoicePage';
 
 export interface PageFixtures {
   // patient POM
@@ -31,6 +32,7 @@ export interface PageFixtures {
   patientViewPage: PatientViewPage;
   patientSearchModal: PatientSearchModal;
   patientAdvanceSearchPage: PatientAdvanceSearchPage;
+  invoicePage: InvoicePage;
 
   // appointment POM
   appointmentModalPage: AppointmentModalPage;
@@ -73,6 +75,8 @@ export interface PageFixtures {
   userManagementSearchPage: UserManagementSearchPage;
   // settings > setup > user management
   createNewUserAndStaffPage: CeateNewUserAndStaffPage;
+
+
 }
 
 export interface PageType extends PageFixtures {}

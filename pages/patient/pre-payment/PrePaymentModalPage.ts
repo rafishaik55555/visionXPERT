@@ -21,15 +21,16 @@ export class PrePaymentModalPage {
     this.closeButton = page.locator('//button[@icon="CloseIcon"]');
   }
 
-  async input_amount_textBox(amount: string): Promise<void> {
+  async input_amount_textBox(amount: number): Promise<void> {
     const element = this.amountTextBox;
-    await element.fill(amount);
+    await element.fill(amount.toString());
   }
 
-  async input_payment_field(paymentMethod: string): Promise<void> {
+  async select_payment_field(paymentMethod: string): Promise<void> {
     const element = this.paymentField;
-    await element.fill(paymentMethod);
+    await element.pressSequentially(paymentMethod,{ delay: 100 });
     await element.press('Enter');
+
   }
 
   async input_cardType_checkBox(cardType: string): Promise<void> {
