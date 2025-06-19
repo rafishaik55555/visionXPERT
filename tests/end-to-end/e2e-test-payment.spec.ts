@@ -28,6 +28,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
     await patientSearchPage.click_patientName_link_contains(patient);
     const previousPrePaymentBalance = await patientViewPage.get_amount_from_unapplied_payment();
 
+    /* Verify pre-payment deposit */
     await patientViewPage.click_prePayment_button();
     await prePaymentModalPage.input_amount_textBox(prePaymentAmountDeposit);
     await prePaymentModalPage.select_paymentMethod_dropDown('Cash');
@@ -38,7 +39,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
     // Assert unapplied payment wallet  after pre-payment deposit
     expect(newPrePaymentBalance).toBe(previousPrePaymentBalance + prePaymentAmountDeposit);
 
-    // Verify misc invoice after posting
+    /* Verify misc invoice posting */
     await patientViewPage.click_invoice_button();
     const invoicePreviousAaccountBalance = await invoicePage.getAccountBalance();
     await invoicePage.clickAddMiscButton();
@@ -53,7 +54,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
     // Assert invoice account balance after posting the invoice
     expect(accountBalanceAfterPost).toBe(invoicePreviousAaccountBalance + productPrice);
 
-    // Verfiry payment of misc invoice
+    /* Verify payment of misc invoice */
     await invoicePage.clickPayment();
     await invoicePaymentModalPage.input_amount_textBox(productPrice);
     await invoicePaymentModalPage.select_paymentMethod_dropDown('Cash');
@@ -76,7 +77,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
     expect(totalBalance).toBe(0.00);
     expect(totalPaidAmount).toBe(productPrice);
 
-    // Verify account balance after return and refund of payment
+    /* Verify patient's account balance after return and refund of payment */
     await invoicePage.clickAddReturnButton();
     await invoiceReturnModalPage.clickItemCheckBox(product);
     await invoiceReturnModalPage.selectReason(product, 'Billing Error');
@@ -95,7 +96,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
     expect(await invoicePage.getTotalPaidAmount()).toBe(0.00);
     await patientViewPage.click_first_invoice_tab_xIcon();
 
-    // Verify Professional Service invoice using cash
+    /* Verify Professional Service invoice using cash payment */
     await patientViewPage.click_invoice_button();// will remove this line after fixing the issue with invoice tab
     const accountBalanceBeforePosting = await invoicePage.getAccountBalance();
     await invoicePage.clickAddProfessionalService();
@@ -177,35 +178,6 @@ test.describe('Verify that a queue of all types of payments methods can be proce
     await page.waitForResponse(resp =>
       resp.url().includes('balances?includeInvoiceCredits=true') && resp.status() === 200
     );
-
-    await invoicePage.clickPayment();
-    await invoicePaymentModalPage.input_amount_textBox(serviceProductPrice);
-    await invoicePaymentModalPage.select_paymentMethod_dropDown('DebitCard');
-    await invoicePaymentModalPage.select_cardType_radioButton('Visa');
-    await invoicePaymentModalPage.input_lastFourDigits_textBox('1234');
-    await invoicePaymentModalPage.click_postPayment_button();
-    await invoicePaymentModalPage.click_close_button();
-    await invoicePaymentModalPage.click_noConfirmation_recall_button();
-    // Assert balances in Patient Info Panel after payment
-    expect(await invoicePage.getPatientResponsibilityAmount()).toBe(serviceProductPrice);// sync issue here
-    expect(await invoicePage.getPatientPaymentsAmount()).toBe(serviceProductPrice);
-    expect(await invoicePage.getTotalPatientBalanceAmount()).toBe(0.00);
-    // Assert total balances in invoice table
-    expect(await invoicePage.getTotalPaidAmount()).toBe(serviceProductPrice);
-    expect(await invoicePage.getTotalBalance()).toBe(0.00);
-    await patientViewPage.click_first_invoice_tab_xIcon();
-
-    /* verify using debit card payment */
-    await patientViewPage.click_invoice_button();// will remove this line after fixing the issue with invoice tab
-    await invoicePage.clickAddProfessionalService();
-    await invoicePage.setProductCodeAndProcedureByIndex(serviceProduct, serviceProcedure, '1');
-    await invoicePage.clickPost();
-    await page.waitForTimeout(15000);// Wait for the invoice to be posted. We need to ping the batch job to update the invoice account balance in able to mitigate this hard wait
-    await page.reload();
-    await page.waitForResponse(resp =>
-      resp.url().includes('balances?includeInvoiceCredits=true') && resp.status() === 200
-    );
-
     await invoicePage.clickPayment();
     await invoicePaymentModalPage.input_amount_textBox(serviceProductPrice);
     await invoicePaymentModalPage.select_paymentMethod_dropDown('DebitCard');
@@ -250,34 +222,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
     expect(await invoicePage.getTotalBalance()).toBe(0.00);
     await patientViewPage.click_first_invoice_tab_xIcon();
 
-    /* verify using other payment */
-    await patientViewPage.click_invoice_button();// will remove this line after fixing the issue with invoice tab
-    await invoicePage.clickAddProfessionalService();
-    await invoicePage.setProductCodeAndProcedureByIndex(serviceProduct, serviceProcedure, '1');
-    await invoicePage.clickPost();
-    await page.waitForTimeout(15000);// Wait for the invoice to be posted. We need to ping the batch job to update the invoice account balance in able to mitigate this hard wait
-    await page.reload();
-    await page.waitForResponse(resp =>
-      resp.url().includes('balances?includeInvoiceCredits=true') && resp.status() === 200
-    );
-
-    await invoicePage.clickPayment();
-    await invoicePaymentModalPage.input_amount_textBox(serviceProductPrice);
-    await invoicePaymentModalPage.select_paymentMethod_dropDown('Other');
-    await invoicePaymentModalPage.select_otherPayment_dropDown('Care Credit');
-    await invoicePaymentModalPage.click_postPayment_button();
-    await invoicePaymentModalPage.click_close_button();
-    await invoicePaymentModalPage.click_noConfirmation_recall_button();
-    // Assert balances in Patient Info Panel after payment
-    expect(await invoicePage.getPatientResponsibilityAmount()).toBe(serviceProductPrice);
-    expect(await invoicePage.getPatientPaymentsAmount()).toBe(serviceProductPrice);
-    expect(await invoicePage.getTotalPatientBalanceAmount()).toBe(0.00);
-    // Assert total balances in invoice table
-    expect(await invoicePage.getTotalPaidAmount()).toBe(serviceProductPrice);
-    expect(await invoicePage.getTotalBalance()).toBe(0.00);
-    await patientViewPage.click_first_invoice_tab_xIcon();
-
-    /* verify using other payment */
+    /* Verify using other payment */
     await patientViewPage.click_invoice_button();// will remove this line after fixing the issue with invoice tab
     await invoicePage.clickAddProfessionalService();
     await invoicePage.setProductCodeAndProcedureByIndex(serviceProduct, serviceProcedure, '1');

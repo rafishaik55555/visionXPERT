@@ -40,7 +40,7 @@ export class InvoicePaymentModalPage {
     await element.fill(lastFourDigits);
   }
 
-  /* Cash, Check, CreditCard, DebitCard,Other, Other, CreditMemo (eg. Unaaplied paymets) */
+  /* Cash, Check, CreditCard, DebitCard,Other, CreditMemo (eg. Unaaplied paymets) */
   async select_paymentMethod_dropDown(paymentMethod: string): Promise<void> {
     const paymentMethodOptions = this.page.locator(`//div[@id="menu-payments.0.paymentMethod"]//li[@data-value="${paymentMethod}"]`);
     const element = this.paymentMethodDropDown;

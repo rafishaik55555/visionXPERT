@@ -76,7 +76,7 @@ export class PatientViewPage {
     const delayMs = 500;
     for (let i = 0; i < maxRetries; i++) {
       const amountText = await element.innerText();
-      const match = amountText.match(/([\d,]+(?:\.\d+)?)/);;
+      const match = amountText.match(/([\d,]+(?:\.\d+)?)/); ;
       // If match is null or the text is just a dash, poll again
       if (match && match[0] !== '-') {
         // Remove commas and parse as float
