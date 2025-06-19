@@ -61,7 +61,6 @@ test.describe('Verify that a queue of all types of payments methods can be proce
     await invoicePaymentModalPage.click_close_button();
     await invoicePaymentModalPage.click_noConfirmation_recall_button();
 
-    // await page.reload({ waitUntil: 'networkidle'});
     const totalPatientBalanceAmount = await invoicePage.getTotalPatientBalanceAmount();
     const patientResponsibilityAmount = await invoicePage.getPatientResponsibilityAmount();
     const patientPaymentsAmount = await invoicePage.getPatientPaymentsAmount();
@@ -85,7 +84,6 @@ test.describe('Verify that a queue of all types of payments methods can be proce
     await invoiceReturnModalPage.clickSaveButton();
     await invoiceReturnModalPage.clickCloseButton();
 
-    // await page.reload({ waitUntil: 'networkidle'});
     const accountBalanceAfterReturn = await invoicePage.getAccountBalance();
     // Assert balances in Patient Info Panel after return and refund
     expect(accountBalanceAfterReturn).toBe(accountBalanceAfterPost - productPrice);
