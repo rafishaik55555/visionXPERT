@@ -18,7 +18,7 @@ dotenvConfig();
 // Set the percentage you want (e.g., 75%)
 const percentage = 0.75;
 const cpuCount = os.cpus().length;
-const workers = Math.max(1, Math.floor(cpuCount * percentage));
+const seventyFive_percent_workers = Math.max(1, Math.floor(cpuCount * percentage));
 
 export default defineConfig({
   testDir: './tests',
@@ -27,9 +27,9 @@ export default defineConfig({
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
-  retries: process.env.CI ? 1 : 0,
+  retries: 0, // process.env.CI ? 1 : 0,
   /* Opt out of parallel tests on CI. */
-  workers,//workers: process.env.CI ? 2 : undefined, //
+  workers: seventyFive_percent_workers, // process.env.CI ? 2 : undefined, //workers,//
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ['junit', { outputFile: 'xml-reports/junit-results.xml' }],
@@ -53,15 +53,18 @@ export default defineConfig({
       }
     ],
     // temporary commented out for zephyr integration since jira cycle will get populated by test runs. Solution create a post script that will delete the test cycle from local run
-    ['playwright-zephyr/lib/src/cloud', {
-      projectKey: 'GEM',
-      authorizationToken: TESTMNGTCONFIG.ZephyrScale.Credentials.ZephyrAuth,
-      testCycle: {
-        name: process.env.ZEPHYR_TESTCYCLE_NAME || `Automated Playwright Run (Local machine) - ${new Date().toISOString()}`,
-        folderId: process.env.ZEPYHR_TESTCYCLE_FOLDER_ID || '22639031', // test cycle name for folderid 22639031 is "Local Run"
-        description: process.env.ZEPHYR_TESTCYCLE_DESCRIPTION || 'Sample description for local run'
+    [
+      'playwright-zephyr/lib/src/cloud',
+      {
+        projectKey: 'GEM',
+        authorizationToken: TESTMNGTCONFIG.ZephyrScale.Credentials.ZephyrAuth,
+        testCycle: {
+          name: process.env.ZEPHYR_TESTCYCLE_NAME || `Automated Playwright Run (Local machine) - ${new Date().toISOString()}`,
+          folderId: process.env.ZEPYHR_TESTCYCLE_FOLDER_ID || '22639031', // test cycle name for folderid 22639031 is "Local Run"
+          description: process.env.ZEPHYR_TESTCYCLE_DESCRIPTION || 'Sample description for local run'
+        }
       }
-    }]
+    ]
   ],
 
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
@@ -142,8 +145,7 @@ export default defineConfig({
       }
     }
   ],
-  /* for testing only */
+  /* for testing purposes only */
   /* Specify the post script file */
   globalTeardown: './global-tear-down/ZephyrScaleVisionX.ts'
-  // globalTeardown: './global-tear-down/globalTeardown.ts'
 });

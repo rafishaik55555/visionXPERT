@@ -1,0 +1,297 @@
+import { Locator, Page } from '@playwright/test';
+
+export class InvoicePage {
+  constructor(private page: Page) {
+    // ===== Invoice Header =====
+    this.invoiceHeader = this.page.locator('//heading4[contains(text(), "Invoice")]');
+    this.invoiceNumber = this.page.locator('//heading4[contains(text(), "Invoice")]/text()[2]');
+    this.invoiceStatusBadge = this.page.locator('//button[.//span[normalize-space()="Open" or normalize-space()="Posted"]]');
+    this.patientName = this.page.locator('//div[@id="invoicePage"]//h2[contains(@class, "MuiTypography-root")]');
+    this.patientImage = this.page.locator('//div[@id="invoicePage"]//div[contains(@class, "MuiAvatar-root")]');
+
+    // ===== Patient Info Panel =====
+    this.accountBalanceText = this.page.locator('//span[normalize-space(.)="Account Balance:"]/following-sibling::span//span[contains(@class, "MuiTypography-headline")]');
+    this.locationText = this.page.locator('//span[normalize-space(.)="Location:"]/following-sibling::span');
+    this.postedDateText = this.page.locator('//span[normalize-space(.)="Posted Date:"]/following-sibling::span');
+    this.dateOfServiceInput = this.page.locator('');
+    this.insuranceBenefitsLink = this.page.locator('');
+
+    this.patientResponsibilityAmount = this.page.locator('//span[normalize-space(.)="Patient Responsibility"]/ancestor::div[1]/following-sibling::div//span');
+    this.patientPaymentsAmount = this.page.locator(`//span[normalize-space(.)='Patient Payments']/ancestor::div[1]/following-sibling::div//span`);
+    this.discountsAmount = this.page.locator(`//span[normalize-space(.)='Patient Adjustments']/ancestor::div[1]/following-sibling::div//span`);
+    this.taxAmount = this.page.locator(`//span[normalize-space(.)='Tax']/ancestor::div[1]/following-sibling::div//span`);
+    this.totalPatientBalanceAmount = this.page.locator(`//span[normalize-space(.)='Total Patient Balance']/ancestor::div[1]/following-sibling::div//span`);
+    this.loadingTextElem = this.page.locator('//span[normalize-space(.)="Loading..."]/ancestor::div[1]/following-sibling::div//span');
+
+    // ===== Add Items Buttons =====
+    this.addRxOrderButton = this.page.locator('button:has-text("Rx Order")');
+    this.addProfessionalServiceButton = this.page.locator('button:has-text("Professional Service")');
+    this.addMiscButton = this.page.locator('button:has-text("Misc.")');
+    this.addWriteOffButton = this.page.locator('button:has-text("Write Off")');
+    this.addReturnButton = this.page.locator('button:has-text("Return")');
+    this.addTransferResponsibilityButton = this.page.locator('button:has-text("Transfer Responsibility")');
+
+    // ===== Invoice Table =====
+    this.invoiceTable = this.page.locator('');
+    this.noDataText = this.page.locator('');
+    this.magnifyingGlassIcon = this.page.locator('');
+    this.totalCustFee = this.page.locator('');
+    this.totalDiscount = this.page.locator('');
+    this.totalTax = this.page.locator('');
+    this.totalBalance = this.page.locator('(//div[@id="invoice-table"]/following-sibling::div//span[text()="Total"]/parent::div/following-sibling::div//span)[11]');
+    this.totalPaidAmount = this.page.locator('(//div[@id="invoice-table"]/following-sibling::div//span[text()="Total"]/parent::div/following-sibling::div//span)[10]');
+    this.productCodeTextField = this.page.locator('(//div[@class="ag-center-cols-container"]//span[contains(@id, "cell-procedureProductCodes")]//input)[1]');
+
+    // ===== Notes Section =====
+    this.notesSection = this.page.locator('');
+    this.addNoteButton = this.page.locator('button:has-text("Add note")');
+
+    // ===== Footer Actions =====
+    this.deleteLink = this.page.locator('button:has-text("Delete")');
+    this.saveButton = this.page.locator('button:has-text("Save")');
+    this.postButton = this.page.locator('button:has-text("Post")');
+    this.paymentButton = this.page.locator('button:has-text("Payment")');
+  }
+
+  // ===== Invoice Header =====
+  private invoiceHeader: Locator;
+  private invoiceNumber: Locator;
+  private invoiceStatusBadge: Locator;
+  private patientName: Locator;
+  private patientImage: Locator;
+
+  // ===== Patient Info Panel =====
+  private accountBalanceText: Locator;
+  private locationText: Locator;
+  private postedDateText: Locator;
+  private dateOfServiceInput!: Locator;
+  private insuranceBenefitsLink: Locator;
+  private loadingTextElem: Locator;
+
+  private patientResponsibilityAmount: Locator;
+  private patientPaymentsAmount: Locator;
+  private discountsAmount: Locator;
+  private taxAmount: Locator;
+  private totalPatientBalanceAmount: Locator;
+
+  // ===== Add Items Buttons =====
+  private addRxOrderButton: Locator;
+  private addProfessionalServiceButton: Locator;
+  private addMiscButton: Locator;
+  private addWriteOffButton: Locator;
+  private addReturnButton: Locator;
+  private addTransferResponsibilityButton: Locator;
+  private productCodeTextField: Locator;
+
+  // ===== Invoice Table =====
+  private invoiceTable: Locator;
+  private noDataText: Locator;
+  private magnifyingGlassIcon: Locator;
+  private totalCustFee: Locator;
+  private totalDiscount: Locator;
+  private totalTax: Locator;
+  private totalBalance: Locator;
+  private totalPaidAmount: Locator;
+
+  // ===== Notes Section =====
+  private notesSection: Locator;
+  private addNoteButton: Locator;
+
+  // ===== Footer Actions =====
+  private deleteLink: Locator;
+  private saveButton: Locator;
+  private postButton: Locator;
+  private paymentButton: Locator;
+
+  // ===== Utility Actions =====
+  async getInvoiceStatus(): Promise<string> {
+    const text = await this.invoiceStatusBadge.locator('span').textContent();
+    return text?.trim() ?? '';
+  }
+
+  async getPatientResponsibilityAmount(): Promise<number> {
+    // const amountText = await this.patientResponsibilityAmount.innerText();
+    const maxRetries = 30;
+    const delayMs = 500;
+    for (let i = 0; i < maxRetries; i++) {
+      const amountText = await this.patientResponsibilityAmount.innerText();
+      const match = amountText.match(/([\d,]+(?:\.\d+)?)/);
+      // If match is null or the text is just a dash, poll again
+      if (match && match[0] !== 'Loading...') {
+        // Remove commas and parse as float
+        return parseFloat(match[1].replace(/,/g, ''));
+      }
+      await new Promise(res => setTimeout(res, delayMs));
+    }
+    // If still not found, return 0
+    return 0;
+  }
+
+  async getPatientPaymentsAmount(): Promise<number> {
+    const maxRetries = 30;
+    const delayMs = 500;
+    for (let i = 0; i < maxRetries; i++) {
+      const amountText = await this.patientPaymentsAmount.innerText();
+      const match = amountText.match(/([\d,]+(?:\.\d+)?)/);
+      // If match is null or the text is just a dash, poll again
+      if (match && match[0] !== 'Loading...') {
+        // Remove commas and parse as float
+        return parseFloat(match[1].replace(/,/g, ''));
+      }
+      await new Promise(res => setTimeout(res, delayMs));
+    }
+    // If still not found, return 0
+    return 0;
+  }
+
+  async getDiscountsAmount(): Promise<string> {
+    return await this.discountsAmount.textContent() ?? '';
+  }
+
+  async getTaxAmount(): Promise<string> {
+    return await this.taxAmount.textContent() ?? '';
+  }
+
+  async getTotalPatientBalanceAmount(): Promise<number> {
+    // const amountText = await this.totalPatientBalanceAmount.innerText();
+    const maxRetries = 30;
+    const delayMs = 500;
+    for (let i = 0; i < maxRetries; i++) {
+      const amountText = await this.totalPatientBalanceAmount.innerText();
+      const match = amountText.match(/([\d,]+(?:\.\d+)?)/);
+      // If match is null or the text is just a dash, poll again
+      if (match && match[0] !== 'Loading...') {
+        // Remove commas and parse as float
+        return parseFloat(match[1].replace(/,/g, ''));
+      }
+      await new Promise(res => setTimeout(res, delayMs));
+    }
+    // If still not found, return 0
+    return 0;
+  }
+
+  async clickAddRxOrder() {
+    await this.addRxOrderButton.click();
+  }
+
+  async clickAddProfessionalService() {
+    await this.addProfessionalServiceButton.click();
+  }
+
+  async clickAddMiscButton() {
+    await this.addMiscButton.click();
+  }
+
+  async clickDeleteLink() {
+    await this.deleteLink.click();
+  }
+
+  async clickSave() {
+    await this.saveButton.click();
+  }
+
+  async clickPost() {
+    const element = this.postButton;
+    await element.waitFor({ state: 'attached' });
+    await element.waitFor({ state: 'visible' });
+    await this.postButton.click();
+    const postedBadge = this.page.locator('//div[@id="invoicePage"]//span[text()="Posted"]');
+    await postedBadge.waitFor({ state: 'visible' });
+  }
+
+  async clickPayment() {
+    await Promise.all([
+      this.page.waitForResponse(resp =>
+        resp.url().includes('/CardType/Type') && resp.status() === 200
+      ),
+      this.page.waitForResponse(resp =>
+        resp.url().includes('/PaymentMethod/Type') && resp.status() === 200
+      ),
+      this.page.waitForResponse(resp =>
+        resp.url().includes('/OtherPaymentType/Type') && resp.status() === 200
+      ),
+      await this.paymentButton.click()
+    ]);
+  }
+
+  async clickAddReturnButton() {
+    await Promise.all([
+      this.page.waitForResponse(resp =>
+        resp.url().includes('/MasterLookup/ReturnReason/Type') && resp.status() === 200
+      ),
+      await this.addReturnButton.click()
+    ]);
+  }
+
+  async getTotalBalance(): Promise<number> {
+    const amountText = await this.totalBalance.innerText();
+    const match = amountText.match(/([\d,]+(?:\.\d+)?)/);
+    const amount = match ? parseFloat(match[1].replace(/,/g, '')) : 0;
+    return amount;
+  }
+
+  async getTotalPaidAmount(): Promise<number> {
+    const amountText = await this.totalPaidAmount.innerText();
+    const match = amountText.match(/([\d,]+(?:\.\d+)?)/);
+    const amount = match ? parseFloat(match[1].replace(/,/g, '')) : 0;
+    return amount;
+  }
+
+  async setDateOfService(date: string) {
+    await this.dateOfServiceInput.fill(date);
+  }
+
+  async verifyInvoiceHeaderVisible() {
+    await this.invoiceHeader.waitFor({ state: 'visible' });
+  }
+
+  async setProductCodebyIndex(productCode: string, itemNumber: string) {
+    const element = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id, "cell-procedureProductCodes")]//input)['${itemNumber}']`);
+    await element.pressSequentially(productCode, { delay: 100 });
+    await element.press('ArrowDown');
+    await Promise.all([
+      this.page.waitForResponse(resp =>
+        resp.url().includes('/SalesTax/CalculateSalesTax') && resp.status() === 200
+      ),
+      await element.press('Enter')
+    ]);
+  }
+
+  async setProductCodeAndProcedureByIndex(productCode: string, procedure: string, itemNumber: string) {
+    const productCodeElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[1]//input)['${itemNumber}']`);
+    const procedureElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[2]//input)['${itemNumber}']`);
+    await productCodeElem.pressSequentially(productCode, { delay: 100 });
+    await productCodeElem.press('ArrowDown');
+    await productCodeElem.press('Enter');
+    await procedureElem.pressSequentially(procedure, { delay: 100 });
+    await procedureElem.press('ArrowDown');
+    await procedureElem.press('Enter');
+  }
+
+  // Handles selecting an option from a dynamically generated MUI dropdown panel.
+  async selectDropdownOption(trigger: Locator, optionText: string) {
+    await trigger.click();
+    const dropdownPanel = this.page.locator('div.MuiAutocomplete-popper');
+    await dropdownPanel.waitFor({ state: 'visible' });
+    const option = dropdownPanel.locator(`li:has-text("${optionText}")`);
+    await option.waitFor({ state: 'visible' });
+    await option.click();
+  }
+
+  async getAccountBalance(): Promise<number> {
+    const maxRetries = 10;
+    const delayMs = 500;
+    for (let i = 0; i < maxRetries; i++) {
+      const amountText = await this.accountBalanceText.innerText();
+      const match = amountText.match(/([\d,]+(?:\.\d+)?)/);
+      // If match is null or the text is just a dash, poll again
+      if (match && match[0] !== '-') {
+        // Remove commas and parse as float
+        return parseFloat(match[1].replace(/,/g, ''));
+      }
+      await new Promise(res => setTimeout(res, delayMs));
+    }
+    // If still not found, return 0
+    return 0;
+  }
+}

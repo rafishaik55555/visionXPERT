@@ -26,15 +26,13 @@
     "mailinator-client": "^1.0.6",
     "ts-node": "^10.9.2",
     "typescript": "^5.8.2",
-    "typescript-eslint": "^8.26.0"
-  },
-  "dependencies": {
-    "allure-playwright": "3.2.0",
-    "dotenv": "16.4.7",
-    "eslint-plugin-import": "2.31.0",
+    "typescript-eslint": "^8.26.0",
     "playwright-zephyr": "^1.2.0",
     "winston": "^3.17.0",
     "xlsx": "0.18.5"
+  },
+  "dependencies": {
+    "dotenv": "16.4.7"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,json,md,yml}": [

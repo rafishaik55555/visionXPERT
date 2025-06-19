@@ -30,6 +30,9 @@ import { FilterByPatientPage } from '@pages/patient/appointment/appointment-sear
 import { CeateNewUserAndStaffPage } from '@pages/settings/setup-tab/CeateNewUserAndStaffPage';
 import { ResetPasswordPage } from '@pages/login/forgot-password/ResetPasswordPage';
 import { PrePaymentModalPage } from '@pages/patient/pre-payment/PrePaymentModalPage';
+import { InvoicePage } from '@pages/patient/invoice/InvoicePage';
+import { InvoicePaymentModalPage } from '@pages/patient/invoice/payment/InvoicePaymentModalPage';
+import { InvoiceReturnModalPage } from '@pages/patient/invoice/return-and-refund/InvoiceReturnModalPage';
 
 const pageFixtures = base.extend<PageType>({
 
@@ -134,8 +137,17 @@ const pageFixtures = base.extend<PageType>({
 
   prePaymentModalPage: async ({ page }, use) => {
     await use(new PrePaymentModalPage(page));
-  }
+  },
 
+  invoicePage: async ({ page }, use) => {
+    await use(new InvoicePage(page));
+  },
+  invoicePaymentModalPage: async ({ page }, use) => {
+    await use(new InvoicePaymentModalPage(page));
+  },
+  invoiceReturnModalPage: async ({ page }, use) => {
+    await use(new InvoiceReturnModalPage(page));
+  }
 });
 
 // fixtures for test data

@@ -121,6 +121,7 @@ function generateChart(executionReport: ExecutionReportDto): string {
 export function generateReportHTML(executionReport: ExecutionReportDto): string {
   const html: string[] = [];
   const logger = new Logger();
+
   // Print
   html.push(
     `<html><head><style>table, th, td { border: 1px solid black; border-collapse: collapse } </style></head><body><h1>Regression Tests</h1>`
