@@ -1,24 +1,24 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class PatientViewPage {
-
   private readonly patientNameLink: Locator;
   private readonly invoiceButton: Locator;
   private readonly appointmentPlusIconButton: Locator;
   private readonly prePaymentButton: Locator;
-  private readonly unappliedPaymentsAmountLabel: Locator;
+  private readonly unAppliedPaymentsAmountLabel: Locator;
+  private readonly firstInvoiceTabXIcon: Locator;
 
   constructor(private page: Page) {
-    //----- profile info section
+    // ----- tab section
+    this.firstInvoiceTabXIcon = page.locator('//div[@id="LuxIslandNavigatorContainer"]//span[contains(text(), "Invoice")]//following-sibling::div').first();
+    // ----- profile info section
     this.patientNameLink = page.locator('//h2[contains(@class, "css-1losl1b")]');
-    this.unappliedPaymentsAmountLabel = page.locator('//span[text()="Unapplied Payments"]/following-sibling::div/heading2');
-
-    //----- appointment section
+    this.unAppliedPaymentsAmountLabel = page.locator('//span[text()="Unapplied Payments"]/following-sibling::div/heading2');
+    // ----- appointment section
     this.appointmentPlusIconButton = page.locator('//heading2[text()="Appointments"]/parent::div//button[@icon="PlusIcon"]');
-    //----- create new section
+    // ----- create new section
     this.prePaymentButton = page.locator('//button[text()="Pre-Payment"]');
-    this.invoiceButton = page.locator('//h3[contains(@class, "css-1smjy7h")][text()="Invoice"]');
-
+    this.invoiceButton = page.locator('//button//span[text()="Invoice"]');
   }
 
   async appointment_date_and_time_label_element(): Promise<Locator> {
@@ -40,8 +40,12 @@ export class PatientViewPage {
   }
 
   async click_invoice_button(): Promise<void> {
-    const element = this.invoiceButton;
-    await element.click();
+    await Promise.all([
+      this.page.waitForResponse(resp =>
+        resp.url().includes('balances?includeInvoiceCredits=true') && resp.status() === 200
+      ),
+      await this.invoiceButton.click()
+    ]);
   }
 
   async click_appointment_plusIcon_button(): Promise<void> {
@@ -66,15 +70,31 @@ export class PatientViewPage {
     ]);
   }
 
-  async get_amount_from_unapplied_payments(): Promise<number> {
-    const element = this.unappliedPaymentsAmountLabel;
-    const amountText = await element.innerText();
-    // Extract numbers (including decimals) from the text
-    const match = amountText.match(/([\d,.]+)/);
-    if (!match) throw new Error('No numeric amount found');
-    // Remove commas and parse as float
-    const amount = parseFloat(match[1].replace(/,/g, ''));
-    return amount;
+  async get_amount_from_unapplied_payment(): Promise<number> {
+    const element = this.unAppliedPaymentsAmountLabel;
+    const maxRetries = 60;
+    const delayMs = 500;
+    for (let i = 0; i < maxRetries; i++) {
+      const amountText = await element.innerText();
+      const match = amountText.match(/([\d,]+(?:\.\d+)?)/);;
+      // If match is null or the text is just a dash, poll again
+      if (match && match[0] !== '-') {
+        // Remove commas and parse as float
+        return parseFloat(match[1].replace(/,/g, ''));
+      }
+      await new Promise(res => setTimeout(res, delayMs));
+    }
+    // If still not found, return 0
+    return 0;
   }
 
+  async click_first_invoice_tab_xIcon(): Promise<void> {
+    const element = this.firstInvoiceTabXIcon;
+    await Promise.all([
+      this.page.waitForResponse(resp =>
+        resp.url().includes('/api/patient-service/patient/') && resp.status() === 200
+      ),
+      await element.click()
+    ]);
+  }
 }

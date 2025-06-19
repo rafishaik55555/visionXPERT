@@ -23,7 +23,9 @@ import { FilterByPatientPage } from '@pages/patient/appointment/appointment-sear
 import { CeateNewUserAndStaffPage } from '@pages/settings/setup-tab/CeateNewUserAndStaffPage';
 import { ResetPasswordPage } from '@pages/login/forgot-password/ResetPasswordPage';
 import { PrePaymentModalPage } from '@pages/patient/pre-payment/PrePaymentModalPage';
-import { InvoicePage } from '@pages/invoice/InvoicePage';
+import { InvoicePage } from '@pages/patient/invoice/InvoicePage';
+import { InvoicePaymentModalPage } from '@pages/patient/invoice/payment/InvoicePaymentModalPage';
+import { InvoiceReturnModalPage } from '@pages/patient/invoice/return-and-refund/InvoiceReturnModalPage';
 
 export interface PageFixtures {
   // patient POM
@@ -41,6 +43,10 @@ export interface PageFixtures {
 
   // prep-payment POM
   prePaymentModalPage: PrePaymentModalPage;
+
+  // invoice payment POM
+  invoicePaymentModalPage: InvoicePaymentModalPage;
+  invoiceReturnModalPage: InvoiceReturnModalPage;
 
   // common POM
   headerPage: HeaderPage;
@@ -75,7 +81,6 @@ export interface PageFixtures {
   userManagementSearchPage: UserManagementSearchPage;
   // settings > setup > user management
   createNewUserAndStaffPage: CeateNewUserAndStaffPage;
-
 
 }
 

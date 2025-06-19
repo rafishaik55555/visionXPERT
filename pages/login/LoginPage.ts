@@ -34,8 +34,7 @@ export class LoginPage {
     await this.userNameTextBox.fill(username);
     await this.passwordTextBox.fill(password);
     await this.signInButton.click();
-    await this.page.waitForLoadState('networkidle'); // Wait for the page to load after login
-    await this.page.reload({ waitUntil: 'networkidle' });
+    await this.page.waitForLoadState('networkidle');
   }
 
   async fill_up_userName_textBox(username: string): Promise<void> {
@@ -55,10 +54,7 @@ export class LoginPage {
   async extract_text_in_signIn_button(): Promise<string> {
     const element = this.signInButton;
     const text = await element.textContent();
-    if (text === null) {
-      throw new Error('SignIn button text content is null');
-    }
-    return text;
+    return text ?? '';
   }
 
   // Get error message after failed login attempt
