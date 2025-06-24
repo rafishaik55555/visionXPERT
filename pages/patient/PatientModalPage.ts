@@ -1,6 +1,7 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class PatientModalPage {
+  private readonly page: Page;
   private readonly firstnameTextBox: Locator;
   private readonly lastnameTextBox: Locator;
   private readonly dobTextBox: Locator;
@@ -23,40 +24,55 @@ export class PatientModalPage {
   private readonly carrierDropDown: Locator;
   private readonly insuranceIdTextBox: Locator;
   private readonly insuranceAddButton: Locator;
-  private readonly sexTextBox: Locator;
-  private readonly sexDropDown: Locator;
+  private readonly sexField: Locator;
   private readonly insurancePartyContactTextBox: Locator;
   private readonly insurancePartyContactOptionsDropDown: Locator;
+  private readonly insuranceSectionButton: Locator;
 
+  //cofirmation page section
+  private readonly patientSummaryButton: Locator;
   // create and edit page object
   constructor(page: Page) {
+    this.page = page;
+    /* Patient section */
+    this.firstnameTextBox = page.locator('//div[@id="patient-base-form-patient-information"]//input[@name="firstname"]');
     this.firstnameTextBox = page.locator('//div[@id="patient-base-form-patient-information"]//input[@name="firstname"]');
     this.lastnameTextBox = page.locator('//div[@id="patient-base-form-patient-information"]//input[@name="lastname"]');
     this.dobTextBox = page.locator('//div[@id="patient-base-form-patient-information"]//input[@name="dateofbirth"]');
     this.preferredProviderNameTextBox = page.locator('//div[@id="mui-component-select-provider"]');
     this.preferredProviderNameDropDown = page.locator('//label[@id="provider"]//ancestor::div/following-sibling::div//ul[contains(@class, "css-1vr2y97")]//em').first();
+    /* Address section */
     this.addressAddButton = page.locator('//div[@id="addresses-section"]//button', { hasText: 'Add' });
     this.address1TextBox = page.locator('//div[@id="addresses-section"]//input[@name="addresses.0.addressline1"]');
     this.cityTextBox = page.locator('//div[@id="addresses-section"]//input[@name="addresses.0.city"]');
     this.stateTextBox = page.locator('//div[@id="addresses-section"]//div[@id="mui-component-select-addresses.0.state"]');
     this.stateDropDown = page.locator('//ul[@aria-labelledby="state"]/li/em').first();
     this.zipTextBox = page.locator('//div[@id="addresses-section"]//input[@name="addresses.0.zip"]');
+    /* Relation section */
     this.relationTextBox = page.locator('//div[@id="mui-component-select-emergencycontact.relationship"]');
     this.relationDropDown = page.locator('//ul[@aria-labelledby="relationship"]/li/em').first();
+    /* Emergency contact section */
     this.emergencyContactFirstNameTextBox = page.locator('//input[@name="emergencycontact.name"]');
     this.emergencyContactPhoneTextBox = page.locator('//input[@name="emergencycontact.phone"]');
+    /* Insurance section */
     this.carrierTextBox = page.locator('//div[@id="mui-component-select-carrier"]');
     this.carrierDropDown = page.locator('//ul[@aria-labelledby="carrierDropDown"]/li/em').first();
     this.insuranceIdTextBox = page.locator('//input[@id="insurance-insuredId"]');
     this.insuranceAddButton = page.locator('//heading4[text()="Insurance"]/parent::div/following-sibling::div//button');
-    this.sexTextBox = page.locator('//div[@id="mui-component-select-sex"]');
-    this.sexDropDown = page.locator('//div[@id="menu-sex"]//li/em').first();
+    this.sexField = page.locator('//span[text()="Sex"]/parent::label/parent::div/following-sibling::div/div[@required]');
     this.insurancePartyContactTextBox = page.locator('//div[@id="mui-component-select-insuredPartyContactDropdown"]');
     this.insurancePartyContactOptionsDropDown = page.locator('//ul[@aria-labelledby="insuredPartyContactDropdown"]/li/em[text()="Self"]');
 
-    this.saveButton = page.locator('//heading4[text()="Add"]/ancestor::div//button[text()="Save"]');
+    /* footer's modal section */
+    this.saveButton = page.locator('//button[text()="Save"]');
     this.editButton = page.locator('//div[@class="css-i2t9cf"]/button[text()="Save"]');
     this.closeButton = page.locator('//button[@icon="CloseIcon"]');
+
+    /* left panel's modal section */
+    this.insuranceSectionButton = page.locator('//heading4[text()="Insurance"]');
+
+    // confirmation page section
+    this.patientSummaryButton = page.locator('//button[text()="Go to Patient Summary"]');
   }
 
   async input_firstName_field(String: string): Promise<void> {
@@ -86,10 +102,11 @@ export class PatientModalPage {
     await ProviderNameDropDownElem.click();
   }
 
-  async select_sex_dropDown(): Promise<void> {
-    const sexFieldElem = this.sexTextBox;
-    const sexDropDownElem = this.sexDropDown;
+  async select_sex_dropDown(sex: string): Promise<void> {
+    const sexFieldElem = this.sexField;
+    const sexDropDownElem = this.page.locator(`//div[@id="menu-"]//li/em[text()="${sex}"]`);
     await sexFieldElem.click();
+    await sexDropDownElem.waitFor({ state: 'visible' });
     await sexDropDownElem.click();
   }
 
@@ -168,6 +185,18 @@ export class PatientModalPage {
 
   async click_save_button(): Promise<void> {
     const element = this.saveButton;
+    const disabledSaveButton = this.page.locator('//button[text()="Save"and @disabled]');
+    disabledSaveButton.waitFor({ state: 'detached' });
+    await element.click();
+  }
+
+  async click_patient_summary_button(): Promise<void> {
+    const element = this.patientSummaryButton;
+    await element.click();
+  }
+
+  async click_insurance_section_button(): Promise<void> {
+    const element = this.insuranceSectionButton;
     await element.click();
   }
 }

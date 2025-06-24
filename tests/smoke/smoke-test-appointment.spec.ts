@@ -36,7 +36,7 @@ test.describe('Verify user is able to schedule an appointment for a new patient'
     await patientViewPage.click_invoice_button();
     const appointmentTimeElem = await patientViewPage.appointment_date_and_time_label_element();
     await expect(appointmentTimeElem).toBeVisible();
-  });
+   });
 });
 
 test.describe('Verify if user can search booking appointment successfully', { tag: '@smoke' }, () => {

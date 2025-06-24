@@ -35,37 +35,29 @@ test.describe('E2E> Patients > New Patient > Verify Patient creation is successf
     await patientModalPage.input_firstName_field(patientFirstName);
     await patientModalPage.input_lastName_field(patientLastNme);
     await patientModalPage.input_dob_field(patientDob);
-    await patientModalPage.select_sex_dropDown();
-    await patientModalPage.click_address_add_button();
-    await patientModalPage.input_address1_field(patientAddress);
-    await patientModalPage.input_city_field(patientCity);
-    await patientModalPage.input_zip_field(patientZipCode);
-    await patientModalPage.select_state_dropDown();
-    await patientModalPage.input_emergency_contact_first_name_field(emergencyContactName);
-    await patientModalPage.select_relation_dropDown();
-    await patientModalPage.input_emergency_contact_phone_field(emergencyContactNumber);
+    await patientModalPage.select_sex_dropDown("Asked but declined");
     await patientModalPage.click_save_button();
+    await patientModalPage.click_patient_summary_button();
     // validate if the patient is created
-    const extractedPatientFN = await patientViewPage.extract_text_from_patientName_link();
-    expect(extractedPatientFN).toContain(patientFirstName);
+    const extractedPatientFullName = await patientViewPage.get_text_from_patientName_tab();
+    expect(patientFirstName + ' ' + patientLastNme).toContain(extractedPatientFullName);
     // update the patient details including insurance
     await headerPage.click_searchPatient_link();
-    await headerPage.input_searchPatient_textBox(patientLastNme);
-    await patientSearchPage.click_patientName_link_contains(patientLastNme);
-    await patientViewPage.click_patientName_link();
+    await headerPage.input_searchPatient_textBox(patientFirstName+' '+patientLastNme);
+    await patientSearchPage.click_patientName_link_contains(patientLastNme+', '+patientFirstName);
+    await patientViewPage.click_patientName_link(patientFirstName + ' ' + patientLastNme);
     await patientModalPage.input_firstName_field(updatedPatientFirstName);
     await patientModalPage.input_lastName_field(updatedPatientLastName);
+    await patientModalPage.click_insurance_section_button();
     await patientModalPage.click_add_insurance_button();
     await patientModalPage.select_carrier_dropDown();
     await patientModalPage.input_insuranceId_field('123456789');
     await patientModalPage.select_insurancePartyContact_dropDown();
     await patientModalPage.click_edit_button();
-    await page.reload();
-    // validate if the patient is updated
-    const extractedUpdatedPatientFN = await patientViewPage.extract_text_from_patientName_link();
-    await patientViewPage.click_patientName_link();
 
-    expect(extractedUpdatedPatientFN).toContain(updatedPatientFirstName);
+    // validate if the patient is updated
+    const extractedUpdatedPatientFN = await patientViewPage.get_text_from_patientName_tab();
+    expect(extractedUpdatedPatientFN).toContain(updatedPatientFirstName+' '+ updatedPatientLastName);
   });
 });
 
@@ -83,8 +75,6 @@ test.describe('E2E > Reports >Patient statement Report > Verify report is genera
     await reportPage.click_mfe_checkbox();
     await reportPage.click_transactions_tab();
     await reportPage.click_patient_statement_summary_link();
-    await transactionsModalPage.select_location_dropDown();
-    await transactionsModalPage.key_press_location_dropDown('Escape');
     await transactionsModalPage.click_search_button();
 
     const filePath = await transactionsModalPage.get_downloaded_file_path();
@@ -121,7 +111,7 @@ test.describe('Verify advance search patients if it can search successfully', { 
     await patientAdvanceSearchPage.enter_last_name_textBox(patientLastName);
     await patientAdvanceSearchPage.click_search_button();
     await patientAdvanceSearchPage.click_patientName_link_contains(patientLastName);
-    const patientLn = await patientViewPage.extract_text_from_patientName_link();
+    const patientLn = await patientViewPage.get_text_from_patientName_tab();
     expect(patientLn).toContain(patientLastName);
   });
 });

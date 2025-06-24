@@ -11,10 +11,10 @@ export class PatientApiHelper {
 
   async createPatient(): Promise<number> {
     const randomDataGenerator = new RandomDataGenerator();
-    const baseUrl = APPCONFIG.Pp1.VisionX.Api.URL;
+    const baseUrl = APPCONFIG.Pp1.VisionX.App.Api.URL;
     const orgId = APPCONFIG.Pp1.VisionX.App.Users.OrgManager.OrganizationId;
-    const basicAuthUser = APPCONFIG.Pp1.VisionX.Api.EnvironmentDetails.BasicAuthUsername;
-    const basicAuthPwd = APPCONFIG.Pp1.VisionX.Api.EnvironmentDetails.BasicAuthPassword;
+    const basicAuthUser = APPCONFIG.Pp1.VisionX.App.Api.EnvironmentDetails.BasicAuthUsername;
+    const basicAuthPwd = APPCONFIG.Pp1.VisionX.App.Api.EnvironmentDetails.BasicAuthPassword;
 
     const headers = {
       'Content-Type': 'application/json',
@@ -158,10 +158,10 @@ export class PatientApiHelper {
 
   async retrievePatientDetails(patientId: number) {
     // temporary hardcoded values for testing
-    const baseUrl = APPCONFIG.Pp1.VisionX.Api.URL; // process.env.baseURL;
+    const baseUrl = APPCONFIG.Pp1.VisionX.App.Api.URL; // process.env.baseURL;
     const orgId = APPCONFIG.Pp1.VisionX.App.Users.OrgManager.OrganizationId; // process.env.OrgId;
-    const basicAuthUser = APPCONFIG.Pp1.VisionX.Api.EnvironmentDetails.BasicAuthUsername; // process.env.BasicAuthUser;
-    const basicAuthPwd = APPCONFIG.Pp1.VisionX.Api.EnvironmentDetails.BasicAuthPassword; // process.env.BasicAuthPwd;;
+    const basicAuthUser = APPCONFIG.Pp1.VisionX.App.Api.EnvironmentDetails.BasicAuthUsername; // process.env.BasicAuthUser;
+    const basicAuthPwd = APPCONFIG.Pp1.VisionX.App.Api.EnvironmentDetails.BasicAuthPassword; // process.env.BasicAuthPwd;;
 
     const headers = {
       'Content-Type': 'application/json',

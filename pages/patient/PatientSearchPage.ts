@@ -19,8 +19,8 @@ export class PatientSearchPage {
     await element.click();
   }
 
-  async click_patientName_link_contains(patientFullName: string): Promise<void> {
-    const element = this.page.locator(`//div[@col-id="firstName"]//button[contains(text(), "${patientFullName}")]`);
+  async click_patientName_link_contains(fullName: string): Promise<void> {
+    const element = this.page.locator(`//div[@col-id="firstName"]//button[contains(text(), "${fullName}")]`);
     await Promise.all([
       this.page.waitForResponse(resp =>
         resp.url().includes('/api/patient-service/patient/') && resp.status() === 200

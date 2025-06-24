@@ -11,19 +11,7 @@ export class TransactionsModalPage {
     this.locationField = page.locator('//div[@aria-labelledby="Location"]');
     this.locationDropdown = page.locator('//ul[@aria-labelledby="Location"]').first();
     this.searchButton = page.locator('//button[text()="Search"]');
-    this.downloadButton = page.locator('//button[text()="Download"]');
-  }
-
-  async select_location_dropDown(): Promise<void> {
-    const locationFieldElem = this.locationField;
-    const locationDropDownElem = this.locationDropdown;
-    await locationFieldElem.click();
-    await locationDropDownElem.click();
-  }
-
-  async key_press_location_dropDown(actionKeyPress: string): Promise<void> {
-    const locationDropDownElem = this.locationDropdown;
-    await locationDropDownElem.press(actionKeyPress);
+    this.downloadButton = page.locator('//button[normalize-space(.)="Download CSV"]');
   }
 
   async click_search_button(): Promise<void> {

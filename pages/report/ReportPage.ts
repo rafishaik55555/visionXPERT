@@ -8,7 +8,7 @@ export class ReportPage {
   constructor(page: Page) {
     this.transactionsTab = page.locator('//button[text()="Transactions"]');
     this.mfeCheckbox = page.locator('input.css-1m9pwf3');
-    this.patientStatementSummaryLink = page.locator('//a[text()="Patient Statement - Summary"]');
+    this.patientStatementSummaryLink = page.locator('//span[text()="Patient Statement - Summary"]');
   }
 
   async click_mfe_checkbox(): Promise<void> {

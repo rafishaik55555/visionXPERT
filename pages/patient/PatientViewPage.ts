@@ -1,24 +1,25 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class PatientViewPage {
-  private readonly patientNameLink: Locator;
   private readonly invoiceButton: Locator;
   private readonly appointmentPlusIconButton: Locator;
   private readonly prePaymentButton: Locator;
   private readonly unAppliedPaymentsAmountLabel: Locator;
   private readonly firstInvoiceTabXIcon: Locator;
+  private readonly firstPatientNameTab: Locator;
 
   constructor(private page: Page) {
     // ----- tab section
     this.firstInvoiceTabXIcon = page.locator('//div[@id="LuxIslandNavigatorContainer"]//span[contains(text(), "Invoice")]//following-sibling::div').first();
     // ----- profile info section
-    this.patientNameLink = page.locator('//h2[contains(@class, "css-1losl1b")]');
     this.unAppliedPaymentsAmountLabel = page.locator('//span[text()="Unapplied Payments"]/following-sibling::div/heading2');
     // ----- appointment section
     this.appointmentPlusIconButton = page.locator('//heading2[text()="Appointments"]/parent::div//button[@icon="PlusIcon"]');
     // ----- create new section
     this.prePaymentButton = page.locator('//button[text()="Pre-Payment"]');
     this.invoiceButton = page.locator('//button//span[text()="Invoice"]');
+    /*Tab section*/
+    this.firstPatientNameTab = page.locator('//div[@id="LuxIslandNavigatorContainer"]//span').first();
   }
 
   async appointment_date_and_time_label_element(): Promise<Locator> {
@@ -26,17 +27,18 @@ export class PatientViewPage {
     return element;
   }
 
-  async click_patientName_link(): Promise<void> {
-    const element = this.patientNameLink;
+  async click_patientName_link(fullName: string): Promise<void> {
+    const element = this.page.locator(`//button[normalize-space(.)="${fullName}"]`);
     await element.click();
   }
 
-  async extract_text_from_patientName_link(): Promise<string> {
-    const element = this.patientNameLink;
+  async get_text_from_patientName_tab(): Promise<string> {
+    const element = this.firstPatientNameTab;
     await element.waitFor({ state: 'attached' });
     await element.waitFor({ state: 'visible' });
     const text = await element.textContent();
-    return text ? text.trim() : '';
+    // Remove all periods from the text
+    return text ? text.replace(/\./g, '').trim() : '';
   }
 
   async click_invoice_button(): Promise<void> {
