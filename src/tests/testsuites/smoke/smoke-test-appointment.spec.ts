@@ -1,5 +1,4 @@
 import { test, expect } from 'src/hooks/BaseTest';
-import { Logger } from 'src/utilities/logger-utils/Logger';
 
 test.describe('Verify user is able to schedule an appointment for a new patient', { tag: '@smoke' }, () => {
   test('[T44155]', async (
@@ -17,32 +16,35 @@ test.describe('Verify user is able to schedule an appointment for a new patient'
     const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
     const patientDob = await randomDataGenerator.generateRandomBirthday();;
 
-    test.step('Login to the application', async () => {
+    await test.step('LOGIN TO APPLICATION', async () => {
       await loginPage.navigate();
       await loginPage.login();
     });
-    // create new patient and navigate to patient's appointment booking page
-    await leftPanelPage.click_patient_button();
-    await headerPage.click_searchPatient_link();
-    await headerPage.input_searchPatient_textBox('test');
-    await patientSearchPage.click_newPatient_button();
-    // filling the patient details
-    await patientUiHelper.createPatient(patientFirstName, patientLastName, patientDob);
-    await patientViewPage.click_create_new_appointment_button();
-    // Schedule an appointment to a patient
-    await appointmentModalPage.click_appointmentType_cmb();
-    await appointmentModalPage.click_appointmentType_dropDown_contains('Comprehensive Test');
-    await appointmentModalPage.click_doctor_cmb();
-    await appointmentModalPage.click_doctor_dropDown_contains('Any Doctor');
-    await appointmentModalPage.click_scheduleMethod_cmb();
-    await appointmentModalPage.click_scheduleMethod_dropDown_contains('Online booking');
-    await appointmentModalPage.click_next_button();
-    await appointmentModalPage.click_schedule_appointment_button();
-    // Validate created appointment booking for patient if exist in patient view page
-    await patientViewPage.click_invoice_button();
-    const appointmentTimeElem = await patientViewPage.get_appointment_date_and_time_label_element();
-    await expect(appointmentTimeElem).toBeVisible();
-   });
+
+    await test.step('CREATE NEW PATIENT AND NAVIGATE TO PATIENT\'S APPOINTMENT BOOKING PAGE', async () => {
+      await leftPanelPage.click_patient_button();
+      await headerPage.click_searchPatient_link();
+      await headerPage.input_searchPatient_textBox('test');
+      await patientSearchPage.click_newPatient_button();
+      await patientUiHelper.createPatient(patientFirstName, patientLastName, patientDob);
+      await patientViewPage.click_create_new_appointment_button();
+    });
+
+    await test.step('SCHEDULE AN APPOINTMENT TO A PATIENT', async () => {
+      await appointmentModalPage.click_appointmentType_cmb();
+      await appointmentModalPage.click_appointmentType_dropDown_contains('Comprehensive Test');
+      await appointmentModalPage.click_doctor_cmb();
+      await appointmentModalPage.click_doctor_dropDown_contains('Any Doctor');
+      await appointmentModalPage.click_scheduleMethod_cmb();
+      await appointmentModalPage.click_scheduleMethod_dropDown_contains('Online booking');
+      await appointmentModalPage.click_next_button();
+      await appointmentModalPage.click_schedule_appointment_button();
+      // Validate created appointment booking for patient if exist in patient view page
+      await patientViewPage.click_invoice_button();
+      const appointmentTimeElem = await patientViewPage.get_appointment_date_and_time_label_element();
+      await expect(appointmentTimeElem).toBeVisible();
+    });
+  });
 });
 
 test.describe('Verify if user can search booking appointment successfully', { tag: '@smoke' }, () => {

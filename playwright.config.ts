@@ -66,7 +66,7 @@ export default defineConfig({
       }
     ],
      /* customOption */
-     ['./src/utilities/logger-utils/report-logger/StepLoggerReporter.ts', { customOption: 'PP1-VisionX-Smoke Test' }]
+     ['./src/utilities/logger-utils/steps-logger/StepLoggerReporter.ts', { customOption: 'PP1-VisionX-Smoke Test' }]
   ],
 
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
