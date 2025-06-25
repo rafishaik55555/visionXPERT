@@ -1,6 +1,6 @@
-import { Constants } from './utilities/constants';
+import { Constants } from './src/utilities/constants';
 import { defineConfig, devices } from '@playwright/test';
-import { TESTMNGTCONFIG } from 'config/env';
+import { TESTMNGTCONFIG } from 'environments/env';
 import { config as dotenvConfig } from 'dotenv';
 import os from 'os';
 
@@ -21,7 +21,7 @@ const cpuCount = os.cpus().length;
 const seventyFive_percent_workers = Math.max(1, Math.floor(cpuCount * percentage));
 
 export default defineConfig({
-  testDir: './tests',
+  testDir: './src/tests/',
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -64,7 +64,9 @@ export default defineConfig({
           description: process.env.ZEPHYR_TESTCYCLE_DESCRIPTION || 'Sample description for local run'
         }
       }
-    ]
+    ],
+     /* customOption */
+     ['./src/utilities/logger-utils/report-logger/StepLoggerReporter.ts', { customOption: 'PP1-VisionX-Smoke Test' }]
   ],
 
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
@@ -147,5 +149,5 @@ export default defineConfig({
   ],
   /* for testing purposes only */
   /* Specify the post script file */
-  globalTeardown: './global-tear-down/ZephyrScaleVisionX.ts'
+  globalTeardown: './src/globals/global-teardown/ZephyrScaleVisionX.ts'
 });
