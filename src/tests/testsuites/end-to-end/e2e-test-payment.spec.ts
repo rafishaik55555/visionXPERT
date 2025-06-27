@@ -1,5 +1,5 @@
 import { test, expect } from 'src/hooks/BaseTest';
-import { APPCONFIG } from 'environments/env';
+import { APPCONFIG } from 'environments/env-pp1';
 
 test.describe('Verify that a queue of all types of payments methods can be proceeded and posted', { tag: '@smoke' }, () => {
   test('[T46536]', async (

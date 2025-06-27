@@ -164,10 +164,10 @@ export const helperFixtures = base.extend<TestDataType>({
     const emailGenerator = new Mailinator();
     await use(emailGenerator);
   },
-  patientUiHelper: async ({page}, use) => {
+  patientUiHelper: async ({ page }, use) => {
     const patientUiHelper = new PatientUiHelper(page);
     await use(patientUiHelper);
-  },
+  }
 });
 
 export const test = mergeTests(pageFixtures, helperFixtures);

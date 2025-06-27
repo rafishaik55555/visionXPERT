@@ -39,7 +39,7 @@ export class HeaderPage {
     await element.click();
   }
 
-  async input_searchPatient_textBox(fullName: string): Promise<void> {
+  async set_searchPatient_textBox(fullName: string): Promise<void> {
     const element = this.searchPatient_textBox;
     await element.fill(fullName);
     await element.press('Enter');

@@ -1,5 +1,5 @@
 import { test, expect } from 'src/hooks/BaseTest';
-import { APPCONFIG } from 'environments/env';
+import { APPCONFIG } from 'environments/env-pp1';
 
 test.describe('Login > Validate user is unable to login with invalid credentials', { tag: '@smoke' }, () => {
   test('[T44891]', async ({ loginPage }) => {

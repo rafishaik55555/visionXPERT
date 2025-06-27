@@ -1,6 +1,6 @@
 import { Constants } from './src/utilities/constants';
 import { defineConfig, devices } from '@playwright/test';
-import { TESTMNGTCONFIG } from 'environments/env';
+import { TESTMNGTCONFIG } from 'environments/env-pp1';
 import { config as dotenvConfig } from 'dotenv';
 import os from 'os';
 
@@ -65,8 +65,8 @@ export default defineConfig({
         }
       }
     ],
-     /* customOption */
-     ['./src/utilities/logger-utils/steps-logger/StepLoggerReporter.ts', { customOption: 'PP1-VisionX-Smoke Test' }]
+    /* customOption */
+    ['./src/utilities/logger-utils/steps-logger/StepLoggerReporter.ts', { customOption: 'PP1-VisionX-Smoke Test' }]
   ],
 
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */

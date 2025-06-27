@@ -1,6 +1,6 @@
 import { TestCyclesController } from '../../test-management-tool/jira/zephyr-scale-manager/controllers/TestCyclesController';
 import { ExecutionReportDto } from '../../test-management-tool/jira/zephyr-scale-manager/dtos/report/ExecutionReportDto';
-import { TESTMNGTCONFIG } from '../../../environments/env';
+import { TESTMNGTCONFIG } from '../../../environments/env-pp1';
 import { TestCycleResultSummaryDto } from 'src/test-management-tool/jira/zephyr-scale-manager/dtos/report/TestCycleResultSummaryDto';
 import { TestCaseResultDto } from 'src/test-management-tool/jira/zephyr-scale-manager/dtos/report/TestCaseResultDto';
 import { TestCaseService } from 'src/test-management-tool/jira/zephyr-scale-manager/services/TestCaseService';

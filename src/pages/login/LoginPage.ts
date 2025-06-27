@@ -1,4 +1,4 @@
-import { APPCONFIG } from 'environments/env';
+import { APPCONFIG } from 'environments/env-pp1';
 import { type Page, type Locator } from '@playwright/test';
 
 export class LoginPage {

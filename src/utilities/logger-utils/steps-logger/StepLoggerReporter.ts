@@ -1,10 +1,9 @@
-import type { Reporter, FullConfig, Suite, TestCase, TestResult, FullResult } from '@playwright/test/reporter';
 import { Logger } from '../Logger';
+import type { Reporter, FullConfig, Suite, TestCase, TestResult, FullResult } from '@playwright/test/reporter';
 
 const logger = new Logger();
 
 class StepLoggerReporter implements Reporter {
-
   constructor(options: { customOption?: string } = {}) {
     logger.info(`${options.customOption}`);
   }

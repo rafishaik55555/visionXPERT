@@ -1,4 +1,4 @@
-import { APPCONFIG } from '../../../environments/env';
+import { APPCONFIG } from '../../../environments/env-pp1';
 import { APIRequestContext } from '@playwright/test';
 import { PatientData } from 'src/helpers/api/types/CreatePatientObj';
 import { RandomDataGenerator } from 'src/helpers/random-data-generator/RandomDataGenerator';

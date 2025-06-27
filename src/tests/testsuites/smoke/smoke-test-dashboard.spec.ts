@@ -1,5 +1,5 @@
 import { test, expect } from 'src/hooks/BaseTest';
-import { APPCONFIG } from 'environments/env';
+import { APPCONFIG } from 'environments/env-pp1';
 
 test.describe('Verify Home/My Dashboard Page loads as expected', { tag: '@smoke' }, () => {
   test('[T42616]', async (
@@ -7,14 +7,18 @@ test.describe('Verify Home/My Dashboard Page loads as expected', { tag: '@smoke'
       loginPage,
       dashBoardPage
     }) => {
-    await loginPage.navigate();
-    await loginPage.login();
+    await test.step('Login to application', async () => {
+      await loginPage.navigate();
+      await loginPage.login();
+    });
 
-    const elements = APPCONFIG.Pp1.VisionX.App.Module.Dashboard.widgets;
-    const widgetNames = Object.values(elements);
-    for (const widgetName of widgetNames) {
-      const widgetElem = await dashBoardPage.widgetElement(widgetName);
-      await expect(widgetElem).toBeVisible();
-    }
+    await test.step('Verify Home/My Dashboard Page loads as expected', async () => {
+      const elements = APPCONFIG.Pp1.VisionX.App.Module.Dashboard.widgets;
+      const widgetNames = Object.values(elements);
+      for (const widgetName of widgetNames) {
+        const widgetElem = await dashBoardPage.widgetElement(widgetName);
+        await expect(widgetElem).toBeVisible();
+      }
+    });
   });
 });

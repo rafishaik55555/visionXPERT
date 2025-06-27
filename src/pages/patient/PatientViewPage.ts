@@ -17,7 +17,7 @@ export class PatientViewPage {
     this.prePaymentButton = page.locator('//button[text()="Pre-Payment"]');
     this.invoiceButton = page.locator('//button//span[text()="Invoice"]');
     this.appointmentButton = page.locator('//button//span[text()="Appt."]');
-    /*Tab section*/
+    /* Tab section */
     this.firstPatientNameTab = page.locator('//div[@id="LuxIslandNavigatorContainer"]//span').first();
   }
 
@@ -102,6 +102,6 @@ export class PatientViewPage {
   async click_patient_tab_xIcon(fullName: string): Promise<void> {
     fullName = fullName.length > 20 ? fullName.substring(0, 20) : fullName;
     const element = this.page.locator(`//span[contains(text(), "${fullName}")]//following-sibling::div`);
-    await element.click()
+    await element.click();
   }
 }

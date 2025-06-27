@@ -10,7 +10,7 @@ export class Logger {
         winston.format.timestamp({
           format: 'YYYY-MM-DD HH:mm:ss'
         }),
-        winston.format.printf((info) =>
+        winston.format.printf(info =>
           `[${info.timestamp ?? ''}] ${String(info.message)}`
         )
       ),

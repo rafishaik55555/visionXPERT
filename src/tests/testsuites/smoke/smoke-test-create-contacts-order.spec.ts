@@ -1,5 +1,5 @@
 import { test, expect } from 'src/hooks/BaseTest';
-import { standardContactsOrderTestData } from 'src/tests/resources/test-data/standardContactsOrderTestData';
+import { standardContactsOrderTestData } from 'src/tests/resources/test-data/rx-order/standardContactsOrderTestData';
 
 test('User can open modals for all order types: Eyeglasses, Standard/Custom Contacts, Frame Only', async ({
   page,

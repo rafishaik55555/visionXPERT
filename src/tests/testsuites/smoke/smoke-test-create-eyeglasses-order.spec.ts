@@ -1,5 +1,5 @@
 import { test, expect } from 'src/hooks/BaseTest';
-import { eyeglassesOrderTestData } from 'src/tests/resources/test-data/eyeglassesOrderTestData';
+import { eyeglassesOrderTestData } from 'src/tests/resources/test-data/rx-order/eyeglassesOrderTestData';
 
 test('User can create and edit an Eyeglasses order', async ({
   page,
