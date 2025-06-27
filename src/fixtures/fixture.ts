@@ -1,0 +1,173 @@
+import { test as base, mergeTests } from '@playwright/test';
+import { PageType } from 'src/fixtures/types/PageType';
+import { TestDataType } from 'src/fixtures/types/TestDataType';
+import { Mailinator } from '@utilities/email-utils/Mailinator';
+// pom
+import { LoginPage } from '@pages/login/LoginPage';
+import { HeaderPage } from '@pages/common/HeaderPage';
+import { LeftPanelPage } from '@pages/common/LeftPanelPage';
+import { DashBoardPage } from '@pages/home/dashboard/DashBoardPage';
+import { PatientModalPage } from '@pages/patient/PatientModalPage';
+import { PatientSearchPage } from '@pages/patient/PatientSearchPage';
+import { PatientViewPage } from '@pages/patient/PatientViewPage';
+import { PatientSearchModal } from '@pages/patient/PatientSearchModal';
+import { RecallSearchPage } from '@pages/recall/RecallSearchPage';
+import { PatientApiHelper } from 'src/helpers/api/PatientApiHelper';
+import { ReportPage } from '@pages/report/ReportPage';
+import { TransactionsModalPage } from '@pages/report/report-modals/TransactionModalPage';
+import { PrescriptionOrderModal } from '@pages/order/PrescriptionOrderModal';
+import { EyeglassesOrder } from '@pages/order/Eyeglasses';
+import { FrameOnlyOrder } from '@pages/order/FrameOnly';
+import { StandardContactsOrder } from '@pages/order/StandardContacts';
+import { AppointmentModalPage } from '@pages/patient/appointment/AppointmentModalPage';
+import { AppointmentSearchPage } from '@pages/patient/appointment/appointment-search-page/AppointmentSearchPage';
+import { SettingsPage } from '@pages/settings/SettingsPage';
+import { OrganizationSearchPage } from '@pages/settings/setup-tab/OrganizationSearchPage';
+import { UserManagementSearchPage } from '@pages/settings/setup-tab/UserManagementSearchPage';
+import { RandomDataGenerator } from 'src/helpers/random-data-generator/RandomDataGenerator';
+import { PatientAdvanceSearchPage } from '@pages/patient/PatientAdvanceSearchPage';
+import { FilterByPatientPage } from '@pages/patient/appointment/appointment-search-page/modal/FilterByPatientPage';
+import { CeateNewUserAndStaffPage } from '@pages/settings/setup-tab/CeateNewUserAndStaffPage';
+import { ResetPasswordPage } from '@pages/login/forgot-password/ResetPasswordPage';
+import { PrePaymentModalPage } from '@pages/patient/pre-payment/PrePaymentModalPage';
+import { InvoicePage } from '@pages/patient/invoice/InvoicePage';
+import { InvoicePaymentModalPage } from '@pages/patient/invoice/payment/InvoicePaymentModalPage';
+import { InvoiceReturnModalPage } from '@pages/patient/invoice/return-and-refund/InvoiceReturnModalPage';
+import { PatientUiHelper } from 'src/tests/shared-steps/PatientUiHelper';
+
+const pageFixtures = base.extend<PageType>({
+
+  loginPage: async ({ page }, use) => {
+    await use(new LoginPage(page));
+  },
+  // common POM
+  leftPanelPage: async ({ page }, use) => {
+    await use(new LeftPanelPage(page));
+  },
+
+  headerPage: async ({ page }, use) => {
+    await use(new HeaderPage(page));
+  },
+
+  dashBoardPage: async ({ page }, use) => {
+    await use(new DashBoardPage(page));
+  },
+
+  // patient POM
+  patientModalPage: async ({ page }, use) => {
+    await use(new PatientModalPage(page));
+  },
+
+  patientSearchPage: async ({ page }, use) => {
+    await use(new PatientSearchPage(page));
+  },
+
+  patientViewPage: async ({ page }, use) => {
+    await use(new PatientViewPage(page));
+  },
+
+  // recall POM
+  recallSearchPage: async ({ page }, use) => {
+    await use(new RecallSearchPage(page));
+  },
+
+  // report POM
+  reportPage: async ({ page }, use) => {
+    await use(new ReportPage(page));
+  },
+
+  transactionsModalPage: async ({ page }, use) => {
+    await use(new TransactionsModalPage(page));
+  },
+
+  patientSearchModal: async ({ page }, use) => {
+    await use(new PatientSearchModal(page));
+  },
+
+  prescriptionOrderModal: async ({ page }, use) => {
+    await use(new PrescriptionOrderModal(page));
+  },
+
+  eyeglassesOrder: async ({ page }, use) => {
+    await use(new EyeglassesOrder(page));
+  },
+
+  frameOnlyOrder: async ({ page }, use) => {
+    await use(new FrameOnlyOrder(page));
+  },
+
+  standardContactsOrder: async ({ page }, use) => {
+    await use(new StandardContactsOrder(page));
+  },
+
+  appointmentModalPage: async ({ page }, use) => {
+    await use(new AppointmentModalPage(page));
+  },
+
+  appointmentSearchPage: async ({ page }, use) => {
+    await use(new AppointmentSearchPage(page));
+  },
+
+  settingsPage: async ({ page }, use) => {
+    await use(new SettingsPage(page));
+  },
+
+  organizationSearchPage: async ({ page }, use) => {
+    await use(new OrganizationSearchPage(page));
+  },
+
+  userManagementSearchPage: async ({ page }, use) => {
+    await use(new UserManagementSearchPage(page));
+  },
+
+  patientAdvanceSearchPage: async ({ page }, use) => {
+    await use(new PatientAdvanceSearchPage(page));
+  },
+
+  filterByPatientPage: async ({ page }, use) => {
+    await use(new FilterByPatientPage(page));
+  },
+
+  createNewUserAndStaffPage: async ({ page }, use) => {
+    await use(new CeateNewUserAndStaffPage(page));
+  },
+
+  resetPasswordPage: async ({ page }, use) => {
+    await use(new ResetPasswordPage(page));
+  },
+
+  prePaymentModalPage: async ({ page }, use) => {
+    await use(new PrePaymentModalPage(page));
+  },
+
+  invoicePage: async ({ page }, use) => {
+    await use(new InvoicePage(page));
+  },
+  invoicePaymentModalPage: async ({ page }, use) => {
+    await use(new InvoicePaymentModalPage(page));
+  },
+  invoiceReturnModalPage: async ({ page }, use) => {
+    await use(new InvoiceReturnModalPage(page));
+  }
+});
+
+// fixtures for test data
+export const helperFixtures = base.extend<TestDataType>({
+  patientApiHelper: async ({ request }, use) => {
+    await use(new PatientApiHelper(request));
+  },
+  randomDataGenerator: async ({}, use) => {
+    const dataGenerator = new RandomDataGenerator();
+    await use(dataGenerator);
+  },
+  mailinator: async ({}, use) => {
+    const emailGenerator = new Mailinator();
+    await use(emailGenerator);
+  },
+  patientUiHelper: async ({ page }, use) => {
+    const patientUiHelper = new PatientUiHelper(page);
+    await use(patientUiHelper);
+  }
+});
+
+export const test = mergeTests(pageFixtures, helperFixtures);

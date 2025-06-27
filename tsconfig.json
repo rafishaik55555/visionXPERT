@@ -39,14 +39,14 @@
     "moduleResolution": "Bundler" /* Specify module resolution strategy: 'node' (Node.js) or 'classic' (TypeScript pre-1.6). */,
     "baseUrl": ".",                       /* Base directory to resolve non-absolute module names. */
     "paths": {
-      "@pages/*": ["pages/*"],
-      "@fixtures/*": ["fixtures/*"],
-      "@test-setup/*": ["test-setup/*"],
-      "@utilities/*":["utilities/*"],
-      "@helpers/*":["helpers/*"],
-      "@types/*":["fixtures/types/*"],
+      "@pages/*": ["src/pages/*"],
+      "@fixtures/*": ["src/fixtures/*"],
+      "@test-setup/*": ["src/hooks/*"],
+      "@utilities/*":["src/utilities/*"],
+      "@helpers/*":["src/helpers/*"],
+      "@types/*":["src/fixtures/types/*"],
       "@downloads/*":["downloads/*"],
-      "@resources/*":["resources/*"],
+      "@resources/*":["src/tests/resources/*"],
       "@settings/*":["settings/*"]
     }, // Sets up custom path mappings, enabling to impor""t modules with convenient shorter paths
     // "rootDirs": [],                        /* List of root folders whose combined content represents the structure of the project at runtime. */
@@ -67,7 +67,7 @@
     // "emitDecoratorMetadata": true,         /* Enables experimental support for emitting type metadata for decorators. */
   },
   "exclude": ["node_modules"],
-  "include": ["**/*.ts", "**/*.tsx", "global-tear-down/ZephyrScaleVisionX.ts", "config/env.admin.stage"],
+  "include": ["**/*.ts", "**/*.tsx", "src/globals/global-teardown/ZephyrScaleVisionX.ts", "environments/env.admin.stage"],
   "ts-node": {
     "esm": true,
     "experimentalSpecifierResolution": "node"
