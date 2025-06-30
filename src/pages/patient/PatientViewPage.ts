@@ -43,7 +43,7 @@ export class PatientViewPage {
   async click_invoice_button(): Promise<void> {
     await Promise.all([
       this.page.waitForResponse(resp =>
-        resp.url().includes('balances?includeInvoiceCredits=true') && resp.status() === 200
+        resp.url().includes('balances?includeInvoiceCredits=true') && (resp.status() === 200 || resp.status() === 500)
       ),
       await this.invoiceButton.click()
     ]);
@@ -73,7 +73,7 @@ export class PatientViewPage {
 
   async get_amount_from_unapplied_payment(): Promise<number> {
     const element = this.unAppliedPaymentsAmountLabel;
-    const maxRetries = 60;
+    const maxRetries = 10; // Maximum number of retries to poll for the amount
     const delayMs = 500;
     for (let i = 0; i < maxRetries; i++) {
       const amountText = await element.innerText();

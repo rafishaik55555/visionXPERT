@@ -1,6 +1,6 @@
 import { test as base, mergeTests } from '@playwright/test';
 import { PageType } from 'src/fixtures/types/PageType';
-import { TestDataType } from 'src/fixtures/types/TestDataType';
+import { HelperType, TestDataType } from '@fixtures/types/HelperType';
 import { Mailinator } from '@utilities/email-utils/Mailinator';
 // pom
 import { LoginPage } from '@pages/login/LoginPage';
@@ -34,13 +34,13 @@ import { InvoicePage } from '@pages/patient/invoice/InvoicePage';
 import { InvoicePaymentModalPage } from '@pages/patient/invoice/payment/InvoicePaymentModalPage';
 import { InvoiceReturnModalPage } from '@pages/patient/invoice/return-and-refund/InvoiceReturnModalPage';
 import { PatientUiHelper } from 'src/tests/shared-steps/PatientUiHelper';
+import { JsonReader } from 'src/utilities/reader-utils/JsonReader';
 
 const pageFixtures = base.extend<PageType>({
 
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
   },
-  // common POM
   leftPanelPage: async ({ page }, use) => {
     await use(new LeftPanelPage(page));
   },
@@ -53,7 +53,6 @@ const pageFixtures = base.extend<PageType>({
     await use(new DashBoardPage(page));
   },
 
-  // patient POM
   patientModalPage: async ({ page }, use) => {
     await use(new PatientModalPage(page));
   },
@@ -66,12 +65,10 @@ const pageFixtures = base.extend<PageType>({
     await use(new PatientViewPage(page));
   },
 
-  // recall POM
   recallSearchPage: async ({ page }, use) => {
     await use(new RecallSearchPage(page));
   },
 
-  // report POM
   reportPage: async ({ page }, use) => {
     await use(new ReportPage(page));
   },
@@ -143,16 +140,18 @@ const pageFixtures = base.extend<PageType>({
   invoicePage: async ({ page }, use) => {
     await use(new InvoicePage(page));
   },
+
   invoicePaymentModalPage: async ({ page }, use) => {
     await use(new InvoicePaymentModalPage(page));
   },
+
   invoiceReturnModalPage: async ({ page }, use) => {
     await use(new InvoiceReturnModalPage(page));
   }
 });
 
 // fixtures for test data
-export const helperFixtures = base.extend<TestDataType>({
+export const helperFixtures = base.extend<HelperType>({
   patientApiHelper: async ({ request }, use) => {
     await use(new PatientApiHelper(request));
   },
@@ -167,7 +166,20 @@ export const helperFixtures = base.extend<TestDataType>({
   patientUiHelper: async ({ page }, use) => {
     const patientUiHelper = new PatientUiHelper(page);
     await use(patientUiHelper);
+  },
+});
+
+export const configFixtures = base.extend<HelperType>({
+  config: async ({}, use) => {
+    // Get JSON path from environment variable or use default
+    const jsonPath = process.env.JSON_PATH || 'undefined';
+    await use({ jsonPath });
+  },
+
+  jsonReader: async ({config}, use) => {
+    const jsonReader = new JsonReader(`${config.jsonPath}`);
+    await use(jsonReader);
   }
 });
 
-export const test = mergeTests(pageFixtures, helperFixtures);
+export const test = mergeTests(pageFixtures, helperFixtures, configFixtures);

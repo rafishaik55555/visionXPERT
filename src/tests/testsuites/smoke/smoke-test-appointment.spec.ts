@@ -14,7 +14,7 @@ test.describe('Verify user is able to schedule an appointment for a new patient'
     }) => {
     const patientFirstName = await randomDataGenerator.generateRandomFirstName();
     const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
-    const patientDob = await randomDataGenerator.generateRandomBirthday(); ;
+    const patientDob = await randomDataGenerator.generateRandomBirthday();
 
     await test.step('Login to application', async () => {
       await loginPage.navigate();

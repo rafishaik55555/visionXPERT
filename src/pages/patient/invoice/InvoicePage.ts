@@ -210,6 +210,9 @@ export class InvoicePage {
       this.page.waitForResponse(resp =>
         resp.url().includes('/OtherPaymentType/Type') && resp.status() === 200
       ),
+      this.page.waitForResponse(resp =>
+        resp.url().includes('/balances?includeInvoiceCredits=true') && resp.status() === 200
+      ),
       await this.paymentButton.click()
     ]);
   }
@@ -258,11 +261,13 @@ export class InvoicePage {
   }
 
   async setProductCodeAndProcedureByIndex(productCode: string, procedure: string, itemNumber: string) {
-    const productCodeElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[1]//input)['${itemNumber}']`);
-    const procedureElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[2]//input)['${itemNumber}']`);
+    const productCodeElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[1]//input)['${itemNumber}']`).first();
+    const procedureElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[2]//input)['${itemNumber}']`).first();
+    await productCodeElem.waitFor({ state: 'attached' });
     await productCodeElem.pressSequentially(productCode, { delay: 100 });
     await productCodeElem.press('ArrowDown');
     await productCodeElem.press('Enter');
+    await procedureElem.waitFor({ state: 'attached' });
     await procedureElem.pressSequentially(procedure, { delay: 100 });
     await procedureElem.press('ArrowDown');
     await procedureElem.press('Enter');
