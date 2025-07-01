@@ -17,7 +17,6 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       headerPage,
       page
     }) => {
-
     const patientFirstName = await randomDataGenerator.generateRandomFirstName();
     const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
     const patientDob = await randomDataGenerator.generateRandomBirthday();
@@ -220,89 +219,89 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       await patientViewPage.click_first_invoice_tab_xIcon();
     });
 
-  await test.step('Verify Professional Service invoice using check payment', async () => {
-    await patientViewPage.click_invoice_button();// will remove this line after fixing the issue with invoice tab
-    await invoicePage.clickAddProfessionalService();
-    await invoicePage.setProductCodeAndProcedureByIndex(serviceProduct, serviceProcedure, '1');
-    await invoicePage.clickPost();
-    await page.waitForTimeout(15000);// Wait for the invoice to be posted. We need to ping the batch job to update the invoice account balance in able to mitigate this hard wait
-    await page.reload();
-    await page.waitForResponse(resp =>
-      resp.url().includes('balances?includeInvoiceCredits=true') && resp.status() === 200
-    );
+    await test.step('Verify Professional Service invoice using check payment', async () => {
+      await patientViewPage.click_invoice_button();// will remove this line after fixing the issue with invoice tab
+      await invoicePage.clickAddProfessionalService();
+      await invoicePage.setProductCodeAndProcedureByIndex(serviceProduct, serviceProcedure, '1');
+      await invoicePage.clickPost();
+      await page.waitForTimeout(15000);// Wait for the invoice to be posted. We need to ping the batch job to update the invoice account balance in able to mitigate this hard wait
+      await page.reload();
+      await page.waitForResponse(resp =>
+        resp.url().includes('balances?includeInvoiceCredits=true') && resp.status() === 200
+      );
 
-    await invoicePage.clickPayment();
-    await invoicePaymentModalPage.input_amount_textBox(serviceProductPrice);
-    await invoicePaymentModalPage.select_paymentMethod_dropDown('Check');
-    await invoicePaymentModalPage.input_checkNumber_textBox('123456');
-    await invoicePaymentModalPage.click_postPayment_button();
-    await invoicePaymentModalPage.click_close_button();
-    await invoicePaymentModalPage.click_noConfirmation_recall_button();
-    // Assert balances in Patient Info Panel after payment
-    expect(await invoicePage.getPatientResponsibilityAmount()).toBe(serviceProductPrice);// sync issue here
-    expect(await invoicePage.getPatientPaymentsAmount()).toBe(serviceProductPrice);
-    expect(await invoicePage.getTotalPatientBalanceAmount()).toBe(0.00);
-    // Assert total balances in invoice table
-    expect(await invoicePage.getTotalPaidAmount()).toBe(serviceProductPrice);
-    expect(await invoicePage.getTotalBalance()).toBe(0.00);
-    await patientViewPage.click_first_invoice_tab_xIcon();
-  });
+      await invoicePage.clickPayment();
+      await invoicePaymentModalPage.input_amount_textBox(serviceProductPrice);
+      await invoicePaymentModalPage.select_paymentMethod_dropDown('Check');
+      await invoicePaymentModalPage.input_checkNumber_textBox('123456');
+      await invoicePaymentModalPage.click_postPayment_button();
+      await invoicePaymentModalPage.click_close_button();
+      await invoicePaymentModalPage.click_noConfirmation_recall_button();
+      // Assert balances in Patient Info Panel after payment
+      expect(await invoicePage.getPatientResponsibilityAmount()).toBe(serviceProductPrice);// sync issue here
+      expect(await invoicePage.getPatientPaymentsAmount()).toBe(serviceProductPrice);
+      expect(await invoicePage.getTotalPatientBalanceAmount()).toBe(0.00);
+      // Assert total balances in invoice table
+      expect(await invoicePage.getTotalPaidAmount()).toBe(serviceProductPrice);
+      expect(await invoicePage.getTotalBalance()).toBe(0.00);
+      await patientViewPage.click_first_invoice_tab_xIcon();
+    });
 
-  test.step('Verify Professional Service invoice using other payment', async () => {
-    await patientViewPage.click_invoice_button();// will remove this line after fixing the issue with invoice tab
-    await invoicePage.clickAddProfessionalService();
-    await invoicePage.setProductCodeAndProcedureByIndex(serviceProduct, serviceProcedure, '1');
-    await invoicePage.clickPost();
-    await page.waitForTimeout(15000);// Wait for the invoice to be posted. We need to ping the batch job to update the invoice account balance in able to mitigate this hard wait
-    await page.reload();
-    await page.waitForResponse(resp =>
-      resp.url().includes('balances?includeInvoiceCredits=true') && resp.status() === 200
-    );
-    await invoicePage.clickPayment();
-    await invoicePaymentModalPage.input_amount_textBox(serviceProductPrice);
-    await invoicePaymentModalPage.select_paymentMethod_dropDown('Other');
-    await invoicePaymentModalPage.select_otherPayment_dropDown('Care Credit');
-    await invoicePaymentModalPage.click_postPayment_button();
-    await invoicePaymentModalPage.click_close_button();
-    await invoicePaymentModalPage.click_noConfirmation_recall_button();
-    // Assert balances in Patient Info Panel after payment
-    expect(await invoicePage.getPatientResponsibilityAmount()).toBe(serviceProductPrice);
-    expect(await invoicePage.getPatientPaymentsAmount()).toBe(serviceProductPrice);
-    expect(await invoicePage.getTotalPatientBalanceAmount()).toBe(0.00);
-    // Assert total balances in invoice table
-    expect(await invoicePage.getTotalPaidAmount()).toBe(serviceProductPrice);
-    expect(await invoicePage.getTotalBalance()).toBe(0.00);
-    await patientViewPage.click_first_invoice_tab_xIcon();
-  });
+    await test.step('Verify Professional Service invoice using other payment', async () => {
+      await patientViewPage.click_invoice_button();// will remove this line after fixing the issue with invoice tab
+      await invoicePage.clickAddProfessionalService();
+      await invoicePage.setProductCodeAndProcedureByIndex(serviceProduct, serviceProcedure, '1');
+      await invoicePage.clickPost();
+      await page.waitForTimeout(15000);// Wait for the invoice to be posted. We need to ping the batch job to update the invoice account balance in able to mitigate this hard wait
+      await page.reload();
+      await page.waitForResponse(resp =>
+        resp.url().includes('balances?includeInvoiceCredits=true') && resp.status() === 200
+      );
+      await invoicePage.clickPayment();
+      await invoicePaymentModalPage.input_amount_textBox(serviceProductPrice);
+      await invoicePaymentModalPage.select_paymentMethod_dropDown('Other');
+      await invoicePaymentModalPage.select_otherPayment_dropDown('Care Credit');
+      await invoicePaymentModalPage.click_postPayment_button();
+      await invoicePaymentModalPage.click_close_button();
+      await invoicePaymentModalPage.click_noConfirmation_recall_button();
+      // Assert balances in Patient Info Panel after payment
+      expect(await invoicePage.getPatientResponsibilityAmount()).toBe(serviceProductPrice);
+      expect(await invoicePage.getPatientPaymentsAmount()).toBe(serviceProductPrice);
+      expect(await invoicePage.getTotalPatientBalanceAmount()).toBe(0.00);
+      // Assert total balances in invoice table
+      expect(await invoicePage.getTotalPaidAmount()).toBe(serviceProductPrice);
+      expect(await invoicePage.getTotalBalance()).toBe(0.00);
+      await patientViewPage.click_first_invoice_tab_xIcon();
+    });
 
-  await test.step('Verify Professional Service invoice using unapplied payment', async () => {
-    const previousPrePaymentBalanceFromUnAppliedPayment = await patientViewPage.get_amount_from_unapplied_payment();
-    await patientViewPage.click_invoice_button();
-    await invoicePage.clickAddProfessionalService();
-    await invoicePage.setProductCodeAndProcedureByIndex(serviceProduct, serviceProcedure, '1');
-    await invoicePage.clickPost();
-    await page.waitForTimeout(15000);// Wait for the invoice to be posted. We need to ping the batch job to update the invoice account balance in able to mitigate this hard wait
-    await page.reload();
-    await page.waitForResponse(resp =>
-      resp.url().includes('balances?includeInvoiceCredits=true') && resp.status() === 200
-    );
+    await test.step('Verify Professional Service invoice using unapplied payment', async () => {
+      const previousPrePaymentBalanceFromUnAppliedPayment = await patientViewPage.get_amount_from_unapplied_payment();
+      await patientViewPage.click_invoice_button();
+      await invoicePage.clickAddProfessionalService();
+      await invoicePage.setProductCodeAndProcedureByIndex(serviceProduct, serviceProcedure, '1');
+      await invoicePage.clickPost();
+      await page.waitForTimeout(15000);// Wait for the invoice to be posted. We need to ping the batch job to update the invoice account balance in able to mitigate this hard wait
+      await page.reload();
+      await page.waitForResponse(resp =>
+        resp.url().includes('balances?includeInvoiceCredits=true') && resp.status() === 200
+      );
 
-    await invoicePage.clickPayment();
-    await invoicePaymentModalPage.input_amount_textBox(serviceProductPrice);
-    await invoicePaymentModalPage.select_paymentMethod_dropDown('CreditMemo');
-    await invoicePaymentModalPage.click_postPayment_button();
-    await invoicePaymentModalPage.click_close_button();
-    await invoicePaymentModalPage.click_noConfirmation_recall_button();
-    // Assert balances in Patient Info Panel after payment
-    expect(await invoicePage.getPatientResponsibilityAmount()).toBe(serviceProductPrice);
-    expect(await invoicePage.getPatientPaymentsAmount()).toBe(serviceProductPrice);
-    expect(await invoicePage.getTotalPatientBalanceAmount()).toBe(0.00);
-    // Assert total balances in invoice table
-    expect(await invoicePage.getTotalPaidAmount()).toBe(serviceProductPrice);
-    expect(await invoicePage.getTotalBalance()).toBe(0.00);
-    await patientViewPage.click_first_invoice_tab_xIcon();
-    const latestPrePaymentBalance = await patientViewPage.get_amount_from_unapplied_payment();
-    expect(latestPrePaymentBalance).toBe(previousPrePaymentBalanceFromUnAppliedPayment - serviceProductPrice);
+      await invoicePage.clickPayment();
+      await invoicePaymentModalPage.input_amount_textBox(serviceProductPrice);
+      await invoicePaymentModalPage.select_paymentMethod_dropDown('CreditMemo');
+      await invoicePaymentModalPage.click_postPayment_button();
+      await invoicePaymentModalPage.click_close_button();
+      await invoicePaymentModalPage.click_noConfirmation_recall_button();
+      // Assert balances in Patient Info Panel after payment
+      expect(await invoicePage.getPatientResponsibilityAmount()).toBe(serviceProductPrice);
+      expect(await invoicePage.getPatientPaymentsAmount()).toBe(serviceProductPrice);
+      expect(await invoicePage.getTotalPatientBalanceAmount()).toBe(0.00);
+      // Assert total balances in invoice table
+      expect(await invoicePage.getTotalPaidAmount()).toBe(serviceProductPrice);
+      expect(await invoicePage.getTotalBalance()).toBe(0.00);
+      await patientViewPage.click_first_invoice_tab_xIcon();
+      const latestPrePaymentBalance = await patientViewPage.get_amount_from_unapplied_payment();
+      expect(latestPrePaymentBalance).toBe(previousPrePaymentBalanceFromUnAppliedPayment - serviceProductPrice);
     });
   });
 });

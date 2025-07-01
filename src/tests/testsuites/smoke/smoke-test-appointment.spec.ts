@@ -10,7 +10,8 @@ test.describe('Verify user is able to schedule an appointment for a new patient'
       patientSearchPage,
       appointmentModalPage,
       patientUiHelper,
-      randomDataGenerator
+      randomDataGenerator,
+      jsonReader
     }) => {
     const patientFirstName = await randomDataGenerator.generateRandomFirstName();
     const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
