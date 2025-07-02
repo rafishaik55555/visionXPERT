@@ -43,7 +43,7 @@ test.describe('Invoice > Split Code - Professional Service - Invoice > Adjustmen
     });
 
     await test.step('Create invoice', async () => {
-      
+
     });
 
   });
