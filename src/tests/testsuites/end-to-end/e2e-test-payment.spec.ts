@@ -1,7 +1,7 @@
 import { test, expect } from 'src/hooks/BaseTest';
 import { APPCONFIG } from 'environments/env-pp1';
 
-test.describe('Verify that a queue of all types of payments methods can be proceeded and posted', { tag: '@smoke' }, () => {
+test.describe('Verify that a queue of all types of payments methods can be proceeded and posted', { tag: '@e2e' }, () => {
   test('[T46536]', async (
     {
       loginPage,
@@ -42,7 +42,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       await patientUiHelper.createPatient(patientFirstName, patientLastName, patientDob);
     });
 
-    await test.step('Verify pre-payment deposit', async () => {
+    await test.step('Validate pre-payment deposit', async () => {
       const previousPrePaymentBalance = await patientViewPage.get_amount_from_unapplied_payment();
       await patientViewPage.click_prePayment_button();
       await prePaymentModalPage.input_amount_textBox(prePaymentAmountDeposit);
@@ -55,7 +55,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       expect(newPrePaymentBalance).toBe(previousPrePaymentBalance + prePaymentAmountDeposit);
     });
 
-    await test.step('Verify misc invoice posting', async () => {
+    await test.step('Validate misc invoice posting', async () => {
       await patientViewPage.click_invoice_button();
       const invoicePreviousAaccountBalance = await invoicePage.getAccountBalance();
       await invoicePage.clickAddMiscButton();
@@ -71,7 +71,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       expect(accountBalanceAfterPost).toBe(invoicePreviousAaccountBalance + productPrice);
     });
 
-    await test.step('Verify payment of misc invoice', async () => {
+    await test.step('Validate payment of misc invoice', async () => {
       /* Verify payment of misc invoice */
       await invoicePage.clickPayment();
       await invoicePaymentModalPage.input_amount_textBox(productPrice);
@@ -96,7 +96,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       expect(totalPaidAmount).toBe(productPrice);
     });
 
-    await test.step('Verify patient\'s account balance after return and refund of payment', async () => {
+    await test.step('Validate patient\'s account balance after return and refund of payment', async () => {
       /* Verify patient's account balance after return and refund of payment */
       await invoicePage.clickAddReturnButton();
       await invoiceReturnModalPage.clickItemCheckBox(product);
@@ -117,7 +117,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       await patientViewPage.click_first_invoice_tab_xIcon();
     });
 
-    await test.step('Verify Professional Service invoice using by posting', async () => {
+    await test.step('Validate Professional Service invoice using by posting', async () => {
       await patientViewPage.click_invoice_button();// will remove this line after fixing the issue with invoice tab
       const accountBalanceBeforePosting = await invoicePage.getAccountBalance();
       await invoicePage.clickAddProfessionalService();
@@ -146,7 +146,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       expect(totalBalanceAfterPosting).toBe(serviceProductPrice);
     });
 
-    await test.step('Verify Professional Service invoice using cash payment', async () => {
+    await test.step('Validate Professional Service invoice using cash payment', async () => {
       await invoicePage.clickPayment();
       await invoicePaymentModalPage.input_amount_textBox(serviceProductPrice);
       await invoicePaymentModalPage.select_paymentMethod_dropDown('Cash');
@@ -163,7 +163,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       await patientViewPage.click_first_invoice_tab_xIcon();
     });
 
-    await test.step('Verify Professional Service invoice using credit card payment', async () => {
+    await test.step('Validate Professional Service invoice using credit card payment', async () => {
       await patientViewPage.click_invoice_button();
       await invoicePage.clickAddProfessionalService();
       await invoicePage.setProductCodeAndProcedureByIndex(serviceProduct, serviceProcedure, '1');
@@ -191,7 +191,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       await patientViewPage.click_first_invoice_tab_xIcon();
     });
 
-    await test.step('Verify Professional Service invoice using debit card payment', async () => {
+    await test.step('Validate Professional Service invoice using debit card payment', async () => {
       await patientViewPage.click_invoice_button();// will remove this line after fixing the issue with invoice tab
       await invoicePage.clickAddProfessionalService();
       await invoicePage.setProductCodeAndProcedureByIndex(serviceProduct, serviceProcedure, '1');
@@ -219,7 +219,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       await patientViewPage.click_first_invoice_tab_xIcon();
     });
 
-    await test.step('Verify Professional Service invoice using check payment', async () => {
+    await test.step('Validate Professional Service invoice using check payment', async () => {
       await patientViewPage.click_invoice_button();// will remove this line after fixing the issue with invoice tab
       await invoicePage.clickAddProfessionalService();
       await invoicePage.setProductCodeAndProcedureByIndex(serviceProduct, serviceProcedure, '1');
@@ -247,7 +247,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       await patientViewPage.click_first_invoice_tab_xIcon();
     });
 
-    await test.step('Verify Professional Service invoice using other payment', async () => {
+    await test.step('Validate Professional Service invoice using other payment', async () => {
       await patientViewPage.click_invoice_button();// will remove this line after fixing the issue with invoice tab
       await invoicePage.clickAddProfessionalService();
       await invoicePage.setProductCodeAndProcedureByIndex(serviceProduct, serviceProcedure, '1');
@@ -274,7 +274,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       await patientViewPage.click_first_invoice_tab_xIcon();
     });
 
-    await test.step('Verify Professional Service invoice using unapplied payment', async () => {
+    await test.step('Validate Professional Service invoice using unapplied payment', async () => {
       const previousPrePaymentBalanceFromUnAppliedPayment = await patientViewPage.get_amount_from_unapplied_payment();
       await patientViewPage.click_invoice_button();
       await invoicePage.clickAddProfessionalService();
