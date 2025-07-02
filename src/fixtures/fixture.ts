@@ -1,6 +1,6 @@
 import { test as base, mergeTests } from '@playwright/test';
 import { PageType } from 'src/fixtures/types/PageType';
-import { HelperType, TestDataType } from '@fixtures/types/HelperType';
+import { HelperType } from '@fixtures/types/HelperType';
 import { Mailinator } from '@utilities/email-utils/Mailinator';
 // pom
 import { LoginPage } from '@pages/login/LoginPage';
@@ -151,7 +151,7 @@ const pageFixtures = base.extend<PageType>({
 });
 
 // fixtures for test data
-export const helperFixtures = base.extend<HelperType>({
+export const testDataFixtures = base.extend<HelperType>({
   patientApiHelper: async ({ request }, use) => {
     await use(new PatientApiHelper(request));
   },
@@ -166,7 +166,7 @@ export const helperFixtures = base.extend<HelperType>({
   patientUiHelper: async ({ page }, use) => {
     const patientUiHelper = new PatientUiHelper(page);
     await use(patientUiHelper);
-  },
+  }
 });
 
 export const configFixtures = base.extend<HelperType>({
@@ -176,10 +176,10 @@ export const configFixtures = base.extend<HelperType>({
     await use({ jsonPath });
   },
 
-  jsonReader: async ({config}, use) => {
+  jsonReader: async ({ config }, use) => {
     const jsonReader = new JsonReader(`${config.jsonPath}`);
     await use(jsonReader);
   }
 });
 
-export const test = mergeTests(pageFixtures, helperFixtures, configFixtures);
+export const test = mergeTests(pageFixtures, testDataFixtures, configFixtures);

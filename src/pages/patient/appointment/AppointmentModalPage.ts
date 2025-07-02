@@ -86,7 +86,7 @@ export class AppointmentModalPage {
 
   async click_scheduleMethod_dropDown_contains(scheduleMethod: string): Promise<void> {
     const element = this.page.locator(`//ul[@aria-labelledby="scheduling-method"]/li/span[text()="${scheduleMethod}"]`);
-    await element.click({ force: true });
+    await element.click();
   }
 
   async click_appointmentTime_button(): Promise<void> {

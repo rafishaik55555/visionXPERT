@@ -4,7 +4,6 @@ import { PatientApiHelper } from 'src/helpers/api/PatientApiHelper';
 import { PatientUiHelper } from 'src/tests/shared-steps/PatientUiHelper';
 import { JsonReader } from '@utilities/reader-utils/JsonReader';
 
-
 export interface TestDataType {
   randomDataGenerator: RandomDataGenerator;
   patientApiHelper: PatientApiHelper;
