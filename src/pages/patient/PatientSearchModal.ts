@@ -16,14 +16,14 @@ export class PatientSearchModal {
   constructor(page: Page) {
     this.page = page;
 
-    this.modalTitle = page.locator('text=Search a patient');
-    this.firstNameInput = page.locator('input#firstname');
-    this.lastNameInput = page.locator('input#lastname');
+    this.modalTitle = page.locator('//h3[text()="Search"]');
+    this.firstNameInput = page.locator('input[name="firstname"]');
+    this.lastNameInput = page.locator('input[name="lastname"]');
     this.dateOfBirthInput = page.locator('input[placeholder=\'MM/DD/YYYY\']');
     this.datePickerButton = page.locator('input[placeholder=\'MM/DD/YYYY\'] ~ div button[aria-label=\'Choose date\']');
-    this.searchButton = page.locator('button:has-text(\'Search\')');
-    this.cancelButton = page.locator('button:has-text(\'Cancel\')');
-    this.nextButton = page.locator('button:has-text(\'Next\')');
+    this.searchButton = page.locator('//button[@icon="SearchIcon"]');
+    this.cancelButton = page.locator('//button[text()="Cancel"]');
+    this.nextButton = page.locator('//button[text()="Next"]');
   }
 
   async verifyModalIsVisible() {

@@ -1,26 +1,61 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class LeftPanelPage {
-  private readonly patientButton: Locator;
+  private readonly homeButton: Locator;
+  private readonly patientsButton: Locator;
+  private readonly schedulerButton: Locator;
+  private readonly ehrButton: Locator;
+  private readonly productsButton: Locator;
+  private readonly claimsButton: Locator;
   private readonly recallButton: Locator;
-  private readonly reportButton: Locator;
+  private readonly reportsButton: Locator;
   private readonly bookingButton: Locator;
   private readonly settingsButton: Locator;
   private readonly logoutButton: Locator;
 
   constructor(private page: Page) {
-    this.patientButton = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Patient")]');
-    this.recallButton = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Recall")]');
-    this.reportButton = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Reports")]');
+    this.homeButton = page.locator('//span[text()="Home"]');
+    this.patientsButton = page.locator('//span[text()="Patients"]');
+    this.schedulerButton = page.locator('//span[text()="Scheduler"]');
+    this.ehrButton = page.locator('//span[text()="EHR"]');
+    this.productsButton = page.locator('//span[text()="Products"]');
+    this.claimsButton = page.locator('//span[text()="Claims"]');
+    this.recallButton = page.locator('//span[text()="Recall"]');
+    this.reportsButton = page.locator('//span[text()="Reports"]');
     this.bookingButton = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Booking")]');
-    this.settingsButton = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Settings")]');
-    this.logoutButton = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Log Out")]');
+    this.settingsButton = page.locator('//span[text()="Settings"]');
+    this.logoutButton = page.locator('//span[text()="Log Out"]');
+  }
+
+  async click_home_button(): Promise<void> {
+    const element = this.homeButton;
+    await element.click();
   }
 
   async click_patient_button(): Promise<void> {
     // const patientSearchPage = new PatientSearchPage(this.page);
-    const element = this.patientButton;
+    const element = this.patientsButton;
 
+    await element.click();
+  }
+
+  async click_scheduler_button(): Promise<void> {
+    const element = this.schedulerButton;
+    await element.click();
+  }
+
+  async click_ehr_button(): Promise<void> {
+    const element = this.ehrButton;
+    await element.click();
+  }
+
+  async click_products_button(): Promise<void> {
+    const element = this.productsButton;
+    await element.click();
+  }
+
+  async click_claims_button(): Promise<void> {
+    const element = this.claimsButton;
     await element.click();
   }
 
@@ -30,7 +65,7 @@ export class LeftPanelPage {
   }
 
   async click_report_button(): Promise<void> {
-    const element = this.reportButton;
+    const element = this.reportsButton;
     await element.click();
   }
 

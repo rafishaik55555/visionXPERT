@@ -1,7 +1,7 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class PatientModalPage {
-  private readonly page: Page;
+  protected readonly page: Page;
   private readonly firstnameTextBox: Locator;
   private readonly lastnameTextBox: Locator;
   private readonly dobTextBox: Locator;
@@ -102,7 +102,7 @@ export class PatientModalPage {
 
   async select_sex_dropDown(sex: string): Promise<void> {
     const sexFieldElem = this.sexField;
-    const sexDropDownElem = this.page.locator(`//div[@id="menu-"]//li/em[text()="${sex}"]`);
+    const sexDropDownElem = this.page.locator(`//li[text()="${sex}"][1]`);
     await sexFieldElem.click();
     await sexDropDownElem.waitFor({ state: 'visible' });
     await sexDropDownElem.click();
