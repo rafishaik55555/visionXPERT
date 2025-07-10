@@ -5,6 +5,7 @@ export class SettingsPage {
   private readonly organizationTab: Locator;
   private readonly locationTab: Locator;
   private readonly userManagementTab: Locator;
+  private readonly orderingMenu: Locator;
 
   // create and edit page object
   constructor(page: Page) {
@@ -12,6 +13,7 @@ export class SettingsPage {
     this.organizationTab = page.locator('//button/span[text()="Organization"]');
     this.locationTab = page.locator('//button/span[text()="Location"]');
     this.userManagementTab = page.locator('//button/span[text()="User Management"]');
+    this.orderingMenu = page.locator('//heading4[text()="Ordering"]');
   }
 
   async click_setup_menu(): Promise<void> {
@@ -31,6 +33,11 @@ export class SettingsPage {
 
   async click_userManagement_tab(): Promise<void> {
     const element = this.userManagementTab;
+    await element.click();
+  }
+
+  async click_ordering_menu(): Promise<void> {
+    const element = this.orderingMenu;
     await element.click();
   }
 }

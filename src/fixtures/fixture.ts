@@ -35,6 +35,9 @@ import { InvoicePaymentModalPage } from '@pages/patient/invoice/payment/InvoiceP
 import { InvoiceReturnModalPage } from '@pages/patient/invoice/return-and-refund/InvoiceReturnModalPage';
 import { PatientUiHelper } from 'src/tests/shared-steps/PatientUiHelper';
 import { JsonReader } from 'src/utilities/reader-utils/JsonReader';
+import { SetupTabPage } from '@pages/settings/ordering-tab/SetupTabPage';
+import { CatalogsTabPage } from '@pages/settings/ordering-tab/CatalogsTabPage';
+import { ImportSpectacleLensesPage } from '@pages/settings/ordering-tab/ImportSpectacleLensesPage';
 
 const pageFixtures = base.extend<PageType>({
 
@@ -147,7 +150,19 @@ const pageFixtures = base.extend<PageType>({
 
   invoiceReturnModalPage: async ({ page }, use) => {
     await use(new InvoiceReturnModalPage(page));
-  }
+  },
+
+  setupTabPage: async ({ page }, use) => {
+    await use(new SetupTabPage(page));
+  },
+
+  catalogsTabPage: async ({ page }, use) => {
+    await use(new CatalogsTabPage(page));
+  },
+
+  importSpectacleLensesPage: async ({ page }, use) => {
+    await use(new ImportSpectacleLensesPage(page));
+  },
 });
 
 // fixtures for test data

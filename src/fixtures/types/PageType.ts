@@ -26,6 +26,10 @@ import { PrePaymentModalPage } from '@pages/patient/pre-payment/PrePaymentModalP
 import { InvoicePage } from '@pages/patient/invoice/InvoicePage';
 import { InvoicePaymentModalPage } from '@pages/patient/invoice/payment/InvoicePaymentModalPage';
 import { InvoiceReturnModalPage } from '@pages/patient/invoice/return-and-refund/InvoiceReturnModalPage';
+import { SetupTabPage } from '@pages/settings/ordering-tab/SetupTabPage';
+import { CatalogsTabPage } from '@pages/settings/ordering-tab/CatalogsTabPage';
+import { ImportSpectacleLensesPage } from '@pages/settings/ordering-tab/ImportSpectacleLensesPage';
+
 
 export interface PageFixtures {
   // patient POM
@@ -79,6 +83,12 @@ export interface PageFixtures {
   // settings > setup
   organizationSearchPage: OrganizationSearchPage;
   userManagementSearchPage: UserManagementSearchPage;
+  // settings > ordering
+  setupTabPage: SetupTabPage;
+  catalogsTabPage: CatalogsTabPage;
+  importSpectacleLensesPage: ImportSpectacleLensesPage; // Assuming this is the page for importing spectacle lenses
+
+
   // settings > setup > user management
   createNewUserAndStaffPage: CeateNewUserAndStaffPage;
 

@@ -11,7 +11,7 @@ export class DashBoardPage {
   public readonly dashBoardLazyLoad: Locator;
 
   constructor(private page: Page) {
-    this.createNewButton = page.locator('//span[text()="Create a new"]');
+    this.createNewButton = page.locator('//button[text()="Create a new"]');
     this.createNewTaskButton = page.locator('//li[@role="menuitem"]/span[text()="Task"]');
     this.createNewMessageButton = page.locator('//li[@role="menuitem"]/span[text()="Message"]');
     this.createNewOrderButton = page.locator('//li[@role="menuitem"]/span[text()="Order"]');
