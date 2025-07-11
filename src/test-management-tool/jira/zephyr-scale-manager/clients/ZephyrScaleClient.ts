@@ -1,0 +1,38 @@
+// clients/ZephyrScaleClient.ts
+import axios, { AxiosInstance } from 'axios';
+
+export class ZephyrScaleClient {
+  private apiClient: AxiosInstance;
+
+  constructor(url: string, apiToken: string) {
+    this.apiClient = axios.create({
+      baseURL: `${url}`,
+      headers: {
+        'Authorization': `Bearer ${apiToken}`,
+        'Content-Type': 'application/json'
+      }
+    });
+
+    // Add request interceptor to log the final URL with query parameters
+    // this.apiClient.interceptors.request.use((config) => {
+    //     const queryParams = config.params ? `?${new URLSearchParams(config.params).toString()}` : '';
+    //     const finalUrl = `${config.baseURL}${config.url}${queryParams}`;
+    //     console.log("Final URL:", finalUrl);
+    //     return config;
+    // });
+  }
+
+  async get<T>(path: string, params?: Record<string, any>): Promise<T> {
+    const response = await this.apiClient.get(path, { params });
+    return await response.data;
+  }
+
+  async post<T>(path: string, bodyData: string, params?: Record<string, any>): Promise<T> {
+    const response = await this.apiClient.post(path, bodyData, { params });
+    return response.data;
+  }
+
+  async delete(url: string): Promise<void> {
+    await this.apiClient.delete(url);
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/xml-reports/
+#/resources/temp/
+*allure-results
+*allure-report
+trace.zip
+# Environments
+.env*
+# Ignore specific report files
+chartreport.html
+report.html

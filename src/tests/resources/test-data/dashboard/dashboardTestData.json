@@ -1,0 +1,20 @@
+{
+  "Dashboard": {
+    "widgets": {
+      "TodaysTaskWidget": "TASKS",
+      "MessagesWidget": "MESSAGES",
+      "DailyAppointmentsWidget": "DAILY_APPOINTMENTS",
+      "NextExamWidget": "NEXT_EXAMS",
+      "PatientTypeWidget": "PATIENT_TYPE",
+      "ConductedExamsWidget": "CONDUCTED_EXAMS",
+      "AppointmentsWidget": "APPOINTMENTS",
+      "OngoingExamWidget": "ONGOING_EXAMS",
+      "TotalExamWidget": "TOTAL_EXAMS",
+      "ExamAverageTimeWidget": "EXAMS_AVG_TIME",
+      "TotalExamAveTimeWidget": "TOTAL_EXAM_AVG_TIME",
+      "PreTestAverageTimeWidget": "PRE_TEST_AVG_TIME_EXAMS",
+      "WeeklyAppointMentWidget": "WEEKLY_APPOINTMENTS",
+      "PatientPresenceWidget": "PATIENT_PRESENCE"
+    }
+  }
+}
