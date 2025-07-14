@@ -63,7 +63,7 @@ export class AppointmentModalPage {
   }
 
   async click_appointmentType_dropDown_contains(appointmentType: string): Promise<void> {
-    const element = this.page.locator(`//ul[@aria-labelledby="appointment-type"]/li/span[text()="${appointmentType}"]`);
+    const element = this.page.locator(`//span[contains(text(), "${appointmentType}")]`);
     await element.click();
   }
 
@@ -78,7 +78,7 @@ export class AppointmentModalPage {
     ]);
 
     if (!response) {
-      throw new Error('No avialble times slot for this doctor');
+      throw new Error('No available times slot for this doctor');
     }
     await this.timeslotLazyLoad.waitFor({ state: 'attached' });
     await this.timeslotLazyLoad.waitFor({ state: 'detached' });
