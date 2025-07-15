@@ -33,7 +33,7 @@ test.describe('Verify user is able to schedule an appointment for a new patient'
 
     await test.step('Schedule an appointment for the patient', async () => {
       await appointmentModalPage.click_appointmentType_cmb();
-      await appointmentModalPage.click_appointmentType_dropDown_contains('Comprehensive Test');
+      await appointmentModalPage.click_appointmentType_dropDown_contains('Automation Appointment Type');
       await appointmentModalPage.click_doctor_cmb();
       await appointmentModalPage.click_doctor_dropDown_contains('Any Doctor');
       await appointmentModalPage.click_scheduleMethod_cmb();
