@@ -15,6 +15,7 @@ test.describe('Invoice > Split Code - Professional Service - Invoice > Adjustmen
       patientUiHelper,
       randomDataGenerator,
       headerPage,
+      jsonReader,
       page
     }) => {
     const patientFirstName = await randomDataGenerator.generateRandomFirstName();
@@ -42,9 +43,19 @@ test.describe('Invoice > Split Code - Professional Service - Invoice > Adjustmen
       await patientUiHelper.createPatient(patientFirstName, patientLastName, patientDob);
     });
 
-    await test.step('Create invoice', async () => {
-
+    await test.step('Create new invoice', async () => {
+      await patientViewPage.click_invoice_button();
+      await page.waitForTimeout(2000);
+      // Add Professional Fee
+      await invoicePage.clickAddProfessionalService();
+      await invoicePage.setProductCodeAndProcedureByIndex(product, serviceProcedure, '1');
+      // Add discount
+      await invoicePage.addDiscount();
+      await test.step('Verify patient balance calculation', async () => {
+      // Verify patient balance calculation
+        const isBalanceCorrect = await invoicePage.verifyPatientBalance();
+        expect(isBalanceCorrect).toBeTruthy();
+      });
     });
-
   });
 });

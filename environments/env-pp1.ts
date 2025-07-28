@@ -72,7 +72,7 @@ export const APPCONFIG = {
           Products: {
             invoiceProduct: {
               MiscleanousProduct: {
-                ProductName: 'Automation Test Product',
+                ProductName: '92004 Ophthalmological services: medical examination and',
                 ProductPrice: 30.00
               },
               ServiceProduct: {
