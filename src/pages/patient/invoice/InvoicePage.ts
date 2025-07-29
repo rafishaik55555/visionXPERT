@@ -316,7 +316,7 @@ export class InvoicePage {
     await amountInput.waitFor({ state: 'visible', timeout: 5000 });
     await amountInput.click();
     await amountInput.fill(String(discountAmount));
-    await this.page.locator('//button[contains(@class, "MuiButton-root") and text()="Save"][2]').click();
+    await this.page.locator('(//button[normalize-space(text())="Save"])[1]').click();
     // Return the discount amount as a number
     return Number(discountAmount);
   }
