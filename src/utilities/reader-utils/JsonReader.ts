@@ -1,6 +1,7 @@
 import { Logger } from 'src/utilities/logger-utils/Logger';
 import * as fs from 'fs';
 import * as path from 'path';
+import { fileURLToPath } from 'url';
 
 export class JsonReader {
   private filePath: string;
@@ -8,9 +9,8 @@ export class JsonReader {
   private logger = new Logger();
 
   constructor(filePath: string) {
-    // Resolve the path relative to the project root
-    // Adjust the path resolution based on where the file is located
-    this.filePath = path.resolve(__dirname, '..', '..', '..', 'tests', 'resources', 'uiMap', filePath);
+    // Use path.resolve with current working directory instead of __dirname
+    this.filePath = path.resolve(process.cwd(), 'tests', 'resources', 'uiMap', filePath);
     this.logger.info(`'Reading JSON from:', ${this.filePath}`);
     this.readJsonFile();
   }

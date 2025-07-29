@@ -27,7 +27,7 @@ export const APPCONFIG = {
             OrganizationId: '200759',
             Location: 'VisionX Automation Location 1',
             Username: 'visionxAutoManager@mailinator.com',
-            Password: '5fqbvd*X4#',
+            Password: '5fqbvd*X5#',
             FirstName: 'Manager',
             LastName: 'Automation'
           },
@@ -72,7 +72,7 @@ export const APPCONFIG = {
           Products: {
             invoiceProduct: {
               MiscleanousProduct: {
-                ProductName: 'Automation Test Product',
+                ProductName: '92004 Ophthalmological services: medical examination and',
                 ProductPrice: 30.00
               },
               ServiceProduct: {

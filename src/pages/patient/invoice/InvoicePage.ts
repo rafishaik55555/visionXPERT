@@ -1,7 +1,9 @@
 import { Locator, Page } from '@playwright/test';
-
 export class InvoicePage {
-  constructor(private page: Page) {
+  private testdata: any;
+
+  constructor(private page: Page, testdata?: any) {
+    this.testdata = testdata ?? {};
     // ===== Invoice Header =====
     this.invoiceHeader = this.page.locator('//heading4[contains(text(), "Invoice")]');
     this.invoiceNumber = this.page.locator('//heading4[contains(text(), "Invoice")]/text()[2]');
@@ -24,8 +26,8 @@ export class InvoicePage {
     this.loadingTextElem = this.page.locator('//span[normalize-space(.)="Loading..."]/ancestor::div[1]/following-sibling::div//span');
 
     // ===== Add Items Buttons =====
-    this.addRxOrderButton = this.page.locator('button:has-text("Rx Order")');
-    this.addProfessionalServiceButton = this.page.locator('button:has-text("Professional Service")');
+    this.addRxOrderButton = this.page.locator('//button[normalize-space(.)="Rx Order"]');
+    this.addProfessionalServiceButton = this.page.locator('//button[normalize-space(.)="Professional Service"]');
     this.addMiscButton = this.page.locator('button:has-text("Misc.")');
     this.addWriteOffButton = this.page.locator('button:has-text("Write Off")');
     this.addReturnButton = this.page.locator('button:has-text("Return")');
@@ -298,5 +300,63 @@ export class InvoicePage {
     }
     // If still not found, return 0
     return 0;
+  }
+
+  async addDiscount(): Promise<number> {
+  // Click the discount button
+    const discountValue = this.page.locator('//button[normalize-space()="($0.00)"]');
+    await discountValue.click();
+    const reasonDropdownSpan = this.page.locator('//div[@role="combobox"]');
+    await reasonDropdownSpan.waitFor({ state: 'visible', timeout: 5000 });
+    await reasonDropdownSpan.click();
+    const contactLensSupply = this.getTestDataValue('contactLensSupply', 'Annual CL Supply');
+    await this.page.locator(`//span[contains(text(), "${contactLensSupply}")]`).click();
+    const discountAmount = this.getTestDataValue('discount amount', '3');
+    const amountInput = this.page.locator('//label[normalize-space(.)="Amount"]/following::input[1]');
+    await amountInput.waitFor({ state: 'visible', timeout: 5000 });
+    await amountInput.click();
+    await amountInput.fill(String(discountAmount));
+    await this.page.locator('//button[contains(@class, "MuiButton-root") and text()="Save"][2]').click();
+    // Return the discount amount as a number
+    return Number(discountAmount);
+  }
+
+  async verifyPatientBalance(): Promise<boolean> {
+    // Get the Usual/Cust Fee value from invoice test data
+    const usualCustFee = this.getNumericTestDataValue('usual/cust fee', 150);
+
+    // Get the discount value
+    const discountElement = this.page.locator('//button[contains(text(), "($")]');
+    const discountText = await discountElement.innerText() || '0';
+    const discount = parseFloat(discountText.replace(/[^\d.-]/g, ''));
+
+    // Calculate expected balance
+    const expectedBalance = usualCustFee - discount;
+
+    // Get the Patient Balance value
+    const ptBalElement = this.page.locator('//div[@col-id="patientBalance"]//span[starts-with(text(), "$")]');
+    await ptBalElement.waitFor({ state: 'visible', timeout: 10000 });
+    const ptBalText = await ptBalElement.innerText();
+    const ptBal = parseFloat(ptBalText.replace(/[^\d.-]/g, ''));
+
+    // Compare with a small tolerance for floating point errors
+    const isBalanceCorrect = Math.abs(ptBal - expectedBalance) < 0.01;
+    console.log(`Verification: Usual/Cust Fee ($${usualCustFee}) - Discount ($${discount}) = $${expectedBalance}`);
+    console.log(`Actual Patient Balance: $${ptBal}`);
+    console.log(`Balance verification: ${isBalanceCorrect ? 'PASSED' : 'FAILED'}`);
+    return isBalanceCorrect;
+  }
+
+  private getTestDataValue(key: string, defaultValue: string): string {
+    return (this.testdata && this.testdata[key]) ? this.testdata[key] : defaultValue;
+  }
+
+  private getNumericTestDataValue(key: string, defaultValue: number): number {
+    const value = this.testdata && this.testdata[key];
+    if (value === undefined || value === null || value === '') {
+      return defaultValue;
+    }
+    const num = Number(value);
+    return isNaN(num) ? defaultValue : num;
   }
 }
