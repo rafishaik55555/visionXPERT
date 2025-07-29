@@ -316,16 +316,14 @@ export class InvoicePage {
     await amountInput.waitFor({ state: 'visible', timeout: 5000 });
     await amountInput.click();
     await amountInput.fill(String(discountAmount));
-    await this.page.locator('//button[@class=\'MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeDefault MuiButton-textSizeDefault MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeDefault MuiButton-textSizeDefault MuiButton-colorPrimary default css-9neevy\']').click();
+    await this.page.locator('//button[contains(@class, "MuiButton-root") and text()="Save"][2]').click();
     // Return the discount amount as a number
     return Number(discountAmount);
   }
 
   async verifyPatientBalance(): Promise<boolean> {
-    await this.page.waitForTimeout(3000);
-
     // Get the Usual/Cust Fee value from invoice test data
-    const usualCustFee = this.getNumericTestDataValue('usual_cust_fee', 150);
+    const usualCustFee = this.getNumericTestDataValue('usual/cust fee', 150);
 
     // Get the discount value
     const discountElement = this.page.locator('//button[contains(text(), "($")]');
