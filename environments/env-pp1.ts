@@ -27,7 +27,7 @@ export const APPCONFIG = {
             OrganizationId: '200759',
             Location: 'VisionX Automation Location 1',
             Username: 'visionxAutoManager@mailinator.com',
-            Password: '5fqbvd*X4#',
+            Password: '5fqbvd*X5#',
             FirstName: 'Manager',
             LastName: 'Automation'
           },

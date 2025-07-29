@@ -308,8 +308,7 @@ export class InvoicePage {
     await discountValue.click();
     const reasonDropdownSpan = this.page.locator('//div[@role="combobox"]');
     await reasonDropdownSpan.waitFor({ state: 'visible', timeout: 5000 });
-    await reasonDropdownSpan.click(); 
-    // Use the helper method instead of inline conditional
+    await reasonDropdownSpan.click();
     const contactLensSupply = this.getTestDataValue('contactLensSupply', 'Annual CL Supply');
     await this.page.locator(`//span[contains(text(), "${contactLensSupply}")]`).click();
     const discountAmount = this.getTestDataValue('discount amount', '3');
@@ -329,7 +328,6 @@ export class InvoicePage {
     const usualCustFee = this.getNumericTestDataValue('usual_cust_fee', 150);
 
     // Get the discount value
-    // const discountAmount = this.getNumericTestDataValue('discount_amount', 3);
     const discountElement = this.page.locator('//button[contains(text(), "($")]');
     const discountText = await discountElement.innerText() || '0';
     const discount = parseFloat(discountText.replace(/[^\d.-]/g, ''));
