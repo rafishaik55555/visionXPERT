@@ -102,7 +102,7 @@ export class PatientModalPage {
 
   async select_sex_dropDown(sex: string): Promise<void> {
     const sexFieldElem = this.sexField;
-    const sexDropDownElem = this.page.locator(`//li[text()="${sex}"][1]`);
+    const sexDropDownElem = this.page.locator(`//span[text()="${sex}"]`);
     await sexFieldElem.click();
     await sexDropDownElem.waitFor({ state: 'visible' });
     await sexDropDownElem.click();
