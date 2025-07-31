@@ -8,10 +8,10 @@ dotenv.config({ path: `config/.env.${ENV}` });
 
 // Export environment-specific settings
 export const APPCONFIG = {
-  Pp1: {
+  uat: {
     VisionX: {
       App: {
-        URL: 'https://stg.visionx.solutions/',
+        URL: 'https://uat.visionx.solutions/',
         Users: {
           SuperAdmin: {
             Organization: 'VisionX',
@@ -26,8 +26,8 @@ export const APPCONFIG = {
             Organization: 'VisionX Automation',
             OrganizationId: '200759',
             Location: 'VisionX Automation Location 1',
-            Username: 'visionxAutoManager@mailinator.com',
-            Password: '5fqbvd*X#',
+            Username: 'akarumuri@mailinator.com',
+            Password: 'Welcome1!',
             FirstName: 'Manager',
             LastName: 'Automation'
           },
@@ -77,14 +77,14 @@ export const APPCONFIG = {
               },
               ServiceProduct: {
                 ProductName: '92004 Ophthalmological services: medical examination and',
-                Procedure: 'Automation, Doctor',
+                Procedure: 'Norris, Chuck',
                 ProductPrice: 150.00
               }
             }
           }
         },
         Api: {
-          URL: 'https://pp1-gmnupr-api.visionx.solutions', // 'https://pp1-gmnupr-api.luxgroup.net',//
+          URL: 'https://uat-gmnupr-api.visionx.solutions', // 'https://uat-gmnupr-api.luxgroup.net',//
           EnvironmentDetails: {
             BasicAuthUsername: 'UpriseClient',
             BasicAuthPassword: 'b8RQNiXLBdi3UOIrfT0JseNfY7PfJAwi'
