@@ -72,12 +72,12 @@ export const APPCONFIG = {
           Products: {
             invoiceProduct: {
               MiscleanousProduct: {
-                ProductName: '92004 Ophthalmological services: medical examination and',
+                ProductName: '92015 Determination of refractive state',
                 ProductPrice: 30.00
               },
               ServiceProduct: {
-                ProductName: '92004 Ophthalmological services: medical examination and',
-                Procedure: 'Automation, Doctor',
+                ProductName: '92015 Determination of refractive state',
+                Procedure: 'Tomorrow, Doctor',
                 ProductPrice: 150.00
               }
             }
