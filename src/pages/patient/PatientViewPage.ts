@@ -7,6 +7,23 @@ export class PatientViewPage {
   private readonly unAppliedPaymentsAmountLabel: Locator;
   private readonly firstInvoiceTabXIcon: Locator;
   private readonly firstPatientNameTab: Locator;
+  private readonly professionalServiceButton: Locator;
+  private readonly procedureCodeInput: Locator;
+  private readonly procedureCodeOption: Locator;
+  private readonly doctorDropdownInput: Locator;
+  private readonly automationDoctorOption: Locator;
+  private readonly paymentButton: Locator;
+  private readonly paymentAmountInput: Locator;
+  private readonly paymentMethodDropdown: Locator;
+  private readonly unappliedPaymentOption: Locator;
+  private readonly postPaymentButton: Locator;
+  private readonly paymentNoteInput: Locator;
+
+
+
+
+
+
 
   constructor(private page: Page) {
     // ----- tab section
@@ -14,11 +31,30 @@ export class PatientViewPage {
     // ----- profile info section
     this.unAppliedPaymentsAmountLabel = page.locator('//span[text()="Unapplied Payments"]/following-sibling::div/heading2');
     // ----- create new section
-    this.prePaymentButton = page.locator('//button[text()="Pre-Payment"]');
-    this.invoiceButton = page.locator('//button//span[text()="Invoice"]');
+    this.prePaymentButton = page.locator("//span[text()='Pre-Payment']");
+    this.invoiceButton = page.locator("//span[text()='Invoice']");
     this.appointmentButton = page.locator('//button//span[text()="Appt."]');
     /* Tab section */
     this.firstPatientNameTab = page.locator('//div[@id="LuxIslandNavigatorContainer"]//span').first();
+    this.professionalServiceButton = page.locator("//button[contains(., 'Professional Service')]");
+    this.procedureCodeInput = page.locator("//input[@role='combobox' and contains(@class, 'MuiAutocomplete-input')]").nth(1);
+    this.procedureCodeOption = page.locator("//span[contains(text(), '92004 Ophthalmological services')]");
+    this.doctorDropdownInput = this.page.locator("//input[@role='combobox' and contains(@class, 'MuiAutocomplete-input')]").nth(2);
+    this.automationDoctorOption = this.page.locator("//span[contains(text(), 'Automation, Doctor')]");
+    this.paymentButton = page.locator("//button[normalize-space()='Payment']");
+    this.paymentAmountInput = page.locator('input[name="payments.0.amount"]');
+    this.paymentNoteInput = page.locator('input[name="payments.0.newNote"]');
+    this.paymentMethodDropdown = page.locator("//div[@id='mui-component-select-payments.0.paymentMethod']");
+    this.unappliedPaymentOption = page.locator("//li[normalize-space()='Unapplied Payments']");
+    this.postPaymentButton = page.locator("//button[normalize-space()='Post Payment']");
+
+
+
+
+
+
+
+
   }
 
   async get_appointment_date_and_time_label_element(): Promise<Locator> {
@@ -55,6 +91,30 @@ export class PatientViewPage {
     await element.waitFor({ state: 'visible' });
     await element.click();
   }
+
+async select_procedure_code_92004(): Promise<void> {
+  const input = this.procedureCodeInput;
+  const option = this.procedureCodeOption;
+  await input.waitFor({ state: 'visible' });
+  await input.click();
+  await input.fill('92004'); 
+  await option.waitFor({ state: 'visible' });
+  await option.click();
+}
+
+async select_doctor_automation(): Promise<void> {
+  const input = this.doctorDropdownInput;
+  const option = this.automationDoctorOption;
+
+  await input.waitFor({ state: 'visible' });
+  await input.click();
+  await input.fill('Automation'); 
+  await option.waitFor({ state: 'visible' });
+  await option.click();
+}
+
+
+
 
   async click_prePayment_button(): Promise<void> {
     await Promise.all([
@@ -99,7 +159,39 @@ export class PatientViewPage {
     ]);
   }
 
-  async click_patient_tab_xIcon(fullName: string): Promise<void> {
+  async click_professional_service_button(): Promise<void> {
+  const element = this.professionalServiceButton;
+  await element.waitFor({ state: 'attached' });
+  await element.waitFor({ state: 'visible' });
+  await element.click();
+}
+
+async click_payment_button(): Promise<void> {
+  const button = this.paymentButton;
+  await button.waitFor({ state: 'visible' });
+  await button.click();
+}
+
+async submit_payment_details(amount: string, method: string, note?: string): Promise<void> {
+  await this.paymentAmountInput.waitFor({ state: 'visible' });
+  await this.paymentAmountInput.fill(amount);
+  await this.paymentMethodDropdown.waitFor({ state: 'visible' });
+  await this.paymentMethodDropdown.click();
+  const methodOption = this.page.locator(`//li[normalize-space()='${method}']`);
+  await methodOption.waitFor({ state: 'visible' });
+  await methodOption.click();
+  if (note) {
+    await this.paymentNoteInput.waitFor({ state: 'visible' });
+    await this.paymentNoteInput.fill(note);
+  }
+  await this.postPaymentButton.waitFor({ state: 'visible' });
+  await this.postPaymentButton.click();
+}
+
+
+
+
+async click_patient_tab_xIcon(fullName: string): Promise<void> {
     fullName = fullName.length > 20 ? fullName.substring(0, 20) : fullName;
     const element = this.page.locator(`//span[contains(text(), "${fullName}")]//following-sibling::div`);
     await element.click();
