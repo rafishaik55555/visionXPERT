@@ -323,15 +323,23 @@ export class InvoicePage {
 
   async verifyPatientBalance(): Promise<boolean> {
     // Get the Usual/Cust Fee value from invoice test data
-    const usualCustFee = this.getNumericTestDataValue('usual/cust fee', 150);
+    const usualCustFeeElement = this.page.locator('//div[@col-id="usualAndCustomaryFee"]//input[@type="text" and @aria-invalid="false"]');
+    await usualCustFeeElement.waitFor({ state: 'visible', timeout: 10000 });
+    const usualCustFeeText = await usualCustFeeElement.inputValue();
+    const usualCustFee = parseFloat(usualCustFeeText.replace(/[^\d.-]/g, ''));
 
     // Get the discount value
     const discountElement = this.page.locator('//button[contains(text(), "($")]');
     const discountText = await discountElement.innerText() || '0';
     const discount = parseFloat(discountText.replace(/[^\d.-]/g, ''));
 
+    // Get the tax value
+    const taxElement = this.page.locator('//span[normalize-space(.)="Tax"]/ancestor::div[1]/following-sibling::div//span');
+    const taxText = await taxElement.innerText() || '0';
+    const tax = parseFloat(taxText.replace(/[^\d.-]/g, ''));
+
     // Calculate expected balance
-    const expectedBalance = usualCustFee - discount;
+    const expectedBalance = usualCustFee - discount + tax;
 
     // Get the Patient Balance value
     const ptBalElement = this.page.locator('//div[@col-id="patientBalance"]//span[starts-with(text(), "$")]');
@@ -341,7 +349,7 @@ export class InvoicePage {
 
     // Compare with a small tolerance for floating point errors
     const isBalanceCorrect = Math.abs(ptBal - expectedBalance) < 0.01;
-    console.log(`Verification: Usual/Cust Fee ($${usualCustFee}) - Discount ($${discount}) = $${expectedBalance}`);
+    console.log(`Verification: Usual/Cust Fee ($${usualCustFee}) - Discount ($${discount}) + Tax ($${tax}) = $${expectedBalance}`);
     console.log(`Actual Patient Balance: $${ptBal}`);
     console.log(`Balance verification: ${isBalanceCorrect ? 'PASSED' : 'FAILED'}`);
     return isBalanceCorrect;
