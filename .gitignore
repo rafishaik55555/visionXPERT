@@ -8,7 +8,6 @@ node_modules/
 *allure-report
 trace.zip
 # Environments
-.env*
 # Ignore specific report files
 chartreport.html
 report.html
