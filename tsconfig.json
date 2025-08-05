@@ -67,7 +67,7 @@
     // "emitDecoratorMetadata": true,         /* Enables experimental support for emitting type metadata for decorators. */
   },
   "exclude": ["node_modules"],
-  "include": ["**/*.ts", "**/*.tsx", "src/globals/global-teardown/ZephyrScaleVisionX.ts", "environments/env.admin.stage"],
+  "include": ["**/*.ts", "**/*.tsx", /*"src/globals/global-teardown/ZephyrScaleVisionX.ts",*/ "environments/env.admin.stage"],
   "ts-node": {
     "esm": true,
     "experimentalSpecifierResolution": "node"

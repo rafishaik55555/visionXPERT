@@ -11,7 +11,7 @@ export class HeaderPage {
   constructor(page: Page) {
     this.userIcon_dropDown = page.locator('//div[@class="css-1pa3me4"]');
     this.userIconMessage_link = page.locator('//div[@class="css-txnsmm"]//span[contains(@class, "MuiTypography-root") and contains(text(),"Message")]');
-    this.userIconUsername_label = page.locator('//span[contains(text(),"Manager")]');
+    this.userIconUsername_label = page.locator('//span[contains(@style, "word-break: break-word")]');
     this.location_link = page.locator('//header[@class="css-1q774qx"]//button[contains(@class,"css-yl8ayw")]');
     this.searchPatient_link = page.locator('//header[contains(@class,"luxheader-section")]//button[text()="Search patient"]');
     this.searchPatient_textBox = page.locator('//header[contains(@class,"luxheader-section")]//button[@icon="SearchIcon"]/following-sibling::input[@type="text"]');

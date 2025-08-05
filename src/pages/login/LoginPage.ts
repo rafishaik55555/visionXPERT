@@ -1,4 +1,5 @@
-import { APPCONFIG } from 'environments/env-pp1';
+import { getUser } from 'utils/userSelection';
+import { loadConfig } from 'utils/configLoader';
 import { type Page, type Locator } from '@playwright/test';
 
 export class LoginPage {
@@ -24,15 +25,17 @@ export class LoginPage {
 
   // Navigate to the login page using environment variable for BASE_URL
   async navigate() {
-    await this.page.goto(`${APPCONFIG.Pp1.VisionX.App.URL}`);
+    const appConfig = loadConfig<{ BaseURL: string }>('app');
+    await this.page.goto(appConfig.BaseURL);
   }
 
   // Perform login using credentials from environment variables
-  async login(username = APPCONFIG.Pp1.VisionX.App.Users.OrgManager.Username, password = APPCONFIG.Pp1.VisionX.App.Users.OrgManager.Password) {
-    await this.userNameTextBox.fill(username);
+  async login() {
+    const user = getUser();
+    await this.userNameTextBox.fill(user.Username);
     await this.signInButton.click();
-    await this.userNameTextBox.fill(username);
-    await this.passwordTextBox.fill(password);
+    await this.userNameTextBox.fill(user.Username);
+    await this.passwordTextBox.fill(user.Password);
     await this.signInButton.click();
     await this.page.waitForLoadState('networkidle');
   }

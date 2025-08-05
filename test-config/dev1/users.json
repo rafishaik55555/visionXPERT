@@ -1,0 +1,38 @@
+{
+  "SuperAdmin": {
+    "Organization": "",
+    "OrganizationId": "",
+    "Location": "",
+    "Username": "",
+    "Password": "",
+    "UserFirstName": "",
+    "UserLastName": ""
+  },
+  "OrgManager": {
+    "Organization": "Dev1 Refactor Test Org1",
+    "OrganizationId": "610790",
+    "Location": "LOC1 Dev1 Refactor Location #1",
+    "Username": "cnorrisdev1@mailinator.com",
+    "Password": "Welcome1@#!",
+    "FirstName": "Chuck",
+    "LastName": "Norris"
+  },
+  "Doctor": {
+    "Organization": "",
+    "OrganizationId": "",
+    "Location": "",
+    "Username": "",
+    "Password": "",
+    "FirstName": "",
+    "LastName": ""
+  },
+  "Technician": {
+    "Organization": "",
+    "OrganizationId": "",
+    "Location": "",
+    "Username": "",
+    "Password": "",
+    "FirstName": "",
+    "LastName": ""
+  }
+}

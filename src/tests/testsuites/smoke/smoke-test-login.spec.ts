@@ -1,5 +1,5 @@
 import { test, expect } from 'src/hooks/BaseTest';
-import { APPCONFIG } from 'environments/env-pp1';
+import { getUser } from 'utils/userSelection';
 
 test.describe('Login > Validate user is unable to login with invalid credentials', { tag: '@smoke' }, () => {
   test('[T44891]', async ({ loginPage }) => {
@@ -22,10 +22,11 @@ test.describe('Login > Verify user can successfully log into VisionX', { tag: '@
       headerPage,
       page
     }) => {
+    const user = getUser();
     await loginPage.navigate();
     await loginPage.login();
     const userFullName = await headerPage.get_userIconUsername_label_text();
-    expect(userFullName).toContain(APPCONFIG.Pp1.VisionX.App.Users.OrgManager.FirstName);
+    expect(userFullName).toContain(user.FirstName);
     await expect(page).toHaveURL(/dashboard/);
   });
 });

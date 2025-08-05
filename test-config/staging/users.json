@@ -1,0 +1,38 @@
+{
+  "SuperAdmin": {
+    "Organization": "VisionX",
+    "OrganizationId": "200547",
+    "Location": "VisionX Location ",
+    "Username": "geminisituser1@outlook.com",
+    "Password": "8Xi+Vjw2£0fv",
+    "UserFirstName": "GeminiSITUser1",
+    "UserLastName": "GeminiSITUser1"
+  },
+  "OrgManager": {
+    "Organization": "VisionX Automation",
+    "OrganizationId": "200759",
+    "Location": "VisionX Automation Location 1",
+    "Username": "visionxAutoManager@mailinator.com",
+    "Password": "5fqbvd*X4#",
+    "FirstName": "Manager",
+    "LastName": "Automation"
+  },
+  "Doctor": {
+    "Organization": "VisionX Automation",
+    "OrganizationId": "200759",
+    "Location": "VisionX Automation Location 1",
+    "Username": "visionxAutoDoctor@mailinator.com",
+    "Password": "",
+    "FirstName": "Doctor",
+    "LastName": "Automation"
+  },
+  "Technichian": {
+    "Organization": "VisionX Automation",
+    "OrganizationId": "200759",
+    "Location": "VisionX Automation Location 1",
+    "Username": "visionxAutoManager@mailinator.com",
+    "Password": "",
+    "FirstName": "Technician",
+    "LastName": "Automation"
+  }
+}
