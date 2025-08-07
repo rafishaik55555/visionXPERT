@@ -1,6 +1,6 @@
 import { Constants } from './src/utilities/constants';
 import { defineConfig, devices } from '@playwright/test';
-import { TESTMNGTCONFIG } from 'environments/env-pp1';
+// import { TESTMNGTCONFIG } from 'environments/env-pp1';
 import { config as dotenvConfig } from 'dotenv';
 import os from 'os';
 

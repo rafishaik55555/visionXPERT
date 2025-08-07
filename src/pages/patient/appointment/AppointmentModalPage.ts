@@ -8,6 +8,7 @@ export class AppointmentModalPage {
   private readonly nextButton: Locator;
   private readonly scheduleAppointmentButton: Locator;
   private readonly timeslotLazyLoad: Locator;
+  private readonly firstDropdownOption: Locator;
 
   // create and edit page object
   constructor(page: Page) {
@@ -15,9 +16,15 @@ export class AppointmentModalPage {
     this.appointmentTypeCmb = page.locator('//div[@aria-labelledby="appointment-type"]');
     this.doctorCmb = page.locator('//div[@aria-labelledby="resource"]');
     this.scheduleMethodCmb = page.locator('//div[@aria-labelledby="scheduling-method"]');
-    this.nextButton = page.locator('//heading3[text()="Appointment Details"]/ancestor::div[contains(@class,"lux-modal-content")]//button[text()="Next"]');
+    this.nextButton = page.locator('//button[contains(@class, "MuiButton-colorPrimary") and normalize-space()="Next"]');
     this.scheduleAppointmentButton = page.locator('//button[text()="Schedule Appointment"]');
     this.timeslotLazyLoad = page.locator('//div[@data-testid="lux-loading-view"]');
+    this.firstDropdownOption = page.locator('//div[@id="menu-"]//li[1]');
+  }
+
+  async clickFirstOption(): Promise<void> {
+    const element = this.firstDropdownOption;
+    await element.click();
   }
 
   async click_appointmentType_cmb(): Promise<void> {
@@ -43,23 +50,9 @@ export class AppointmentModalPage {
   }
 
   async click_next_button(): Promise<void> {
+    await this.nextButton.waitFor({ state: 'visible'});
     await this.nextButton.isEnabled();
-    // js click
-    await this.page.evaluate(() => {
-      const xpath = '//heading3[text()="Appointment Details"]/ancestor::div[contains(@class,"lux-modal-content")]//button[text()="Next"]';
-      const element = document.evaluate(
-        xpath,
-        document,
-        null,
-        XPathResult.FIRST_ORDERED_NODE_TYPE,
-        null
-      ).singleNodeValue as HTMLElement | null;
-      if (element) {
-        element.click();
-      } else {
-        throw new Error('Next button not found');
-      }
-    });
+    await this.nextButton.click();
   }
 
   async click_appointmentType_dropDown_contains(appointmentType: string): Promise<void> {
