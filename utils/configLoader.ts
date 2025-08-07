@@ -8,9 +8,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Load environment-specific .env file
-dotenv.config({ path: `config/.env.${process.env.TEST_ENV || 'dev1'}` });
+dotenv.config({ path: `config/.env.${process.env.TEST_ENV || 'uat'}` });
 
-const ENV = process.env.ENV || 'dev1';
+const ENV = process.env.ENV || 'uat';
 
 export function loadConfig<T = any>(module: string): T {
   const filePath = path.resolve(__dirname, `../test-config/${ENV}/${module}.json`);
