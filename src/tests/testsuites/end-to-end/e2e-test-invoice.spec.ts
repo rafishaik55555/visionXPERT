@@ -32,7 +32,6 @@ test.describe(
         await loginPage.navigate();
         await loginPage.login();
 
-        // ✅ Load the professional service product AFTER env is initialized
         const serviceProducts: ServiceProductList = loadProduct('professional-services');
         const product = serviceProducts.Service1;
 
