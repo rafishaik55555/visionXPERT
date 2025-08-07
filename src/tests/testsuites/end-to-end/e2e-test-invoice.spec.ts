@@ -24,7 +24,6 @@ test.describe(
       const prePaymentAmountDeposit = 150;
       let accountBalanceAfterPost: number;
 
-      // Declare product variables
       let procedure = '';
       let provider = '';
 
