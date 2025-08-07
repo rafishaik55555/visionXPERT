@@ -1,4 +1,4 @@
-import { Locator, Page } from '@playwright/test';
+import { Locator, Page, expect } from '@playwright/test';
 export class InvoicePage {
   private testdata: any;
 
@@ -43,6 +43,11 @@ export class InvoicePage {
     this.totalBalance = this.page.locator('(//div[@id="invoice-table"]/following-sibling::div//span[text()="Total"]/parent::div/following-sibling::div//span)[11]');
     this.totalPaidAmount = this.page.locator('(//div[@id="invoice-table"]/following-sibling::div//span[text()="Total"]/parent::div/following-sibling::div//span)[10]');
     this.productCodeTextField = this.page.locator('(//div[@class="ag-center-cols-container"]//span[contains(@id, "cell-procedureProductCodes")]//input)[1]');
+
+    // ===== Write-Off Table =====
+    this.writeOffReasonDropdown = this.page.locator('//div[@aria-label="Reason"]');
+    this.allowableRateReason = this.page.locator(`//li[.//span[normalize-space(text())='Allowable Rate']]`);
+    this.writeOffSaveButton = this.page.locator(`//div[contains(@id, 'LuxDrawerResizable')]//button[normalize-space(text())='Save']`)
 
     // ===== Notes Section =====
     this.notesSection = this.page.locator('');
@@ -94,6 +99,11 @@ export class InvoicePage {
   private totalTax: Locator;
   private totalBalance: Locator;
   private totalPaidAmount: Locator;
+
+  // ===== Write-Off Table =====
+  private writeOffReasonDropdown: Locator;
+  private allowableRateReason: Locator;
+  private writeOffSaveButton: Locator;
 
   // ===== Notes Section =====
   private notesSection: Locator;
@@ -190,6 +200,10 @@ export class InvoicePage {
 
   async clickSave() {
     await this.saveButton.click();
+  }
+
+  async clickAddWriteOff() {
+    await this.addWriteOffButton.click();
   }
 
   async clickPost() {
@@ -366,5 +380,57 @@ export class InvoicePage {
     }
     const num = Number(value);
     return isNaN(num) ? defaultValue : num;
+  }
+
+  getInsuranceWriteOffInputByServiceName(serviceName: string): Locator {
+    return this.page.locator(
+      `//div[@role='row'][.//span[normalize-space(text())='${serviceName}']]//div[@col-id='insuranceWriteOff']//input[contains(@class, 'MuiInputBase-inputAdornedStart')]`
+    );
+  }
+
+  async fillInsuranceWriteOff(serviceName: string, amount: string): Promise<void> {
+    const input = this.getInsuranceWriteOffInputByServiceName(serviceName);
+    await input.fill(amount);
+  }
+
+  getPatientWriteOffInputByServiceName(serviceName: string): Locator {
+    return this.page.locator(
+      `//div[@role='row'][.//span[normalize-space(text())='${serviceName}']]//div[@col-id='patientWriteOff']//input[contains(@class, 'MuiInputBase-inputAdornedStart')]`
+    );
+  }
+
+  async fillPatientWriteOff(serviceName: string, amount: string): Promise<void> {
+    const cleanedServiceName = serviceName.replace(/^\d+\s*/, '');
+    const input = this.getPatientWriteOffInputByServiceName(cleanedServiceName);
+    await input.fill(amount);
+  }
+
+  async selectWriteOffReason(): Promise<void> {
+    await this.writeOffReasonDropdown.click();
+    await this.allowableRateReason.click();
+  }
+
+  async saveWriteOff(): Promise<void> {
+    await this.writeOffSaveButton.click();
+  }
+
+  private async getNormalizedAmount(locator: Locator): Promise<number> {
+    const raw = await locator.textContent();
+    if (!raw) return 0;
+    const cleaned = raw.replace(/[$,()]/g, '').trim(); // Remove $, commas, parentheses
+    const value = parseFloat(cleaned);
+    return raw.includes('(') ? -value : value;
+  }
+
+  async verifyPatientWriteOffBalanceCalculation(): Promise<void> {
+    const responsibility = await this.getNormalizedAmount(this.patientResponsibilityAmount);
+    const payments = await this.getNormalizedAmount(this.patientPaymentsAmount);
+    const adjustments = await this.getNormalizedAmount(this.discountsAmount);
+    const tax = await this.getNormalizedAmount(this.taxAmount);
+    const actualBalance = await this.getNormalizedAmount(this.totalPatientBalanceAmount);
+
+    const expectedBalance = responsibility + payments + adjustments + tax;
+
+    expect(actualBalance).toBe(expectedBalance);
   }
 }
