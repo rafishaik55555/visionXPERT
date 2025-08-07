@@ -21,9 +21,6 @@ test.describe(
       const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
       const patientDob = await randomDataGenerator.generateRandomBirthday();
 
-      const prePaymentAmountDeposit = 150;
-      let accountBalanceAfterPost: number;
-
       let procedure = '';
       let provider = '';
 
@@ -46,11 +43,9 @@ test.describe(
         await patientUiHelper.createPatient(patientFirstName, patientLastName, patientDob);
       });
 
-      await test.step('Create new invoice', async () => {
+      await test.step('Create new invoice with professional service', async () => {
         await patientViewPage.click_invoice_button();
         await page.waitForTimeout(2000);
-
-        // Add Professional Fee using loaded product data
         await invoicePage.clickAddProfessionalService();
         await invoicePage.setProductCodeAndProcedureByIndex(procedure, provider, '1');
       });
