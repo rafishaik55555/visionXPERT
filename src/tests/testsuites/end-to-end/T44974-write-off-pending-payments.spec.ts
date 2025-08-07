@@ -61,9 +61,10 @@ test.describe(
         await invoicePage.saveWriteOff();
       });
 
-      await test.step('Assert Patient balance is updates', async () => {
+      await test.step('Assert Patient balance is updated', async () => {
         await invoicePage.verifyPatientWriteOffBalanceCalculation();
-      })
+      });
+
     });
   }
 );
