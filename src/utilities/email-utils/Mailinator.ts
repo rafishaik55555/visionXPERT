@@ -1,4 +1,4 @@
-import { HELPERCONFIG } from 'environments/env-pp1';
+// import { HELPERCONFIG } from 'environments/env-pp1';
 import { GetInboxRequest, GetMessageRequest, MailinatorClient } from 'mailinator-client';
 
 // Replace with your Mailinator API token and inbox name

@@ -329,7 +329,7 @@ export class InvoicePage {
     const usualCustFee = parseFloat(usualCustFeeText.replace(/[^\d.-]/g, ''));
 
     // Get the discount value
-    const discountElement = this.page.locator('//button[contains(text(), "($")]');
+    const discountElement = this.page.locator("//div[@col-id='patientAdjustments']//button");
     const discountText = await discountElement.innerText() || '0';
     const discount = parseFloat(discountText.replace(/[^\d.-]/g, ''));
 

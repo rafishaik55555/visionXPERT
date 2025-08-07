@@ -1,5 +1,5 @@
 import { expect, test } from 'src/hooks/BaseTest';
-import { APPCONFIG, HELPERCONFIG } from 'environments/env-pp1';
+// import { APPCONFIG, HELPERCONFIG } from 'environments/env-pp1';
 
 test.describe('UserMngmnt > Create/Logon with New User', { tag: '@smoke' }, () => {
   test('[T46760]', async (
