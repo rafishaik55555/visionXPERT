@@ -1,5 +1,6 @@
 import { loadConfig } from './configLoader';
 import { User, UserRole } from '../types'
+
 const users = loadConfig<Record<UserRole, User>>('users');
 
 export function getUser(): User {

@@ -14,12 +14,14 @@ export class InvoiceReturnModalPage {
   }
 
   async clickItemCheckBox(productName: string): Promise<void> {
-    const element = this.page.locator(`//div[@id="return-table"]//span[text()="${productName}"]/ancestor::div[@col-id="itemId"]/preceding-sibling::div[@col-id="checkboxCol"]`);
+    const cleanedProductName = productName.replace(/^\d+\s*/, '');
+    const element = this.page.locator(`//div[@id="return-table"]//span[text()="${cleanedProductName}"]/ancestor::div[@col-id="itemId"]/preceding-sibling::div[@col-id="checkboxCol"]`);
     await element.click();
   }
 
   async selectReason(productName: string, reason: string): Promise<void> {
-    const element = this.page.locator(`//div[@id="return-table"]//span[text()="${productName}"]/ancestor::div[@col-id="itemId"]/following-sibling::div[@col-id="reason"]//div[@id="mui-component-select-reasonId.0"]`);
+    const cleanedProductName = productName.replace(/^\d+\s*/, '');
+    const element = this.page.locator(`//div[@id="return-table"]//span[text()="${cleanedProductName}"]/ancestor::div[@col-id="itemId"]/following-sibling::div[@col-id="reason"]//div[@id="mui-component-select-reasonId.0"]`);
     await element.waitFor({ state: 'attached' });
     await element.waitFor({ state: 'visible' });
     await element.click();
