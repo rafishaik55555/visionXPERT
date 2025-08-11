@@ -30,7 +30,6 @@ test.describe(
 
         const serviceProducts: ServiceProductList = loadProduct('professional-services');
         const product = serviceProducts.Service1;
-
         procedure = product.ProductName;
         provider = product.Provider;
       });

@@ -29,7 +29,7 @@ export class PatientViewPage {
     // ----- tab section
     this.firstInvoiceTabXIcon = page.locator('//div[@id="LuxIslandNavigatorContainer"]//span[contains(text(), "Invoice")]//following-sibling::div').first();
     // ----- profile info section
-    this.unAppliedPaymentsAmountLabel = page.locator('//span[text()="Unapplied Payments"]/following-sibling::div/heading2');
+    this.unAppliedPaymentsAmountLabel = page.locator('//span[text()="Unapplied Payments"]/following-sibling::div/h2');
     // ----- create new section
     this.prePaymentButton = page.locator("//span[text()='Pre-Payment']");
     this.invoiceButton = page.locator("//span[text()='Invoice']");

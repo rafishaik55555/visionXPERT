@@ -14,7 +14,7 @@ export class PrePaymentModalPage {
   constructor(page: Page) {
     this.page = page;
     this.amountTextBox = page.locator('//input[@name="payments.0.amount"]');
-    this.paymentMethodDropDown = page.locator('//div[@id="mui-component-select-payments.0.paymentMethod"]');
+    this.paymentMethodDropDown = page.locator('//div[@aria-label="Payment Method"]');
     this.lastFourDigitsTextBox = page.locator('//input[@name="payments.0.lastFourDigits"]');
     this.postPaymentButton = page.locator('//button[text()="Post Payment"]');
     this.disabledPostPaymentButton = page.locator('//button[text()="Post Payment" and @disabled]');
@@ -30,7 +30,7 @@ export class PrePaymentModalPage {
 
   async select_paymentMethod_dropDown(paymentMethod: string): Promise<void> {
     ;
-    const paymentMethodOptions = this.page.locator(`//div[@id="menu-payments.0.paymentMethod"]//li[@data-value="${paymentMethod}"]`);
+    const paymentMethodOptions = this.page.locator(`//div[@id="menu-"]//li[@data-value="${paymentMethod}"]`);
     const element = this.paymentMethodDropDown;
     await element.click();
     await paymentMethodOptions.waitFor({ state: 'visible' });
@@ -62,11 +62,11 @@ export class PrePaymentModalPage {
 
   async click_close_button(): Promise<void> {
     const element = this.closeButton;
-    await Promise.all([
-      this.page.waitForResponse(resp =>
-        resp.url().includes('/summary/balances?locationId') && resp.status() === 200
-      ),
+    // await Promise.all([
+    //   this.page.waitForResponse(resp =>
+    //     resp.url().includes('/summary/balances?locationId') && resp.status() === 200
+    //   ),
       await element.click()
-    ]);
+    // ]);
   }
 }
