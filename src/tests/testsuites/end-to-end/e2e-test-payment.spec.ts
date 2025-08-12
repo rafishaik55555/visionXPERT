@@ -1,5 +1,4 @@
 import { test, expect } from 'src/hooks/BaseTest';
-// import { APPCONFIG } from 'environments/env-pp1';
 import { loadProduct } from 'utils/productLoader';
 import type { MiscellaneousProductList, ServiceProductList } from 'types';
 
@@ -30,12 +29,6 @@ test.describe('Verify that a queue of all types of payments methods can be proce
     let procedurePrice: number;
     let miscProduct = '';
     let miscPrice: number;
-
-    // const miscPrice = APPCONFIG.Pp1.VisionX.App.Module.Products.invoiceProduct.MiscleanousProduct.ProductPrice;
-    // const product = APPCONFIG.Pp1.VisionX.App.Module.Products.invoiceProduct.MiscleanousProduct.ProductName;
-    // const procedure = APPCONFIG.Pp1.VisionX.App.Module.Products.invoiceProduct.ServiceProduct.ProductName;
-    // const provider = APPCONFIG.Pp1.VisionX.App.Module.Products.invoiceProduct.ServiceProduct.Procedure;
-    // const procedurePrice = APPCONFIG.Pp1.VisionX.App.Module.Products.invoiceProduct.ServiceProduct.ProductPrice;
 
     await test.step('Login to application', async () => {
       await loginPage.navigate();
