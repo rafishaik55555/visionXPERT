@@ -1,12 +1,11 @@
-import { test } from 'src/hooks/BaseTest';
+import { test , expect } from 'src/hooks/BaseTest';
 import { loadProduct } from 'utils/productLoader';
 import type { ServiceProductList } from 'types';
 
-test.describe(
-  'Invoice > Invoice > verify user able to perform a write-off in the invoice',
-  { tag: '@e2e' },
-  () => {
-    test('[T55280]', async ({
+
+test.describe ('Invoice > verify user able to perform a write-off in the invoice',  { tag: '@invoice' },
+  () => { test('[T55280]', async ({
+
       loginPage,
       leftPanelPage,
       patientViewPage,
@@ -61,10 +60,10 @@ test.describe(
         await invoicePage.saveWriteOff();
       });
 
-      await test.step('Assert Patient balance is updated', async () => {
+      await test.step('verify Patient balance is updated', async () => {
         await invoicePage.verifyPatientWriteOffBalanceCalculation();
       });
 
     });
-  }
-);
+  });
+
