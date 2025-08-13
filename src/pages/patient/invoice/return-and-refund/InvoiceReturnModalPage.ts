@@ -9,7 +9,7 @@ export class InvoiceReturnModalPage {
   constructor(page: Page) {
     this.page = page;
     this.returnAndRefundButton = page.locator('//button[text()="Return and Refund"]');
-    this.saveButton = page.locator('//heading3[text()="Return & Refund"]/ancestor::div[contains(@class,"lux-modal")]/following-sibling::div//button[text()="Save"]');
+    this.saveButton = page.locator('//h3[text()="Return & Refund"]/ancestor::div[contains(@class,"lux-modal")]/following-sibling::div//button[text()="Save"]');
     this.closeButton = page.locator('//button[text()="Close"]');
   }
 
@@ -21,11 +21,11 @@ export class InvoiceReturnModalPage {
 
   async selectReason(productName: string, reason: string): Promise<void> {
     const cleanedProductName = productName.replace(/^\d+\s*/, '');
-    const element = this.page.locator(`//div[@id="return-table"]//span[text()="${cleanedProductName}"]/ancestor::div[@col-id="itemId"]/following-sibling::div[@col-id="reason"]//div[@id="mui-component-select-reasonId.0"]`);
+    const element = this.page.locator(`//div[@id="return-table"]//span[text()="${cleanedProductName}"]/ancestor::div[@col-id="itemId"]/following-sibling::div[@col-id="reason"]//div[@aria-expanded="false"]`);
     await element.waitFor({ state: 'attached' });
     await element.waitFor({ state: 'visible' });
     await element.click();
-    const reasonOptions = this.page.locator(`//div[@id="menu-reasonId.0"]//li[text()="${reason}"]`);
+    const reasonOptions = this.page.locator(`//div//ul[@role="listbox"]//li//span[text()="${reason}"]`);
     await reasonOptions.waitFor({ state: 'attached' });
     await reasonOptions.waitFor({ state: 'visible' });
     await reasonOptions.click();
