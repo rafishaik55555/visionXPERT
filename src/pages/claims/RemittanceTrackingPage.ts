@@ -1,6 +1,6 @@
 import { type Locator, type Page } from '@playwright/test';
 
-export class Remittance {
+export class RemittanceTrackingPage {
   private page: Page;
 
   private eraEobNumberInput: Locator;
@@ -15,6 +15,7 @@ export class Remittance {
   private searchButton: Locator;
   private createEobButton: Locator;
   private showUnlinkedPayersButton: Locator;
+  private remittanceStatus: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -30,9 +31,18 @@ export class Remittance {
     this.fromDateInput = page.locator('[name="FromDate"]');
     this.toDateInput = page.locator('[name="ToDate"]');
     this.searchButton = page.locator('#RemittanceTrackingSearchButton');
+    this.remittanceStatus = page.locator('(//div[@col-id="status"]//span)[2]');
 
     // Action Buttons (Right side)
     this.createEobButton = page.locator('a:has-text("Create EOB")');
     this.showUnlinkedPayersButton = page.locator('a:has-text("Show ERAs with Un-Linked Payers")');
+  }
+
+  async getRemittanceStatus(): Promise<string> {
+    await this.remittanceStatus.waitFor({ state: 'attached' });
+    await this.remittanceStatus.waitFor({ state: 'visible' });
+    const remittanceStatus = await this.remittanceStatus.textContent()
+    if (!remittanceStatus) return '';
+    return remittanceStatus;
   }
 }
