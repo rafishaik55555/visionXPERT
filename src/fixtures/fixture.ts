@@ -38,6 +38,11 @@ import { JsonReader } from 'src/utilities/reader-utils/JsonReader';
 import { SetupTabPage } from '@pages/settings/ordering-tab/SetupTabPage';
 import { CatalogsTabPage } from '@pages/settings/ordering-tab/CatalogsTabPage';
 import { ImportSpectacleLensesPage } from '@pages/settings/ordering-tab/ImportSpectacleLensesPage';
+import { DiagnosisCodesModifiersModalPage } from '@pages/patient/invoice/diagnosis-codes-modifiers/DiagnosisCodesModifiersModalPage';
+import { ClaimsTrackingPage } from '@pages/claims/ClaimsTrackingPage';
+import { RemittanceTrackingPage } from '@pages/claims/RemittanceTrackingPage';
+import { ClaimsSummaryPage } from '@pages/claims/ClaimsSummaryPage';
+import { RemittanceSummaryPage } from '@pages/claims/RemittanceSummaryPage';
 
 const pageFixtures = base.extend<PageType>({
 
@@ -163,6 +168,28 @@ const pageFixtures = base.extend<PageType>({
   importSpectacleLensesPage: async ({ page }, use) => {
     await use(new ImportSpectacleLensesPage(page));
   },
+
+  diagnosisCodesModifiersModalPage: async ({ page }, use) => {
+    await use(new DiagnosisCodesModifiersModalPage(page));
+  },
+
+  claimsTrackingPage: async ({ page }, use) => {
+    await use(new ClaimsTrackingPage(page));
+  },
+
+  remittanceTrackingPage: async ({ page }, use) => {
+    await use(new RemittanceTrackingPage(page));
+  },
+
+  claimsSummaryPage: async ({ page }, use) => {
+    await use(new ClaimsSummaryPage(page));
+  },
+
+  remittanceSummaryPage: async ({ page }, use) => {
+    await use(new RemittanceSummaryPage(page));
+  }
+
+
 });
 
 // fixtures for test data
