@@ -15,7 +15,7 @@ export class InvoicePaymentModalPage {
   constructor(page: Page) {
     this.page = page;
     this.amountTextBox = page.locator('//input[@name="payments.0.amount"]');
-    this.paymentMethodDropDown = page.locator('//div[@id="mui-component-select-payments.0.paymentMethod"]');
+    this.paymentMethodDropDown = page.locator('//div[@aria-label="Payment Method"]');
     this.lastFourDigitsTextBox = page.locator('//input[@name="payments.0.lastFourDigits"]');
     this.postPaymentButton = page.locator('//button[text()="Post Payment"]');
     this.disabledPostPaymentButton = page.locator('//button[text()="Post Payment" and @disabled]');
@@ -42,7 +42,7 @@ export class InvoicePaymentModalPage {
 
   /* Cash, Check, CreditCard, DebitCard,Other, CreditMemo (eg. Unaaplied paymets) */
   async select_paymentMethod_dropDown(paymentMethod: string): Promise<void> {
-    const paymentMethodOptions = this.page.locator(`//div[@id="menu-payments.0.paymentMethod"]//li[@data-value="${paymentMethod}"]`);
+    const paymentMethodOptions = this.page.locator(`//div[@id="menu-"]//following-sibling::div//ul//li[@data-value="${paymentMethod}"]`);
     const element = this.paymentMethodDropDown;
     await element.click();
     await paymentMethodOptions.waitFor({ state: 'visible' });
