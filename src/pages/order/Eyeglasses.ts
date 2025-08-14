@@ -1,8 +1,8 @@
 import { BaseOrder } from '@pages/order/BaseOrder';
-import { Locator, Page } from '@playwright/test';
+import type { Locator, Page, Response as PWResponse } from '@playwright/test';
 import { FrameDropdowns } from '@pages/common/FrameDropdowns';
 
-// Need to refactor these types:
+// Need to move these types to another location:
 type Eye = 'OD' | 'OS' | 'OU';
 
 type EyeglassField =
@@ -83,6 +83,9 @@ export class EyeglassesOrder extends BaseOrder {
   public expectedDeliveryDateInput!: Locator;
   public specialInstructionsInput!: Locator;
   public specialInstructionsNoteLabel!: Locator;
+
+  private static readonly SAVE_QUOTE_PATH =
+    /\/Uprise\/PMS\/EyeGlassOrderEntry\/SaveQuote$/;
 
   constructor(page: Page) {
     super(page);
@@ -259,5 +262,22 @@ export class EyeglassesOrder extends BaseOrder {
 
   async waitForSpecialInstructionsNoteToDisappear() {
     await this.specialInstructionsNoteLabel.waitFor({ state: 'hidden' });
+  }
+
+  async clickSaveAndWait200(): Promise<PWResponse> {
+    const [resp] = await Promise.all([
+      this.page.waitForResponse(r => {
+        try {
+          const u = new URL(r.url());
+          return EyeglassesOrder.SAVE_QUOTE_PATH.test(u.pathname) &&
+                 r.request().method() === 'POST' &&
+                 r.status() === 200;
+        } catch {
+          return false;
+        }
+      }),
+      this.clickRxOrderActionButton('Save')
+    ]);
+    return resp;
   }
 }
