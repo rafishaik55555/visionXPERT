@@ -2,7 +2,7 @@ export const eyeglassesOrderTestData = {
   patientId: '1216871821',
   prescriptionType: 'Eyeglasses',
   prescription: {
-    optician: 'Julius Ceasar',
+    optician: 'Chuck Norris',
     usage: 'Computer',
     measurements: {
       OD: {

@@ -47,7 +47,7 @@ export class InvoicePage {
     // ===== Write-Off Table =====
     this.writeOffReasonDropdown = this.page.locator('//div[@aria-label="Reason"]');
     this.allowableRateReason = this.page.locator(`//li[.//span[normalize-space(text())='Allowable Rate']]`);
-    this.writeOffSaveButton = this.page.locator(`//div[contains(@id, 'LuxDrawerResizable')]//button[normalize-space(text())='Save']`)
+    this.writeOffSaveButton = this.page.locator(`//div[contains(@id, 'LuxDrawerResizable')]//button[normalize-space(text())='Save']`);
 
     // ===== Notes Section =====
     this.notesSection = this.page.locator('');
@@ -264,16 +264,32 @@ export class InvoicePage {
     await this.invoiceHeader.waitFor({ state: 'visible' });
   }
 
-  async setProductCodebyIndex(productCode: string, itemNumber: string) {
-    const element = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id, "cell-procedureProductCodes")]//input)['${itemNumber}']`);
-    await element.pressSequentially(productCode, { delay: 100 });
-    await element.press('ArrowDown');
-    await Promise.all([
-      this.page.waitForResponse(resp =>
-        resp.url().includes('/SalesTax/CalculateSalesTax') && resp.status() === 200
-      ),
-      await element.press('Enter')
-    ]);
+  async setProductCodebyIndex(productCode: string, procedure: string) {
+    const miscCodeElem = this.page.locator(`(//div[@col-id="procedureProductCodes"]//input)[4]`);
+    const miscProcedureElem = this.page.locator(`(//div[@col-id="procedureProductCodes"]//input)[5]`);
+
+    await miscCodeElem.waitFor({ state: 'visible', timeout: 10000 });
+    await miscCodeElem.click();
+    await miscCodeElem.fill(productCode);
+    await miscCodeElem.focus();
+    // Wait for dropdown options to appear and select the first option
+    const dropdownOption = this.page.locator('.MuiAutocomplete-popper li').first();
+    await dropdownOption.waitFor({ state: 'visible', timeout: 5000 });
+    await dropdownOption.click();
+    // await miscProcedureElem.press('ArrowDown');
+    // await miscProcedureElem.press('Enter');
+    // await miscProcedureElem.waitFor({ state: 'attached' });
+    // await miscProcedureElem.pressSequentially(procedure, { delay: 100 });
+    // await miscProcedureElem.press('ArrowDown');
+    // await miscProcedureElem.press('Enter');
+    // await miscProcedureElem.press('ArrowDown');
+    // await miscProcedureElem.press('Enter');
+    // await Promise.all([
+    //   this.page.waitForResponse(resp =>
+    //     resp.url().includes('/SalesTax/CalculateSalesTax') && resp.status() === 200
+    //   ),
+    //   element.press('Enter')
+    // ]);
   }
 
   async setProductCodeAndProcedureByIndex(productCode: string, procedure: string, itemNumber: string) {
@@ -287,6 +303,47 @@ export class InvoicePage {
     await procedureElem.pressSequentially(procedure, { delay: 100 });
     await procedureElem.press('ArrowDown');
     await procedureElem.press('Enter');
+  }
+
+  async setInsuranceDx() {
+    const insuranceDropdownElem = this.page.locator(`//div[@class='MuiFormControl-root MuiFormControl-fullWidth MuiTextField-root css-1ow9d5s']//button[@title='Open']//*[name()='svg']//*[name()='path' and contains(@fill-rule,'evenodd')]`);
+    await insuranceDropdownElem.waitFor({ state: 'attached' });
+    await insuranceDropdownElem.click();
+    const dropdownOption = this.page.locator('.MuiAutocomplete-popper li').first();
+    await dropdownOption.waitFor({ state: 'visible', timeout: 5000 });
+    await dropdownOption.click();
+  }
+
+  async setMiscCodeAndProvider(productCode: string, provider: string, price?: number) {
+    // Click the Misc button first
+    await this.addMiscButton.click();
+    await this.page.waitForTimeout(1000);
+
+    // Use CSS selectors for the error state inputs
+    const productInput = this.page.locator('(//div[@class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl MuiInputBase-adornedStart MuiInputBase-adornedEnd MuiAutocomplete-inputRoot showSelectionAsText css-13wkdrr"]//button[@title="Open"]//*[name()="svg"]//*[name()="path" and contains(@fill-rule,"evenodd")])').last();
+    const providerInput = this.page.locator('//button[@title="Close"]//*[name()="svg"]').last();
+
+    // Fill product code
+    await productInput.waitFor({ state: 'visible' });
+    await productInput.click();
+    await productInput.fill(productCode);
+    await this.page.keyboard.press('Enter');
+
+    // Fill provider
+    await providerInput.waitFor({ state: 'visible' });
+    await providerInput.click();
+    await providerInput.fill(provider);
+    await this.page.keyboard.press('Enter');
+
+    // Fill price if provided
+    if (price) {
+      const priceField = this.page.locator('input[type="text"]').filter({ hasText: /^\$/ }).last();
+      await priceField.waitFor({ state: 'visible' });
+      await priceField.click();
+      await priceField.clear();
+      await priceField.fill(price.toString());
+      await this.page.keyboard.press('Enter');
+    }
   }
 
   // Handles selecting an option from a dynamically generated MUI dropdown panel.
@@ -343,7 +400,7 @@ export class InvoicePage {
     const usualCustFee = parseFloat(usualCustFeeText.replace(/[^\d.-]/g, ''));
 
     // Get the discount value
-    const discountElement = this.page.locator("//div[@col-id='patientAdjustments']//button");
+    const discountElement = this.page.locator('//div[@col-id=\'patientAdjustments\']//button');
     const discountText = await discountElement.innerText() || '0';
     const discount = parseFloat(discountText.replace(/[^\d.-]/g, ''));
 
@@ -428,9 +485,7 @@ export class InvoicePage {
     const adjustments = await this.getNormalizedAmount(this.discountsAmount);
     const tax = await this.getNormalizedAmount(this.taxAmount);
     const actualBalance = await this.getNormalizedAmount(this.totalPatientBalanceAmount);
-
     const expectedBalance = responsibility + payments + adjustments + tax;
-
     expect(actualBalance).toBe(expectedBalance);
   }
 }

@@ -1,6 +1,7 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class PatientViewPage {
+  private readonly neworderButton: Locator;
   private readonly invoiceButton: Locator;
   private readonly appointmentButton: Locator;
   private readonly prePaymentButton: Locator;
@@ -31,6 +32,7 @@ export class PatientViewPage {
     // ----- profile info section
     this.unAppliedPaymentsAmountLabel = page.locator('//span[text()="Unapplied Payments"]/following-sibling::div/h2');
     // ----- create new section
+    this.neworderButton = page.locator('//button//span[text()="New Order"]');
     this.prePaymentButton = page.locator("//span[text()='Pre-Payment']");
     this.invoiceButton = page.locator("//span[text()='Invoice']");
     this.appointmentButton = page.locator('//button//span[text()="Appt."]');
@@ -74,6 +76,11 @@ export class PatientViewPage {
     const text = await element.textContent();
     // Remove all periods from the text
     return text ? text.replace(/\./g, '').trim() : '';
+  }
+
+  async click_new_order_button(): Promise<void> {
+    this.neworderButton.click();
+    // ]);
   }
 
   async click_invoice_button(): Promise<void> {
