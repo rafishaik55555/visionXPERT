@@ -1,6 +1,5 @@
 import { test, expect } from 'src/hooks/BaseTest';
 import { standardContactsOrderTestData } from 'src/tests/resources/test-data/rx-order/standardContactsOrderTestData';
-import { eyeglassesOrderTestData } from 'src/tests/resources/test-data/rx-order/eyeglassesOrderTestData';
 
 test.describe('User can open modals for all order types: Eyeglasses, Standard/Custom Contacts, Frame Only', { tag: '@smoke' }, () => {
   test('[]', async (
