@@ -1,6 +1,5 @@
 import { test } from 'src/hooks/BaseTest';
 import { loadProduct } from 'utils/productLoader';
-// import type { ServiceProductList } from 'types';
 import type { MiscellaneousProductList, ServiceProductList } from 'types';
 import { eyeglassesOrderTestData } from 'src/tests/resources/test-data/rx-order/eyeglassesOrderTestData';
 
