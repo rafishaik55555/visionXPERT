@@ -1,5 +1,5 @@
 import { BaseOrder } from '@pages/order/BaseOrder';
-import { Locator, Page } from '@playwright/test';
+import type { Locator, Page, Response as PWResponse } from '@playwright/test';
 
 export class StandardContactsOrder extends BaseOrder {
   private standardContactsHeader!: Locator;
@@ -7,6 +7,8 @@ export class StandardContactsOrder extends BaseOrder {
   private eligibleBenefitsButton!: Locator;
   private importRxButton!: Locator;
   private medicalNecessityInput!: Locator;
+
+  private static readonly SAVE_PATH = /\/Uprise\/PMS\/EditRxOrderStandardContacts\/Save$/;
 
   constructor(page: Page) {
     super(page); // Calls the BaseOrder constructor
@@ -20,7 +22,6 @@ export class StandardContactsOrder extends BaseOrder {
     this.eligibleBenefitsButton = this.frame.locator('button:has-text(\'Eligible Benefits\')');
     this.importRxButton = this.frame.locator('button:has-text(\'Import Rx\')');
     this.medicalNecessityInput = this.frame.locator('//label[contains(text(), \'Medical Necessity\') and contains(@class, \'x-form-item-label-top\')]/ancestor::td/table/descendant::input');
-
     const OD_OS_DROPDOWN_NAMES = ['Lens Product', 'UPC', 'Series', 'Unit/Pack', 'Base Curve', 'Diameter', 'Sphere', 'Color'];
 
     for (const eye of ['OD', 'OS']) {
@@ -30,6 +31,23 @@ export class StandardContactsOrder extends BaseOrder {
         this.dropdownTriggers[key] = this.getPrescriptionContactsDropdownTrigger(eye, dropdownName);
       }
     }
+  }
+
+  async clickSaveAndWait200(): Promise<PWResponse> {
+    const [resp] = await Promise.all([
+      this.page.waitForResponse(r => {
+        try {
+          const u = new URL(r.url());
+          return StandardContactsOrder.SAVE_PATH.test(u.pathname) &&
+                 r.request().method() === 'POST' &&
+                 r.status() === 200;
+        } catch {
+          return false;
+        }
+      }),
+      this.clickRxOrderActionButton('Save')
+    ]);
+    return resp;
   }
 
   private getPrescriptionContactsDropdownTrigger(eye: string, dropdownName: string): Locator {
