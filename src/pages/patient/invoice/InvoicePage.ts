@@ -6,7 +6,7 @@ export class InvoicePage {
     this.testdata = testdata ?? {};
     // ===== Invoice Header =====
     this.invoiceHeader = this.page.locator('//heading4[contains(text(), "Invoice")]');
-    this.invoiceNumber = this.page.locator('//heading4[contains(text(), "Invoice")]/text()[2]');
+    this.invoiceNumber = this.page.locator('//div[@id="invoicePage"]//h4[contains(text(), "Invoice")]');
     this.invoiceStatusBadge = this.page.locator('//button[.//span[normalize-space()="Open" or normalize-space()="Posted"]]');
     this.patientName = this.page.locator('//div[@id="invoicePage"]//h2[contains(@class, "MuiTypography-root")]');
     this.patientImage = this.page.locator('//div[@id="invoicePage"]//div[contains(@class, "MuiAvatar-root")]');
@@ -43,6 +43,9 @@ export class InvoicePage {
     this.totalBalance = this.page.locator('(//div[@id="invoice-table"]/following-sibling::div//span[text()="Total"]/parent::div/following-sibling::div//span)[11]');
     this.totalPaidAmount = this.page.locator('(//div[@id="invoice-table"]/following-sibling::div//span[text()="Total"]/parent::div/following-sibling::div//span)[10]');
     this.productCodeTextField = this.page.locator('(//div[@class="ag-center-cols-container"]//span[contains(@id, "cell-procedureProductCodes")]//input)[1]');
+    this.insuranceDxDropdown = this.page.locator('(//div[@col-id="insuranceDx"]//input)[2]');
+    this.usualCustFeeInput = this.page.locator('(//div[@col-id="usualAndCustomaryFee"]//input)[2]');
+    this.insAdjustmentLabel = this.page.locator('(//div[@col-id="insuranceAdjustments"]//span)[2]');
 
     // ===== Write-Off Table =====
     this.writeOffReasonDropdown = this.page.locator('//div[@aria-label="Reason"]');
@@ -54,6 +57,7 @@ export class InvoicePage {
     this.addNoteButton = this.page.locator('button:has-text("Add note")');
 
     // ===== Footer Actions =====
+    this.diagnosisCodesModifiersLink = this.page.locator('//button[normalize-space(.)="Diagnosis Codes/Modifiers"]');
     this.deleteLink = this.page.locator('button:has-text("Delete")');
     this.saveButton = this.page.locator('button:has-text("Save")');
     this.postButton = this.page.locator('button:has-text("Post")');
@@ -88,7 +92,6 @@ export class InvoicePage {
   private addWriteOffButton: Locator;
   private addReturnButton: Locator;
   private addTransferResponsibilityButton: Locator;
-  private productCodeTextField: Locator;
 
   // ===== Invoice Table =====
   private invoiceTable: Locator;
@@ -99,6 +102,10 @@ export class InvoicePage {
   private totalTax: Locator;
   private totalBalance: Locator;
   private totalPaidAmount: Locator;
+  private productCodeTextField: Locator;
+  private insuranceDxDropdown: Locator;
+  private usualCustFeeInput: Locator;
+  private insAdjustmentLabel: Locator;
 
   // ===== Write-Off Table =====
   private writeOffReasonDropdown: Locator;
@@ -110,6 +117,7 @@ export class InvoicePage {
   private addNoteButton: Locator;
 
   // ===== Footer Actions =====
+  private diagnosisCodesModifiersLink: Locator;
   private deleteLink: Locator;
   private saveButton: Locator;
   private postButton: Locator;
@@ -488,4 +496,34 @@ export class InvoicePage {
     const expectedBalance = responsibility + payments + adjustments + tax;
     expect(actualBalance).toBe(expectedBalance);
   }
+
+  async setInsuranceDx(insuranceOption: string): Promise<void> {
+    await this.insuranceDxDropdown.waitFor({ state: 'attached' });
+    await this.insuranceDxDropdown.pressSequentially(insuranceOption, { delay: 100 });
+    await this.insuranceDxDropdown.press('ArrowDown');
+    await this.insuranceDxDropdown.press('Enter');
+  }
+
+  async setUsualCustFee(usualCustFee: string): Promise<void> {
+    await this.usualCustFeeInput.waitFor({ state: 'attached' });
+    await this.usualCustFeeInput.fill(usualCustFee);
+    await this.usualCustFeeInput.press('Tab');
+  }
+
+  async clickDiagnosisCodesModifiersLink(): Promise<void> {
+    await this.diagnosisCodesModifiersLink.click();
+  }
+
+  async getInvoiceNumber(): Promise<string> {
+    const invoiceNumberText = await this.invoiceNumber.textContent();
+    if (!invoiceNumberText) return '';
+    const match = invoiceNumberText.match(/\d+/);
+    return match ? match[0] : '';
+  }
+
+  async getInsuranceAdjustment(): Promise<string> {
+    const insuranceAdjustmentText = await this.insAdjustmentLabel.textContent();
+    return insuranceAdjustmentText ? insuranceAdjustmentText.trim() : '';
+  }
+
 }

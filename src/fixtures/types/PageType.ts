@@ -29,6 +29,11 @@ import { InvoiceReturnModalPage } from '@pages/patient/invoice/return-and-refund
 import { SetupTabPage } from '@pages/settings/ordering-tab/SetupTabPage';
 import { CatalogsTabPage } from '@pages/settings/ordering-tab/CatalogsTabPage';
 import { ImportSpectacleLensesPage } from '@pages/settings/ordering-tab/ImportSpectacleLensesPage';
+import { DiagnosisCodesModifiersModalPage } from '@pages/patient/invoice/diagnosis-codes-modifiers/DiagnosisCodesModifiersModalPage';
+import { ClaimsTrackingPage } from '@pages/claims/ClaimsTrackingPage';
+import { RemittanceTrackingPage } from '@pages/claims/RemittanceTrackingPage';
+import { ClaimsSummaryPage } from '@pages/claims/ClaimsSummaryPage';
+import { RemittanceSummaryPage } from '@pages/claims/RemittanceSummaryPage';
 
 
 export interface PageFixtures {
@@ -39,6 +44,7 @@ export interface PageFixtures {
   patientSearchModal: PatientSearchModal;
   patientAdvanceSearchPage: PatientAdvanceSearchPage;
   invoicePage: InvoicePage;
+  diagnosisCodesModifiersModalPage: DiagnosisCodesModifiersModalPage;
 
   // appointment POM
   appointmentModalPage: AppointmentModalPage;
@@ -91,6 +97,12 @@ export interface PageFixtures {
 
   // settings > setup > user management
   createNewUserAndStaffPage: CeateNewUserAndStaffPage;
+
+  // claims POM
+  claimsTrackingPage: ClaimsTrackingPage;
+  remittanceTrackingPage: RemittanceTrackingPage;
+  claimsSummaryPage: ClaimsSummaryPage;
+  remittanceSummaryPage: RemittanceSummaryPage;
 
 }
 

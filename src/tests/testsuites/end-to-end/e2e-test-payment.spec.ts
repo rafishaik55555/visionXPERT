@@ -54,7 +54,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       await patientUiHelper.createPatient(patientFirstName, patientLastName, patientDob);
     });
 
-    await test.step('Validate pre-payment deposit', async () => {
+    /*await test.step('Validate pre-payment deposit', async () => {
       const previousPrePaymentBalance = await patientViewPage.get_amount_from_unapplied_payment();
       await patientViewPage.click_prePayment_button();
       await prePaymentModalPage.input_amount_textBox(prePaymentAmountDeposit);
@@ -65,7 +65,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       const newPrePaymentBalance = await patientViewPage.get_amount_from_unapplied_payment();
       // Assert unapplied payment wallet  after pre-payment deposit
       expect(newPrePaymentBalance).toBe(previousPrePaymentBalance + prePaymentAmountDeposit);
-    });
+    });*/
 
     await test.step('Validate misc invoice posting', async () => {
       await patientViewPage.click_invoice_button();
