@@ -18,7 +18,9 @@ export class PatientViewPage {
   private readonly unappliedPaymentOption: Locator;
   private readonly postPaymentButton: Locator;
   private readonly paymentNoteInput: Locator;
-  private readonly invoicesButton: Locator
+  private readonly invoicesButton: Locator;
+  private readonly newOrderButton: Locator;
+  private readonly ordersButton: Locator;
 
   constructor(private page: Page) {
     // ----- tab section
@@ -42,9 +44,10 @@ export class PatientViewPage {
     this.paymentMethodDropdown = page.locator("//div[@id='mui-component-select-payments.0.paymentMethod']");
     this.unappliedPaymentOption = page.locator("//li[normalize-space()='Unapplied Payments']");
     this.postPaymentButton = page.locator("//button[normalize-space()='Post Payment']");
+    this.newOrderButton = page.locator("//button[normalize-space()='New Order']");
+    this.ordersButton = page.locator('//button//span[text()="Orders"]');
     /* Invoice section */
     this.invoicesButton = page.locator("//button[normalize-space()='Invoices']");
-
   }
 
   async get_appointment_date_and_time_label_element(): Promise<Locator> {
@@ -82,26 +85,33 @@ export class PatientViewPage {
     await element.click();
   }
 
-async select_procedure_code_92004(): Promise<void> {
-  const input = this.procedureCodeInput;
-  const option = this.procedureCodeOption;
-  await input.waitFor({ state: 'visible' });
-  await input.click();
-  await input.fill('92004'); 
-  await option.waitFor({ state: 'visible' });
-  await option.click();
-}
+  async click_create_new_order_button(): Promise<void> {
+    const element = this.newOrderButton;
+    await element.waitFor({ state: 'attached' });
+    await element.waitFor({ state: 'visible' });
+    await element.click();
+  }
 
-async select_doctor_automation(): Promise<void> {
-  const input = this.doctorDropdownInput;
-  const option = this.automationDoctorOption;
+  async select_procedure_code_92004(): Promise<void> {
+    const input = this.procedureCodeInput;
+    const option = this.procedureCodeOption;
+    await input.waitFor({ state: 'visible' });
+    await input.click();
+    await input.fill('92004');
+    await option.waitFor({ state: 'visible' });
+    await option.click();
+  }
 
-  await input.waitFor({ state: 'visible' });
-  await input.click();
-  await input.fill('Automation'); 
-  await option.waitFor({ state: 'visible' });
-  await option.click();
-}
+  async select_doctor_automation(): Promise<void> {
+    const input = this.doctorDropdownInput;
+    const option = this.automationDoctorOption;
+
+    await input.waitFor({ state: 'visible' });
+    await input.click();
+    await input.fill('Automation');
+    await option.waitFor({ state: 'visible' });
+    await option.click();
+  }
 
   async click_prePayment_button(): Promise<void> {
     await Promise.all([
@@ -124,7 +134,7 @@ async select_doctor_automation(): Promise<void> {
     const delayMs = 500;
     for (let i = 0; i < maxRetries; i++) {
       const amountText = await element.innerText();
-      const match = amountText.match(/([\d,]+(?:\.\d+)?)/); ;
+      const match = amountText.match(/([\d,]+(?:\.\d+)?)/);
       // If match is null or the text is just a dash, poll again
       if (match && match[0] !== '-') {
         // Remove commas and parse as float
@@ -147,50 +157,56 @@ async select_doctor_automation(): Promise<void> {
   }
 
   async click_professional_service_button(): Promise<void> {
-  const element = this.professionalServiceButton;
-  await element.waitFor({ state: 'attached' });
-  await element.waitFor({ state: 'visible' });
-  await element.click();
-}
-
-async click_payment_button(): Promise<void> {
-  const button = this.paymentButton;
-  await button.waitFor({ state: 'visible' });
-  await button.click();
-}
-
-async submit_payment_details(amount: string, method: string, note?: string): Promise<void> {
-  await this.paymentAmountInput.waitFor({ state: 'visible' });
-  await this.paymentAmountInput.fill(amount);
-  await this.paymentMethodDropdown.waitFor({ state: 'visible' });
-  await this.paymentMethodDropdown.click();
-  const methodOption = this.page.locator(`//li[normalize-space()='${method}']`);
-  await methodOption.waitFor({ state: 'visible' });
-  await methodOption.click();
-  if (note) {
-    await this.paymentNoteInput.waitFor({ state: 'visible' });
-    await this.paymentNoteInput.fill(note);
+    const element = this.professionalServiceButton;
+    await element.waitFor({ state: 'attached' });
+    await element.waitFor({ state: 'visible' });
+    await element.click();
   }
-  await this.postPaymentButton.waitFor({ state: 'visible' });
-  await this.postPaymentButton.click();
-}
 
-async click_patient_tab_xIcon(fullName: string): Promise<void> {
+  async click_payment_button(): Promise<void> {
+    const button = this.paymentButton;
+    await button.waitFor({ state: 'visible' });
+    await button.click();
+  }
+
+  async submit_payment_details(amount: string, method: string, note?: string): Promise<void> {
+    await this.paymentAmountInput.waitFor({ state: 'visible' });
+    await this.paymentAmountInput.fill(amount);
+    await this.paymentMethodDropdown.waitFor({ state: 'visible' });
+    await this.paymentMethodDropdown.click();
+    const methodOption = this.page.locator(`//li[normalize-space()='${method}']`);
+    await methodOption.waitFor({ state: 'visible' });
+    await methodOption.click();
+    if (note) {
+      await this.paymentNoteInput.waitFor({ state: 'visible' });
+      await this.paymentNoteInput.fill(note);
+    }
+    await this.postPaymentButton.waitFor({ state: 'visible' });
+    await this.postPaymentButton.click();
+  }
+
+  async click_patient_tab_xIcon(fullName: string): Promise<void> {
     fullName = fullName.length > 20 ? fullName.substring(0, 20) : fullName;
     const element = this.page.locator(`//span[contains(text(), "${fullName}")]//following-sibling::div`);
     await element.click();
   }
 
-async click_invoices_button(): Promise<void> {
-  await this.invoicesButton.waitFor({ state: 'visible' });
-  await this.invoicesButton.click();
-}
+  async click_invoices_button(): Promise<void> {
+    await this.invoicesButton.waitFor({ state: 'visible' });
+    await this.invoicesButton.click();
+  }
 
-async clickDesiredInvoiceLink(invoiceNumber: string): Promise<void> {
-  const element = this.page.locator(`//span[text()="${invoiceNumber}"]`);
-  await element.waitFor({ state: 'attached' });
-  await element.waitFor({ state: 'visible' });
-  await element.click();
-}
+  async clickDesiredInvoiceLink(invoiceNumber: string): Promise<void> {
+    const element = this.page.locator(`//span[text()="${invoiceNumber}"]`);
+    await element.waitFor({ state: 'attached' });
+    await element.waitFor({ state: 'visible' });
+    await element.click();
+  }
+
+  async click_orders_tab(): Promise<void> {
+    const tab = this.ordersButton;
+    await tab.waitFor({ state: 'visible' });
+    await tab.click();
+  }
 
 }
