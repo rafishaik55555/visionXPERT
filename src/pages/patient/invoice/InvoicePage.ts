@@ -323,12 +323,11 @@ export class InvoicePage {
   }
 
   async setMiscCodeAndProvider(productCode: string, provider: string, price?: number) {
-    // Click the Misc button first
+    // Click the Misc button
     await this.addMiscButton.click();
     await this.page.waitForTimeout(1000);
 
-    // Use CSS selectors for the error state inputs
-    const productInput = this.page.locator('(//div[@class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl MuiInputBase-adornedStart MuiInputBase-adornedEnd MuiAutocomplete-inputRoot showSelectionAsText css-13wkdrr"]//button[@title="Open"]//*[name()="svg"]//*[name()="path" and contains(@fill-rule,"evenodd")])').last();
+    const productInput = this.page.locator('(//div[contains(@class, "Mui-error")]//button[@title="Open"]').last();
     const providerInput = this.page.locator('//button[@title="Close"]//*[name()="svg"]').last();
 
     // Fill product code

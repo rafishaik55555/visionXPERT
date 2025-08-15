@@ -73,7 +73,6 @@ export class PatientViewPage {
 
   async click_new_order_button(): Promise<void> {
     this.neworderButton.click();
-    // ]);
   }
 
   async click_invoice_button(): Promise<void> {
