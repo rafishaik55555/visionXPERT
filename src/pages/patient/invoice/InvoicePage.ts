@@ -309,15 +309,6 @@ export class InvoicePage {
     await procedureElem.press('Enter');
   }
 
-  // async setInsuranceDx() {
-  //   const insuranceDropdownElem = this.page.locator(`//div[@class='MuiFormControl-root MuiFormControl-fullWidth MuiTextField-root css-1ow9d5s']//button[@title='Open']//*[name()='svg']//*[name()='path' and contains(@fill-rule,'evenodd')]`);
-  //   await insuranceDropdownElem.waitFor({ state: 'attached' });
-  //   await insuranceDropdownElem.click();
-  //   const dropdownOption = this.page.locator('.MuiAutocomplete-popper li').first();
-  //   await dropdownOption.waitFor({ state: 'visible', timeout: 5000 });
-  //   await dropdownOption.click();
-  // }
-
   async setMiscCodeAndProvider(productCode: string, provider: string, price?: number) {
     // Click the Misc button
     await this.addMiscButton.click();
