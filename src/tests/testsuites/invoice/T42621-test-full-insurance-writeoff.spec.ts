@@ -51,7 +51,7 @@ test.describe(
 
         
         
-        // // Create a RX order
+        // // Create a RX order- this code will be commented out due to a bug in rx order creation
         // await patientViewPage.click_create_new_order_button();
         // await prescriptionOrderModal.verifyModalIsVisible();
         // await prescriptionOrderModal.selectPrescriptionType(prescriptionType);
@@ -88,6 +88,7 @@ test.describe(
         await page.waitForTimeout(2000);
         await invoicePage.clickAddProfessionalService();
         await invoicePage.setProductCodeAndProcedureByIndex(procedure, provider, '2');
+        await invoicePage.setInsuranceDx("ENV-TESTPAYER");
 
       });
 
@@ -107,7 +108,7 @@ test.describe(
 
       await test.step('Write-off invoice', async () => {
         await invoicePage.clickAddWriteOff();
-        await invoicePage.fillPatientWriteOff(procedure, "30");
+        await invoicePage.fillInsuranceWriteOff(procedure, '300');
         await invoicePage.selectWriteOffReason();
         await invoicePage.saveWriteOff();
       });
