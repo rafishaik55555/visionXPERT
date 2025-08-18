@@ -3,10 +3,10 @@ import { loadProduct } from 'utils/productLoader';
 import type { ServiceProductList } from 'types';
 
 test.describe(
-  'Invoice > Write Off Verify that the write-off is applied in invoices with pending payments and discounts.',
-  { tag: '@e2e' },
+  'GEM-T44968  Invoice > Write Off Verify that the Insurance and Patient Responsibility are updated after returning all items.',
+  { tag: '@invoice' },
   () => {
-    test('[T44974]', async ({
+    test('[T44968]', async ({
       loginPage,
       leftPanelPage,
       patientViewPage,
@@ -16,6 +16,7 @@ test.describe(
       randomDataGenerator,
       headerPage,
       page,
+      invoiceReturnModalPage
     }) => {
       const patientFirstName = await randomDataGenerator.generateRandomFirstName();
       const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
@@ -30,6 +31,7 @@ test.describe(
 
         const serviceProducts: ServiceProductList = loadProduct('professional-services');
         const product = serviceProducts.Service1;
+
         procedure = product.ProductName;
         provider = product.Provider;
       });
@@ -64,6 +66,19 @@ test.describe(
         await invoicePage.verifyPatientWriteOffBalanceCalculation();
       });
 
+      await test.step('Return invoice line', async () => {
+        await invoicePage.clickAddReturnButton();
+      });
+
+      await test.step('Return invoice line', async () => {
+        await invoiceReturnModalPage.clickItemCheckBox(procedure);
+        await invoiceReturnModalPage.selectReason(procedure, 'Billing Error'); //Create data file for reasons
+        await invoiceReturnModalPage.clickSaveButton();
+      });
+
+      await test.step('Assert Patient balance is updated', async () => {
+        await invoicePage.verifyPatientWriteOffBalanceCalculation();
+      });
     });
   }
 );

@@ -7,22 +7,33 @@ test('User can create and edit an Eyeglasses order', async ({
   dashBoardPage,
   prescriptionOrderModal,
   frameOnlyOrder,
-  patientSearchModal
+  leftPanelPage,
+  headerPage,
+  patientSearchPage,
+  patientUiHelper,
+  randomDataGenerator,
+  patientViewPage
 }) => {
+  const patientFirstName = await randomDataGenerator.generateRandomFirstName();
+  const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
+  const patientDob = await randomDataGenerator.generateRandomBirthday();
+
   const { prescriptionType, frame } = frameOnlyOrderTestData;
 
-  await loginPage.navigate();
-  await loginPage.login();
-  await expect(page).toHaveURL(/dashboard/);
+  await test.step('Login to application', async () => {
+    await loginPage.navigate();
+    await loginPage.login();
+  });
 
-  await dashBoardPage.clickOrderButton();
+  await test.step('Create new patient', async () => {
+    await leftPanelPage.click_patient_button();
+    await headerPage.click_searchPatient_link();
+    await headerPage.set_searchPatient_textBox('test');
+    await patientSearchPage.click_newPatient_button();
+    await patientUiHelper.createPatient(patientFirstName, patientLastName, patientDob);
+  });
 
-  await patientSearchModal.verifyModalIsVisible();
-  await patientSearchModal.searchPatient();
-  await patientSearchModal.selectPatientById('1216871821');
-  await patientSearchModal.isNextButtonEnabled();
-  await patientSearchModal.clickNext();
-
+  await patientViewPage.click_create_new_order_button();
   await prescriptionOrderModal.verifyModalIsVisible();
   await prescriptionOrderModal.selectPrescriptionType(prescriptionType);
 

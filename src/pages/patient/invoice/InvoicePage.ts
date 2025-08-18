@@ -272,17 +272,29 @@ export class InvoicePage {
     await this.invoiceHeader.waitFor({ state: 'visible' });
   }
 
-  async setProductCodebyIndex(productCode: string, itemNumber: string) {
-    const element = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id, "cell-procedureProductCodes")]//input)['${itemNumber}']`);
-    await element.pressSequentially(productCode, { delay: 100 });
-    await element.press('ArrowDown');
-    await Promise.all([
-      this.page.waitForResponse(resp =>
-        resp.url().includes('/SalesTax/CalculateSalesTax') && resp.status() === 200
-      ),
-      await element.press('Enter')
-    ]);
-  }
+async setProductCodebyIndex(productCode: string, itemNumber: number) {
+  const element = this.page
+    .locator('//div[@class="ag-center-cols-container"]//span[contains(@id, "cell-procedureProductCodes")]//input')
+    .nth(itemNumber - 1); 
+
+  await element.focus();
+  await element.fill(''); // Clear existing value
+  await element.pressSequentially(productCode, { delay: 100 });
+
+  // Wait for dropdown to be visible before pressing ArrowDown
+  await this.page.waitForSelector('.dropdown-selector-or-option-class', { timeout: 5000 }).catch(() => {});
+  
+  const salesTaxPromise = this.page.waitForResponse(resp =>
+    resp.url().includes('/SalesTax/CalculateSalesTax') && resp.status() === 200,
+    { timeout: 10000 }
+  );
+
+  await element.press('ArrowDown');
+  await element.press('Enter');
+
+  await salesTaxPromise;
+}
+
 
   async setProductCodeAndProcedureByIndex(productCode: string, procedure: string, itemNumber: string) {
     const productCodeElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[1]//input)['${itemNumber}']`).first();
