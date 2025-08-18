@@ -49,7 +49,7 @@ export class InvoicePage {
     // ===== Write-Off Table =====
     this.writeOffReasonDropdown = this.page.locator('//div[@aria-label="Reason"]');
     this.allowableRateReason = this.page.locator(`//li[.//span[normalize-space(text())='Allowable Rate']]`);
-    this.writeOffSaveButton = this.page.locator(`//div[contains(@id, 'LuxDrawerResizable')]//button[normalize-space(text())='Save']`)
+    this.writeOffSaveButton = this.page.locator(`//div[contains(@id, 'LuxDrawerResizable')]//button[normalize-space(text())='Save']`);
 
     // ===== Notes Section =====
     this.notesSection = this.page.locator('');
@@ -283,6 +283,19 @@ export class InvoicePage {
     ]);
   }
 
+  async setMiscCode(miscCodeElemCode: string) {
+    const miscCodeElem = this.page.locator(`(//div[@col-id="procedureProductCodes"]//input)[4]`);
+    await miscCodeElem.waitFor({ state: 'visible', timeout: 10000 });
+    await miscCodeElem.click();
+    await miscCodeElem.fill(miscCodeElemCode);
+    await miscCodeElem.focus();
+    // Wait for dropdown options to appear and select the first option
+    const dropdownOption = this.page.locator('.MuiAutocomplete-popper li').first();
+    await dropdownOption.waitFor({ state: 'visible', timeout: 5000 });
+    await dropdownOption.click();
+  }
+
+
   async setProductCodeAndProcedureByIndex(productCode: string, procedure: string, itemNumber: string) {
     const productCodeElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[1]//input)['${itemNumber}']`).first();
     const procedureElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[2]//input)['${itemNumber}']`).first();
@@ -294,6 +307,37 @@ export class InvoicePage {
     await procedureElem.pressSequentially(procedure, { delay: 100 });
     await procedureElem.press('ArrowDown');
     await procedureElem.press('Enter');
+  }
+
+  async setMiscCodeAndProvider(productCode: string, provider: string, price?: number) {
+    // Click the Misc button
+    await this.addMiscButton.click();
+    await this.page.waitForTimeout(1000);
+
+    const productInput = this.page.locator('(//div[contains(@class, "Mui-error")]//button[@title="Open"]').last();
+    const providerInput = this.page.locator('//button[@title="Close"]//*[name()="svg"]').last();
+
+    // Fill product code
+    await productInput.waitFor({ state: 'visible' });
+    await productInput.click();
+    await productInput.fill(productCode);
+    await this.page.keyboard.press('Enter');
+
+    // Fill provider
+    await providerInput.waitFor({ state: 'visible' });
+    await providerInput.click();
+    await providerInput.fill(provider);
+    await this.page.keyboard.press('Enter');
+
+    // Fill price if provided
+    if (price) {
+      const priceField = this.page.locator('input[type="text"]').filter({ hasText: /^\$/ }).last();
+      await priceField.waitFor({ state: 'visible' });
+      await priceField.click();
+      await priceField.clear();
+      await priceField.fill(price.toString());
+      await this.page.keyboard.press('Enter');
+    }
   }
 
   // Handles selecting an option from a dynamically generated MUI dropdown panel.
@@ -350,7 +394,7 @@ export class InvoicePage {
     const usualCustFee = parseFloat(usualCustFeeText.replace(/[^\d.-]/g, ''));
 
     // Get the discount value
-    const discountElement = this.page.locator("//div[@col-id='patientAdjustments']//button");
+    const discountElement = this.page.locator('//div[@col-id=\'patientAdjustments\']//button');
     const discountText = await discountElement.innerText() || '0';
     const discount = parseFloat(discountText.replace(/[^\d.-]/g, ''));
 
@@ -435,9 +479,7 @@ export class InvoicePage {
     const adjustments = await this.getNormalizedAmount(this.discountsAmount);
     const tax = await this.getNormalizedAmount(this.taxAmount);
     const actualBalance = await this.getNormalizedAmount(this.totalPatientBalanceAmount);
-
     const expectedBalance = responsibility + payments + adjustments + tax;
-
     expect(actualBalance).toBe(expectedBalance);
   }
 
