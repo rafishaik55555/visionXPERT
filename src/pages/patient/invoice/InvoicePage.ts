@@ -10,7 +10,6 @@ export class InvoicePage {
     this.invoiceStatusBadge = this.page.locator('//button[.//span[normalize-space()="Open" or normalize-space()="Posted"]]');
     this.patientName = this.page.locator('//div[@id="invoicePage"]//h2[contains(@class, "MuiTypography-root")]');
     this.patientImage = this.page.locator('//div[@id="invoicePage"]//div[contains(@class, "MuiAvatar-root")]');
-
     // ===== Patient Info Panel =====
     this.accountBalanceText = this.page.locator('//span[normalize-space(.)="Account Balance:"]/following-sibling::span//span[contains(@class, "MuiTypography-headline")]');
     this.locationText = this.page.locator('//span[normalize-space(.)="Location:"]/following-sibling::span');
@@ -39,7 +38,7 @@ export class InvoicePage {
     this.magnifyingGlassIcon = this.page.locator('');
     this.totalCustFee = this.page.locator('');
     this.totalDiscount = this.page.locator('');
-    this.totalTax = this.page.locator('');
+    this.totalTax = this.page.locator('(//div[@id="invoice-table"]/following-sibling::div//span[text()="Total"]/parent::div/following-sibling::div//span)[9]');
     this.totalBalance = this.page.locator('(//div[@id="invoice-table"]/following-sibling::div//span[text()="Total"]/parent::div/following-sibling::div//span)[11]');
     this.totalPaidAmount = this.page.locator('(//div[@id="invoice-table"]/following-sibling::div//span[text()="Total"]/parent::div/following-sibling::div//span)[10]');
     this.productCodeTextField = this.page.locator('(//div[@class="ag-center-cols-container"]//span[contains(@id, "cell-procedureProductCodes")]//input)[1]');
@@ -481,6 +480,13 @@ async setProductCodebyIndex(productCode: string, itemNumber: number) {
   async getInsuranceAdjustment(): Promise<string> {
     const insuranceAdjustmentText = await this.insAdjustmentLabel.textContent();
     return insuranceAdjustmentText ? insuranceAdjustmentText.trim() : '';
+  }
+
+  async getTotalTaxAmount(): Promise<number> {
+    const amountText = await this.totalTax.innerText();
+    const match = amountText.match(/([\d,]+(?:\.\d+)?)/);
+    const amount = match ? parseFloat(match[1].replace(/,/g, '')) : 0;
+    return amount;
   }
 
 }
