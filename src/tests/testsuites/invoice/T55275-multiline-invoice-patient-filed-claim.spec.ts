@@ -109,7 +109,7 @@ test.describe ('Invoice > Verify user is able to post an Invoice containing an R
         await invoicePage.setProductCodeAndProcedureByIndex(procedure, provider, '1');
         await invoicePage.setInsuranceDx('ENV TESTPAYER88 (Primary)');
         await invoicePage.clickAddMiscButton();
-        await invoicePage.setProductCodebyIndex(miscProduct, provider);
+        await invoicePage.setMiscCode(miscProduct);
         await invoicePage.clickPost();
         await page.waitForTimeout(15000);
         await page.reload();

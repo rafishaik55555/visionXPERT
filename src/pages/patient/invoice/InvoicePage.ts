@@ -273,16 +273,28 @@ export class InvoicePage {
 
   async setProductCodebyIndex(productCode: string, itemNumber: string) {
     const element = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id, "cell-procedureProductCodes")]//input)['${itemNumber}']`);
+    await element.pressSequentially(productCode, { delay: 100 });
+    await element.press('ArrowDown');
+    await Promise.all([
+      this.page.waitForResponse(resp =>
+        resp.url().includes('/SalesTax/CalculateSalesTax') && resp.status() === 200
+      ),
+      await element.press('Enter')
+    ]);
+  }
+
+  async setMiscCode(miscCodeElemCode: string) {
     const miscCodeElem = this.page.locator(`(//div[@col-id="procedureProductCodes"]//input)[4]`);
     await miscCodeElem.waitFor({ state: 'visible', timeout: 10000 });
     await miscCodeElem.click();
-    await miscCodeElem.fill(productCode);
+    await miscCodeElem.fill(miscCodeElemCode);
     await miscCodeElem.focus();
     // Wait for dropdown options to appear and select the first option
     const dropdownOption = this.page.locator('.MuiAutocomplete-popper li').first();
     await dropdownOption.waitFor({ state: 'visible', timeout: 5000 });
     await dropdownOption.click();
   }
+
 
   async setProductCodeAndProcedureByIndex(productCode: string, procedure: string, itemNumber: string) {
     const productCodeElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[1]//input)['${itemNumber}']`).first();
