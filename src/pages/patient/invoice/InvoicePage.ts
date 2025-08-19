@@ -402,25 +402,15 @@ async setProductCodebyIndex(productCode: string, itemNumber: number) {
     return isNaN(num) ? defaultValue : num;
   }
 
-  async fillInsuranceWriteOff(serviceName: string, amount: string): Promise<void> {
-    const name = serviceName.replace(/^\s*\d+\s*[:.\-]?\s*/, '').trim();
-
-    await this.page.getByRole('heading', { name: 'Write Off' }).waitFor();
-    const modal = this.page.locator('#write-off-table');
-    await modal.waitFor();
-
-    const row = modal.locator('div[role="row"]').filter({
-      has: modal.locator('div[role="gridcell"][col-id="product"]').filter({ hasText: name })
-    }).first();
-
-    const cell = row.locator('div[role="gridcell"][col-id="insuranceWriteOff"]');
-    await cell.scrollIntoViewIfNeeded();
-
-    await cell.dblclick();
-    const input = cell.locator('input.MuiInputBase-input, input.MuiOutlinedInput-input');
-    await input.fill(amount);
-    await this.page.keyboard.press('Enter').catch(() => {});
-  }
+    getInsuranceWriteOffInputByServiceName(serviceName: string): Locator {
+      return this.page.locator(
+        `//div[@id='write-off-table']//div[@role='gridcell' and @col-id='product'][contains(normalize-space(.),"${serviceName}")]/ancestor::div[@role='row']//div[@role='gridcell' and @col-id='insuranceWriteOff']//input[contains(@class,'MuiInputBase-input')]`
+      );
+    }
+    async fillInsuranceWriteOff(serviceName: string, amount: string): Promise<void> {
+      const input = this.getInsuranceWriteOffInputByServiceName(serviceName);
+      await input.fill(amount);
+    }
 
   getPatientWriteOffInputByServiceName(serviceName: string): Locator {
     return this.page.locator(
