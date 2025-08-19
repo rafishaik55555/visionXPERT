@@ -5,7 +5,7 @@ import { eyeglassesOrderTestData } from 'src/tests/resources/test-data/rx-order/
 
 test.describe ('Invoice > Verify user is able to post an Invoice containing an RxOrder(Eyeglasses), Professional Service and a Misc Item all billed to Patient Filed Claim', { tag: '@invoice' },
   () => {
-    test('[T55280]', async ({
+    test('[T55275]', async ({
 
       loginPage,
       leftPanelPage,
@@ -107,7 +107,7 @@ test.describe ('Invoice > Verify user is able to post an Invoice containing an R
         await page.waitForTimeout(2000);
         await invoicePage.clickAddProfessionalService();
         await invoicePage.setProductCodeAndProcedureByIndex(procedure, provider, '1');
-        await invoicePage.setInsuranceDx('ENV TESTPAYER88 (Primary)');
+        await invoicePage.setInsuranceDx('Patient-Filed Claim');
         await invoicePage.clickAddMiscButton();
         await invoicePage.setMiscCode(miscProduct);
         await invoicePage.clickPost();

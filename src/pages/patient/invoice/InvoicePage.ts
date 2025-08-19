@@ -61,6 +61,12 @@ export class InvoicePage {
     this.saveButton = this.page.locator('button:has-text("Save")');
     this.postButton = this.page.locator('button:has-text("Post")');
     this.paymentButton = this.page.locator('button:has-text("Payment")');
+
+    // ===== Insurance Total Balance =====
+    this.insuranceResponsibilityAmount = this.page.locator('//span[normalize-space(.)="Insurance Responsibility"]/ancestor::div[1]/following-sibling::div//span');
+    this.insurancePaymentsAmount = this.page.locator('//span[normalize-space(.)="Insurance Payments"]/ancestor::div[1]/following-sibling::div//span');
+    this.insuranceAdjustmentsAmount = this.page.locator('//span[normalize-space(.)="Adjustments"]/ancestor::div[1]/following-sibling::div//span');
+    this.totalInsuranceBalanceAmount = this.page.locator('//span[normalize-space(.)="Total Insurance Balance"]/ancestor::div[1]/following-sibling::div//span');
   }
 
   // ===== Invoice Header =====
@@ -121,6 +127,12 @@ export class InvoicePage {
   private saveButton: Locator;
   private postButton: Locator;
   private paymentButton: Locator;
+
+  // ===== Insurance Total Balance =====
+  private insuranceResponsibilityAmount: Locator;
+  private insurancePaymentsAmount: Locator;
+  private insuranceAdjustmentsAmount: Locator;
+  private totalInsuranceBalanceAmount: Locator;
 
   // ===== Utility Actions =====
   async getInvoiceStatus(): Promise<string> {
@@ -519,4 +531,13 @@ export class InvoicePage {
     return amount;
   }
 
+  async verifyInsuranceBalanceCalculation(): Promise<void> {
+    const insuranceResponsibility = await this.getNormalizedAmount(this.insuranceResponsibilityAmount);
+    const insurancePayments = await this.getNormalizedAmount(this.insurancePaymentsAmount);
+    const insuranceAdjustments = await this.getNormalizedAmount(this.insuranceAdjustmentsAmount);
+    const actualInsuranceBalance = await this.getNormalizedAmount(this.totalInsuranceBalanceAmount);
+    // Calculate expected balance: Insurance Responsibility + Insurance Payments + Adjustments
+    const expectedBalance = insuranceResponsibility + insurancePayments + insuranceAdjustments;
+    expect(actualInsuranceBalance).toBe(expectedBalance);
+  }
 }
