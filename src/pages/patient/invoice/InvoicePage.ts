@@ -404,7 +404,7 @@ async setProductCodebyIndex(productCode: string, itemNumber: number) {
 
     getInsuranceWriteOffInputByServiceName(serviceName: string): Locator {
       return this.page.locator(
-        `//div[@id='write-off-table']//div[@role='gridcell' and @col-id='product'][contains(normalize-space(.),"${serviceName}")]/ancestor::div[@role='row']//div[@role='gridcell' and @col-id='insuranceWriteOff']//input[contains(@class,'MuiInputBase-input')]`
+        `//div[@id='invoice-table']//div[@role='row'][.//div[@role='gridcell' and @col-id='procedureProductCodes'][contains(., "${serviceName}")]]//div[@role='gridcell' and @col-id='insuranceWriteOff']//input[contains(@class,'MuiInputBase-input')]`
       );
     }
     async fillInsuranceWriteOff(serviceName: string, amount: string): Promise<void> {
