@@ -482,4 +482,11 @@ async setProductCodebyIndex(productCode: string, itemNumber: number) {
     return insuranceAdjustmentText ? insuranceAdjustmentText.trim() : '';
   }
 
+   async getTotalTaxAmount(): Promise<number> {
+    const amountText = await this.totalTax.innerText();
+    const match = amountText.match(/([\d,]+(?:\.\d+)?)/);
+    const amount = match ? parseFloat(match[1].replace(/,/g, '')) : 0;
+    return amount;
+  }
+
 }
