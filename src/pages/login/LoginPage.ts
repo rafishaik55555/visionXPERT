@@ -1,5 +1,5 @@
-import { getUser } from 'utils/userSelection';
-import { loadConfig } from 'utils/configLoader';
+import { getUser } from '@config/utils/userSelection';
+import { BASE_URL } from '@config/utils/configLoader';
 import { type Page, type Locator } from '@playwright/test';
 
 export class LoginPage {
@@ -25,8 +25,7 @@ export class LoginPage {
 
   // Navigate to the login page using environment variable for BASE_URL
   async navigate() {
-    const appConfig = loadConfig<{ BaseURL: string }>('app');
-    await this.page.goto(appConfig.BaseURL);
+    await this.page.goto(BASE_URL);
   }
 
   // Perform login using credentials from environment variables

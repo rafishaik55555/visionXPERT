@@ -1,6 +1,6 @@
 import { test, expect } from 'src/hooks/BaseTest';
-import { loadProduct } from 'utils/productLoader';
-import type { MiscellaneousProductList, ServiceProductList } from 'types';
+import { loadProduct } from '@config/utils/productLoader';
+import type { MiscellaneousProductList, ServiceProductList } from '@config/types';
 
 test.describe('Payments > Unapplied Credits > Verify balances after making a Partial payment with an Unapplied Credits', { tag: '@invoice' },
   () => {

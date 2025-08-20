@@ -1,6 +1,6 @@
 import { test, expect } from 'src/hooks/BaseTest';
-import { loadProduct } from 'utils/productLoader';
-import type { ServiceProductList } from 'types';
+import { loadProduct } from '@config/utils/productLoader';
+import type { ServiceProductList } from '@config/types';
 
 test.describe(
   'Invoice > Split Code - Professional Service - Invoice > Adjustments > Create and edit Adjustments on open invoice single line',

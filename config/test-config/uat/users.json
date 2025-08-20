@@ -10,8 +10,8 @@
   },
   "OrgManager": {
     "Organization": "QA Automation Test Org #1",
-    "OrganizationId": "",
-    "Location": "",
+    "OrganizationId": "200437",
+    "Location": "LOC1 AutomationTestOrg",
     "Username": "cnorrisautomation@mailinator.com",
     "Password": "Welcome1@#!",
     "FirstName": "",

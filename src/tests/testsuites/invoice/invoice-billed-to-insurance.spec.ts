@@ -1,6 +1,6 @@
 import { test } from 'src/hooks/BaseTest';
-import { loadProduct } from 'utils/productLoader';
-import type { MiscellaneousProductList, ServiceProductList } from 'types';
+import { loadProduct } from '@config/utils/productLoader';
+import type { MiscellaneousProductList, ServiceProductList } from '@config/types';
 import { eyeglassesOrderTestData } from 'src/tests/resources/test-data/rx-order/eyeglassesOrderTestData';
 
 test.describe ('Invoice > Verify user is able to post an Invoice containing an RxOrder(Eyeglasses), Professional Service and a Misc Item all billed to Insurance', { tag: '@invoice' },
