@@ -7,11 +7,17 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Load environment-specific .env file
-dotenv.config({ path: `config/.env.${process.env.TEST_ENV || 'uat'}` });
+// Load environment-specific .env file (e.g., .env.uat)
+const testEnv = process.env.TEST_ENV || 'uat';
+dotenv.config({ path: `config/.env.${testEnv}` });
 
+// Read ENV value used to load JSON configs
 const ENV = process.env.ENV || 'uat';
 
+// Expose base URL from .env
+export const BASE_URL = process.env.BASE_URL ?? '';
+
+// Generic config loader for JSON files
 export function loadConfig<T = any>(module: string): T {
   const filePath = path.resolve(__dirname, `../test-config/${ENV}/${module}.json`);
   if (!fs.existsSync(filePath)) {

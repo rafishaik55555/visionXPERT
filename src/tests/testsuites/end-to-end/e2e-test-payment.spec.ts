@@ -1,6 +1,6 @@
 import { test, expect } from 'src/hooks/BaseTest';
-import { loadProduct } from 'utils/productLoader';
-import type { MiscellaneousProductList, ServiceProductList } from 'types';
+import { loadProduct } from '@config/utils/productLoader';
+import type { MiscellaneousProductList, ServiceProductList } from '@config/types';
 
 test.describe('Verify that a queue of all types of payments methods can be proceeded and posted', { tag: '@e2e' }, () => {
   test('[T46536]', async (
