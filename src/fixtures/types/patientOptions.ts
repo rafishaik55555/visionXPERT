@@ -139,6 +139,7 @@ export type StateOption = typeof STATE_OPTIONS[number];
 // ----------------------------
 // Communication Methods dropdowns
 // ----------------------------
+
 export const COMM_METHOD_OPTIONS = [
   'Email',
   'Fax',
