@@ -7,6 +7,7 @@ export class InvoicePaymentModalPage {
   private readonly noConfirmationRecallButton: Locator;
   private readonly disabledPostPaymentButton: Locator;
   private readonly addPaymentButton: Locator;
+  private readonly amountToPayTextBox: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -15,6 +16,7 @@ export class InvoicePaymentModalPage {
     this.closeButton = page.locator('//button[@icon="CloseIcon"]');
     this.noConfirmationRecallButton = page.locator('//button[text()="No"]');
     this.addPaymentButton = page.locator('button:has-text("Add Payment")');
+    this.amountToPayTextBox = page.locator('//div//span[text()="Amount to Pay"]//following-sibling::div//input');
   }
 
   private amountTextBox(index = 0): Locator {
@@ -103,5 +105,10 @@ export class InvoicePaymentModalPage {
 
   async add_payment(): Promise<void> {
     await this.addPaymentButton.click();
+  }
+
+  async amount_ToPay_TextBox(amount: number): Promise<void> {
+    await this.amountToPayTextBox.fill(' '); // Clear any existing value
+    await this.amountToPayTextBox.fill(amount.toString());
   }
 }
