@@ -43,7 +43,7 @@ export class RandomDataGenerator {
     const birthdate = faker.date.birthdate({ min: 18, max: 80, mode: 'age' });
     return this.mdy(birthdate);
   };
-
+  
   generateRandomZipCode = (): string => faker.location.zipCode('#####');
 
   formatAsMDY = (date: Date): string =>
@@ -55,6 +55,8 @@ export class RandomDataGenerator {
   generateStateCode = (): string => faker.location.state({ abbreviated: true }); // e.g., 'TX'
 
   generateSSN = (): string => faker.helpers.replaceSymbols('###-##-####');
+  
+  generateRandomCheckNumber = (): string => faker.string.numeric(10);
 
   createRandomPatient(): Patient {
     const first = faker.person.firstName();
