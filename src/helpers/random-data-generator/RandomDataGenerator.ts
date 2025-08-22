@@ -53,4 +53,11 @@ export class RandomDataGenerator {
   generateRandomZipCode = async () => {
     return faker.location.zipCode(); // Generates a random ZIP code
   };
+
+    // Function to generate a random check number
+  generateRandomCheckNumber = async () => {
+    return faker.string.numeric(10); // Generates a random 10-digit check number
+  };
+
+
 }
