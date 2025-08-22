@@ -22,12 +22,14 @@ export class PatientViewPage {
   private readonly invoicesButton: Locator;
   private readonly newOrderButton: Locator;
   private readonly ordersButton: Locator;
+  private readonly patientNameLink: Locator;
 
   constructor(private page: Page) {
     // ----- tab section
     this.firstInvoiceTabXIcon = page.locator('//div[@id="LuxIslandNavigatorContainer"]//span[contains(text(), "Invoice")]//following-sibling::div').first();
     // ----- profile info section
     this.unAppliedPaymentsAmountLabel = page.locator('//span[text()="Unapplied Payments"]/following-sibling::div/h2');
+    this.patientNameLink = page.locator("//div[contains(@class, 'MuiAvatar-circular')]/parent::div/button");
     // ----- create new section
     this.neworderButton = page.locator('//button//span[text()="New Order"]');
     this.prePaymentButton = page.locator("//span[text()='Pre-Payment']");
@@ -67,6 +69,15 @@ export class PatientViewPage {
     await element.waitFor({ state: 'attached' });
     await element.waitFor({ state: 'visible' });
     const text = await element.textContent();
+    // Remove all periods from the text
+    return text ? text.replace(/\./g, '').trim() : '';
+  }
+
+  async get_text_from_patient_summary(): Promise<string> {
+    const name = this.patientNameLink;
+    await name.waitFor({state: 'attached'})
+    await name.waitFor({ state: 'visible' });
+    const text = await name.textContent();
     // Remove all periods from the text
     return text ? text.replace(/\./g, '').trim() : '';
   }
