@@ -1,63 +1,117 @@
 import { faker } from '@faker-js/faker';
+import {
+  SEX_OPTIONS, TITLE_OPTIONS, SUFFIX_OPTIONS,
+  GENDER_IDENTITY_OPTIONS, SEXUAL_ORIENTATION_OPTIONS,
+  MARITAL_STATUS_OPTIONS, EMPLOYMENT_STATUS_OPTIONS,
+  ETHNICITY_OPTIONS, RACE_OPTIONS,
+  LANGUAGE_OPTIONS, PRONOUNS_OPTIONS,
+  STATE_OPTIONS,
+} from '../../fixtures/types/patientOptions';
+import { Patient, CommunicationEntry } from '../../fixtures/types/patient';
 
 export class RandomDataGenerator {
+  private mdy = (d: Date): string =>
+    d.toLocaleDateString('en-US', { year: 'numeric', month: '2-digit', day: '2-digit' });
+
+  private phone = (): string => {
+    const digits = faker.phone.number({ style: 'national' }).replace(/\D/g, '').padEnd(10, '0').slice(0, 10);
+    return `512-${digits.slice(3, 6)}-${digits.slice(6)}`;
+  };
+
   // Return 10 digit phone number with pattern ###-###-####
-  generateHumanPhoneNumber = async () => {
+  generateHumanPhoneNumber = (): string => {
     const phoneNo = faker.phone.number({ style: 'national' });
-    const digits = phoneNo.replace(/\D/g, '');
-    const formattedPhoneNumber = `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
-    return formattedPhoneNumber;
+    const digits = phoneNo.replace(/\D/g, '').padEnd(10, '0').slice(0, 10);
+    return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
   };
 
-  // Function to generate a random first name
-  generateRandomFirstName = async () => {
-    return faker.person.firstName();
-  };
+  generateRandomFirstName = (): string => faker.person.firstName();
 
-  // Function to generate a random last name with a unique identifier
-  generateRandomLastNameWithUUID = async () => {
-    // Remove any special characters from the last name
+  generateRandomLastNameWithUUID = (): string => {
     const lastName = faker.person.lastName().replace(/[^a-zA-Z0-9\s]/g, '');
     const uuid = faker.string.uuid().slice(0, 7);
     return `${lastName}-${uuid}`;
   };
 
-  // Function to generate an ISO timestamp for the current time in UTC
-  generateIsoTimestampUtcNow = async () => {
-    const now = new Date();
-    return now.toISOString();
+  generateIsoTimestampUtcNow = (): string => new Date().toISOString();
+
+  generateRandomStreetAddress = (): string => faker.location.streetAddress();
+
+  generateRandomCity = (): string => faker.location.city();
+
+  generateRandomBirthday = (): string => {
+    const birthdate = faker.date.birthdate({ min: 18, max: 80, mode: 'age' });
+    return this.mdy(birthdate);
   };
+  
+  generateRandomZipCode = (): string => faker.location.zipCode('#####');
 
-  // Function to generate a random street address
-  generateRandomStreetAddress = async () => {
-    return faker.location.streetAddress();
-  };
+  formatAsMDY = (date: Date): string =>
+    date.toLocaleDateString('en-US', { year: 'numeric', month: '2-digit', day: '2-digit' });
 
-  // Function to generate a random city
-  generateRandomCity = async () => {
-    return faker.location.city();
-  };
+  generateEmail = (first: string, last: string): string =>
+    faker.internet.email({ firstName: first, lastName: last }).toLowerCase();
 
-  // Function to generate a random birthday in the format "MM/DD/YYYY"
-  generateRandomBirthday = async () => {
-    const birthdate = faker.date.birthdate({ min: 18, max: 80, mode: 'age' }); // Generate a random birthdate
-    const formattedDate = birthdate.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit'
-    });
-    return formattedDate; // Returns the date in MM/DD/YYYY format
-  };
+  generateStateCode = (): string => faker.location.state({ abbreviated: true }); // e.g., 'TX'
 
-  // Function to generate a random ZIP code
-  generateRandomZipCode = async () => {
-    return faker.location.zipCode(); // Generates a random ZIP code
-  };
+  generateSSN = (): string => faker.helpers.replaceSymbols('###-##-####');
+  
+  generateRandomCheckNumber = (): string => faker.string.numeric(10);
 
-    // Function to generate a random check number
-  generateRandomCheckNumber = async () => {
-    return faker.string.numeric(10); // Generates a random 10-digit check number
-  };
+  createRandomPatient(): Patient {
+    const first = faker.person.firstName();
+    const last = this.generateRandomLastNameWithUUID();
 
+    const communications: CommunicationEntry[] = [
+      {
+        method: 'Phone', type: faker.helpers.arrayElement(['Home', 'Mobile', 'Work']),
+        contact: this.phone()
+      },
+      {
+        method: 'Email', type: faker.helpers.arrayElement(['Home', 'Work']),
+        contact: faker.internet.email({ firstName: first, lastName: last }).toLowerCase()
+      },
+    ];
 
+    return {
+      // Demographics
+      sex: faker.helpers.arrayElement(SEX_OPTIONS),
+      title: faker.helpers.arrayElement(TITLE_OPTIONS),
+      suffix: faker.helpers.arrayElement(SUFFIX_OPTIONS),
+      genderIdentity: faker.helpers.arrayElement(GENDER_IDENTITY_OPTIONS),
+      sexualOrientation: faker.helpers.arrayElement(SEXUAL_ORIENTATION_OPTIONS),
+      maritalStatus: faker.helpers.arrayElement(MARITAL_STATUS_OPTIONS),
+      employmentStatus: faker.helpers.arrayElement(EMPLOYMENT_STATUS_OPTIONS),
+      ethnicity: faker.helpers.arrayElement(ETHNICITY_OPTIONS),
+      race: faker.helpers.arrayElement(RACE_OPTIONS),
+      preferredLanguage: faker.helpers.arrayElement(LANGUAGE_OPTIONS),
+      pronouns: faker.helpers.arrayElement(PRONOUNS_OPTIONS),
+
+      // Name
+      firstName: first,
+      middleName: faker.person.middleName(),
+      lastName: last,
+      preferredName: faker.person.firstName(),
+      previousName: faker.datatype.boolean() ? faker.person.lastName() : '',
+      dateOfBirth: this.mdy(faker.date.birthdate({ min: 18, max: 80, mode: 'age' })),
+      ssn: faker.helpers.replaceSymbols('###-##-####'),
+
+      // Occupation
+      occupation: faker.person.jobTitle(),
+      occupationDate: this.mdy(faker.date.past({ years: 10 })),
+      occupationIndustry: faker.commerce.department(),
+      occupationIndustryDate: this.mdy(faker.date.past({ years: 5 })),
+
+      // Address — always Primary
+      addressType: 'Primary',
+      addressLine1: faker.location.streetAddress(),
+      addressLine2: faker.datatype.boolean() ? faker.location.secondaryAddress() : '',
+      city: faker.location.city(),
+      state: faker.helpers.arrayElement(STATE_OPTIONS), // full names per your dropdown
+      zip: faker.location.zipCode('#####'),
+
+      // Communication — Phone and Email
+      communications,
+    };
+  }
 }
