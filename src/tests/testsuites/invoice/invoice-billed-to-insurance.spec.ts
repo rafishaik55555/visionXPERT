@@ -19,10 +19,10 @@ test.describe ('Invoice > Verify user is able to post an Invoice containing an R
       prescriptionOrderModal,
       eyeglassesOrder
     }) => {
-      const patientFirstName = await randomDataGenerator.generateRandomFirstName();
-      const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
-      const patientDob = await randomDataGenerator.generateRandomBirthday();
-
+      const patient = randomDataGenerator.createRandomPatient();
+      const patientFirstName = patient.firstName;
+      const patientLastName = patient.lastName;
+      const patientDob = patient.dateOfBirth;
       const {
         prescriptionType,
         prescription,

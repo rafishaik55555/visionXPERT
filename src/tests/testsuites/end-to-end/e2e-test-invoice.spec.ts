@@ -17,9 +17,10 @@ test.describe(
       headerPage,
       page,
     }) => {
-      const patientFirstName = await randomDataGenerator.generateRandomFirstName();
-      const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
-      const patientDob = await randomDataGenerator.generateRandomBirthday();
+      const patient = randomDataGenerator.createRandomPatient();
+      const patientFirstName = patient.firstName;
+      const patientLastName = patient.lastName;
+      const patientDob = patient.dateOfBirth;
 
       const prePaymentAmountDeposit = 150;
       let accountBalanceAfterPost: number;
