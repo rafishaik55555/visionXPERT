@@ -44,7 +44,21 @@ export class InvoicePage {
     this.productCodeTextField = this.page.locator('(//div[@class="ag-center-cols-container"]//span[contains(@id, "cell-procedureProductCodes")]//input)[1]');
     this.insuranceDxDropdown = this.page.locator('(//div[@col-id="insuranceDx"]//input)[2]');
     this.usualCustFeeInput = this.page.locator('(//div[@col-id="usualAndCustomaryFee"]//input)[2]');
+    this.insuranceResponsibilityButton = this.page.locator('(//div[@col-id="insuranceResponsibility"]//input)[2]');
     this.insAdjustmentLabel = this.page.locator('(//div[@col-id="insuranceAdjustments"]//span)[2]');
+    this.expandCollapseInvoiceButton = this.page.locator('//div[@col-id="toogleAccordion" and @role="gridcell"]');
+    this.totalInvoiceUsualCustFee = this.page.locator('//div[@id="invoice-table"]/following-sibling::div[./div/span[text()="Total"]]/div[4]/span');
+    this.totalInvoiceInsuranceResponsibility = this.page.locator('//div[@id="invoice-table"]/following-sibling::div[./div/span[text()="Total"]]/div[5]/span');
+    this.totalInvoiceInsuranceAdjustment = this.page.locator('//div[@id="invoice-table"]/following-sibling::div[./div/span[text()="Total"]]/div[6]/span');
+    this.totalInvoiceInsurancePaid = this.page.locator('//div[@id="invoice-table"]/following-sibling::div[./div/span[text()="Total"]]/div[7]/span');
+    this.totalInvoiceInsuranceBalance = this.page.locator('//div[@id="invoice-table"]/following-sibling::div[./div/span[text()="Total"]]/div[8]/span');
+    this.totalInvoiceCopay = this.page.locator('//div[@id="invoice-table"]/following-sibling::div[./div/span[text()="Total"]]/div[9]/span');
+    this.totalInvoicePatientResponsibility = this.page.locator('//div[@id="invoice-table"]/following-sibling::div[./div/span[text()="Total"]]/div[11]/span');
+    this.totalInvoicePatientAdjustment = this.page.locator('//div[@id="invoice-table"]/following-sibling::div[./div/span[text()="Total"]]/div[12]/span');
+    this.totalInvoiceTax = this.page.locator('//div[@id="invoice-table"]/following-sibling::div[./div/span[text()="Total"]]/div[13]/span');
+    this.totalInvoicePatientPaid = this.page.locator('//div[@id="invoice-table"]/following-sibling::div[./div/span[text()="Total"]]/div[14]/span');
+    this.totalInvoicePatientBalance = this.page.locator('//div[@id="invoice-table"]/following-sibling::div[./div/span[text()="Total"]]/div[15]/span');
+
 
     // ===== Write-Off Table =====
     this.writeOffReasonDropdown = this.page.locator('//div[@aria-label="Reason"]');
@@ -110,7 +124,20 @@ export class InvoicePage {
   private productCodeTextField: Locator;
   private insuranceDxDropdown: Locator;
   private usualCustFeeInput: Locator;
+  private insuranceResponsibilityButton: Locator;
   private insAdjustmentLabel: Locator;
+  private expandCollapseInvoiceButton: Locator;
+  private totalInvoiceUsualCustFee: Locator;
+  private totalInvoiceInsuranceResponsibility: Locator;
+  private totalInvoiceInsuranceAdjustment: Locator;
+  private totalInvoiceInsurancePaid: Locator;
+  private totalInvoiceInsuranceBalance: Locator;
+  private totalInvoiceCopay: Locator;
+  private totalInvoicePatientResponsibility: Locator;
+  private totalInvoicePatientAdjustment: Locator;
+  private totalInvoiceTax: Locator;
+  private totalInvoicePatientPaid: Locator;
+  private totalInvoicePatientBalance: Locator;
 
   // ===== Write-Off Table =====
   private writeOffReasonDropdown: Locator;
@@ -206,7 +233,11 @@ export class InvoicePage {
   }
 
   async clickAddProfessionalService() {
-    await this.addProfessionalServiceButton.click();
+    const element = this.addProfessionalServiceButton;
+    await element.waitFor({ state: 'attached' });
+    await element.waitFor({ state: 'visible' });
+    await element.click();
+    
   }
 
   async clickAddMiscButton() {
@@ -225,6 +256,10 @@ export class InvoicePage {
     await this.addWriteOffButton.click();
   }
 
+  async clickAddTransferResponsibilityButton() {
+    await this.addTransferResponsibilityButton.click();
+  }
+
   async clickPost() {
     const element = this.postButton;
     await element.waitFor({ state: 'attached' });
@@ -235,21 +270,10 @@ export class InvoicePage {
   }
 
   async clickPayment() {
-    await Promise.all([
-      this.page.waitForResponse(resp =>
-        resp.url().includes('/CardType/Type') && resp.status() === 200
-      ),
-      this.page.waitForResponse(resp =>
-        resp.url().includes('/PaymentMethod/Type') && resp.status() === 200
-      ),
-      this.page.waitForResponse(resp =>
-        resp.url().includes('/OtherPaymentType/Type') && resp.status() === 200
-      ),
-      this.page.waitForResponse(resp =>
-        resp.url().includes('/balances?includeInvoiceCredits=true') && resp.status() === 200
-      ),
-      await this.paymentButton.click()
-    ]);
+    const element = this.paymentButton;
+    await element.waitFor({ state: 'attached' });
+    await element.waitFor({ state: 'visible' });
+    await element.click()
   }
 
   async clickAddReturnButton() {
@@ -508,6 +532,12 @@ export class InvoicePage {
     await this.usualCustFeeInput.press('Tab');
   }
 
+  async setInsuranceResponsibility(insuranceResponsibility: string): Promise<void> {
+    await this.insuranceResponsibilityButton.waitFor({ state: 'attached' });
+    await this.insuranceResponsibilityButton.fill(insuranceResponsibility);
+    await this.insuranceResponsibilityButton.press('Tab');
+  }
+
   async clickDiagnosisCodesModifiersLink(): Promise<void> {
     await this.diagnosisCodesModifiersLink.click();
   }
@@ -540,4 +570,69 @@ export class InvoicePage {
     const expectedBalance = insuranceResponsibility + insurancePayments + insuranceAdjustments;
     expect(actualInsuranceBalance).toBe(expectedBalance);
   }
+
+  async expandAllInvoiceDetails(): Promise<void> {
+    const count = await this.expandCollapseInvoiceButton.count();
+    for (let i = 0; i < count; i++) {
+      const button = this.expandCollapseInvoiceButton.nth(i);
+      await button.scrollIntoViewIfNeeded();
+      await button.click();
+    }
+  }
+
+  async getTotalUsualCustFeeValue(): Promise<string> {
+    const text = await this.totalInvoiceUsualCustFee.innerText();
+    return text?.trim() ?? '';
+  }
+
+  async getTotalInsuranceResponsibilityValue(): Promise<string> {
+    const text = await this.totalInvoiceInsuranceResponsibility.innerText();
+    return text?.trim() ?? '';
+  }
+
+  async getTotalInsuranceAdjustmentValue(): Promise<string> {
+    const text = await this.totalInvoiceInsuranceAdjustment.textContent();
+    return text?.trim() ?? '';
+  }
+
+  async getTotalInsurancePaidValue(): Promise<string> {
+    const text = await this.totalInvoiceInsurancePaid.innerText();
+    return text?.trim() ?? '';
+  }
+
+  async getTotalInsuranceBalanceValue(): Promise<string> {
+    const text = await this.totalInvoiceInsuranceBalance.innerText();
+    return text?.trim() ?? '';
+  }
+
+  async getTotalCopayValue(): Promise<string> {
+    const text = await this.totalInvoiceCopay.innerText();
+    return text?.trim() ?? '';
+  }
+
+  async getTotalPatientResponsibilityValue(): Promise<string> {
+    const text = await this.totalInvoicePatientResponsibility.innerText();
+    return text?.trim() ?? '';
+  }
+
+  async getTotalPatientAdjustmentValue(): Promise<string> {
+    const text = await this.totalInvoicePatientAdjustment.innerText();
+    return text?.trim() ?? '';
+  }
+
+  async getTotalTaxValue(): Promise<string> {
+    const text = await this.totalInvoiceTax.innerText();
+    return text?.trim() ?? '';
+  }
+
+  async getTotalPatientPaidValue(): Promise<string> {
+    const text = await this.totalInvoicePatientPaid.innerText();
+    return text?.trim() ?? '';
+  }
+  
+  async getTotalPatientBalanceValue(): Promise<string> {
+    const text = await this.totalInvoicePatientBalance.innerText();
+    return text?.trim() ?? '';
+  }
+
 }

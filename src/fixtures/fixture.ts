@@ -43,6 +43,7 @@ import { ClaimsTrackingPage } from '@pages/claims/ClaimsTrackingPage';
 import { RemittanceTrackingPage } from '@pages/claims/RemittanceTrackingPage';
 import { ClaimsSummaryPage } from '@pages/claims/ClaimsSummaryPage';
 import { RemittanceSummaryPage } from '@pages/claims/RemittanceSummaryPage';
+import { TransferBalanceModalPage } from '@pages/patient/invoice/transfer-responsability/TransferBalanceModalPage';
 
 const pageFixtures = base.extend<PageType>({
 
@@ -187,6 +188,10 @@ const pageFixtures = base.extend<PageType>({
 
   remittanceSummaryPage: async ({ page }, use) => {
     await use(new RemittanceSummaryPage(page));
+  },
+
+  transferBalanceModalPage: async ({ page }, use) => {
+    await use(new TransferBalanceModalPage(page));
   }
 
 

@@ -34,6 +34,7 @@ import { ClaimsTrackingPage } from '@pages/claims/ClaimsTrackingPage';
 import { RemittanceTrackingPage } from '@pages/claims/RemittanceTrackingPage';
 import { ClaimsSummaryPage } from '@pages/claims/ClaimsSummaryPage';
 import { RemittanceSummaryPage } from '@pages/claims/RemittanceSummaryPage';
+import { TransferBalanceModalPage } from '@pages/patient/invoice/transfer-responsability/TransferBalanceModalPage';
 
 
 export interface PageFixtures {
@@ -45,6 +46,7 @@ export interface PageFixtures {
   patientAdvanceSearchPage: PatientAdvanceSearchPage;
   invoicePage: InvoicePage;
   diagnosisCodesModifiersModalPage: DiagnosisCodesModifiersModalPage;
+  transferBalanceModalPage: TransferBalanceModalPage;
 
   // appointment POM
   appointmentModalPage: AppointmentModalPage;
@@ -57,6 +59,7 @@ export interface PageFixtures {
   // invoice payment POM
   invoicePaymentModalPage: InvoicePaymentModalPage;
   invoiceReturnModalPage: InvoiceReturnModalPage;
+  
 
   // common POM
   headerPage: HeaderPage;
