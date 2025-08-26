@@ -87,12 +87,10 @@ export class PatientViewPage {
   }
 
   async click_invoice_button(): Promise<void> {
-    await Promise.all([
-      this.page.waitForResponse(resp =>
-        resp.url().includes('balances?includeInvoiceCredits=true') && (resp.status() === 200 || resp.status() === 500)
-      ),
-      await this.invoiceButton.click()
-    ]);
+    const element = this.invoiceButton;
+    await element.waitFor({ state: 'attached' });
+    await element.waitFor({ state: 'visible' });
+    await element.click();
   }
 
   async click_create_new_appointment_button(): Promise<void> {

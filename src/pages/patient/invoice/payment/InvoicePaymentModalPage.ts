@@ -92,15 +92,10 @@ export class InvoicePaymentModalPage {
   }
 
   async click_noConfirmation_recall_button(): Promise<void> {
-    await Promise.all([
-      this.page.waitForResponse(resp =>
-        resp.url().includes('balances?includeInvoiceCredits=true') && resp.status() === 200
-      ),
-      this.page.waitForResponse(resp =>
-        resp.url().includes('/transactionbalances?locationId') && resp.status() === 200
-      ),
-      this.noConfirmationRecallButton.click()
-    ]);
+    const element = this.noConfirmationRecallButton;
+    await element.waitFor({ state: 'attached' });
+    await element.waitFor({ state: 'visible' });
+    await element.click();
   }
 
   async add_payment(): Promise<void> {
