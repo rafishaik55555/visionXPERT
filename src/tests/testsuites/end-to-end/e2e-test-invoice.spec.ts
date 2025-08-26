@@ -1,6 +1,6 @@
 import { test, expect } from 'src/hooks/BaseTest';
-import { loadProduct } from 'utils/productLoader';
-import type { ServiceProductList } from 'types';
+import { loadProduct } from '@config/utils/productLoader';
+import type { ServiceProductList } from '@config/types';
 
 test.describe(
   'Invoice > Split Code - Professional Service - Invoice > Adjustments > Create and edit Adjustments on open invoice single line',
@@ -17,9 +17,10 @@ test.describe(
       headerPage,
       page,
     }) => {
-      const patientFirstName = await randomDataGenerator.generateRandomFirstName();
-      const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
-      const patientDob = await randomDataGenerator.generateRandomBirthday();
+      const patient = randomDataGenerator.createRandomPatient();
+      const patientFirstName = patient.firstName;
+      const patientLastName = patient.lastName;
+      const patientDob = patient.dateOfBirth;
 
       const prePaymentAmountDeposit = 150;
       let accountBalanceAfterPost: number;

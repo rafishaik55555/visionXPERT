@@ -1,6 +1,6 @@
 import { test, expect } from 'src/hooks/BaseTest';
-import { loadProduct } from 'utils/productLoader';
-import type { ServiceProductList } from 'types';
+import { loadProduct } from '@config/utils/productLoader';
+import type { ServiceProductList } from '@config/types';
 
 test.describe(
   'GEM-T44968  Invoice > Write Off Verify that the Insurance and Patient Responsibility are updated after returning all items.',

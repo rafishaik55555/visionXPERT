@@ -14,17 +14,17 @@ export class LeftPanelPage {
   private readonly logoutButton: Locator;
 
   constructor(private page: Page) {
-    this.homeButton = page.locator('//span[text()="Home"]');
-    this.patientsButton = page.locator('//span[text()="Patients"]');
-    this.schedulerButton = page.locator('//span[text()="Scheduler"]');
-    this.ehrButton = page.locator('//span[text()="EHR"]');
-    this.productsButton = page.locator('//span[text()="Products"]');
-    this.claimsButton = page.locator('//span[text()="Claims"]');
-    this.recallButton = page.locator('//span[text()="Recall"]');
-    this.reportsButton = page.locator('//span[text()="Reports"]');
-    this.bookingButton = page.locator('//div[contains(@class,"css-go3ya0")]//span[contains(text(),"Booking")]');
-    this.settingsButton = page.locator('//span[text()="Settings"]');
-    this.logoutButton = page.locator('//span[text()="Log Out"]');
+    this.homeButton = page.locator('//li/div[.//span[text()="Home"]]');
+    this.patientsButton = page.locator('//li/div[.//span[text()="Patients"]]');
+    this.schedulerButton = page.locator('//li/div[.//span[text()="Scheduler"]]');
+    this.ehrButton = page.locator('//li/div[.//span[text()="EHR"]]');
+    this.productsButton = page.locator('//li/div[.//span[text()="Products"]]');
+    this.claimsButton = page.locator('//li/div[.//span[text()="Claims"]]');
+    this.recallButton = page.locator('//li/div[.//span[text()="Recall"]]');
+    this.reportsButton = page.locator('//li/div[.//span[text()="Reports"]]');
+    this.bookingButton = page.locator('//li/div[.//span[text()="Booking"]]');
+    this.settingsButton = page.locator('//li/div[.//span[text()="Settings"]]');
+    this.logoutButton = page.locator('//li/div[.//span[text()="Log Out"]]');
   }
 
   async click_home_button(): Promise<void> {

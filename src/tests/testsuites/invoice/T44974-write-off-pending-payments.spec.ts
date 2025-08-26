@@ -1,6 +1,6 @@
 import { test, expect } from 'src/hooks/BaseTest';
-import { loadProduct } from 'utils/productLoader';
-import type { ServiceProductList } from 'types';
+import { loadProduct } from '@config/utils/productLoader';
+import type { ServiceProductList } from '@config/types';
 
 test.describe(
   'Invoice > Write Off Verify that the write-off is applied in invoices with pending payments and discounts.',
