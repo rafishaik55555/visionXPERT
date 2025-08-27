@@ -75,7 +75,7 @@ export class PatientViewPage {
 
   async get_text_from_patient_summary(): Promise<string> {
     const name = this.patientNameLink;
-    await name.waitFor({state: 'attached'})
+    await name.waitFor({ state: 'attached' })
     await name.waitFor({ state: 'visible' });
     const text = await name.textContent();
     // Remove all periods from the text
@@ -167,7 +167,7 @@ export class PatientViewPage {
       this.page.waitForResponse(resp =>
         resp.url().includes('/api/patient-service/patient/') && resp.status() === 200
       ),
-      await element.click()
+      element.click()
     ]);
   }
 
