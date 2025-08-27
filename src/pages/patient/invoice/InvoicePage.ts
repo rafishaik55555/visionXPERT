@@ -10,6 +10,7 @@ export class InvoicePage {
     this.invoiceStatusBadge = this.page.locator('//button[.//span[normalize-space()="Open" or normalize-space()="Posted"]]');
     this.patientName = this.page.locator('//div[@id="invoicePage"]//h2[contains(@class, "MuiTypography-root")]');
     this.patientImage = this.page.locator('//div[@id="invoicePage"]//div[contains(@class, "MuiAvatar-root")]');
+
     // ===== Patient Info Panel =====
     this.accountBalanceText = this.page.locator('//span[normalize-space(.)="Account Balance:"]/following-sibling::span//span[contains(@class, "MuiTypography-headline")]');
     this.locationText = this.page.locator('//span[normalize-space(.)="Location:"]/following-sibling::span');
@@ -38,7 +39,7 @@ export class InvoicePage {
     this.magnifyingGlassIcon = this.page.locator('');
     this.totalCustFee = this.page.locator('');
     this.totalDiscount = this.page.locator('');
-    this.totalTax = this.page.locator('(//div[@id="invoice-table"]/following-sibling::div//span[text()="Total"]/parent::div/following-sibling::div//span)[9]');
+    this.totalTax = this.page.locator('');
     this.totalBalance = this.page.locator('(//div[@id="invoice-table"]/following-sibling::div//span[text()="Total"]/parent::div/following-sibling::div//span)[11]');
     this.totalPaidAmount = this.page.locator('(//div[@id="invoice-table"]/following-sibling::div//span[text()="Total"]/parent::div/following-sibling::div//span)[10]');
     this.productCodeTextField = this.page.locator('(//div[@class="ag-center-cols-container"]//span[contains(@id, "cell-procedureProductCodes")]//input)[1]');
@@ -307,17 +308,29 @@ export class InvoicePage {
     await this.invoiceHeader.waitFor({ state: 'visible' });
   }
 
-  async setProductCodebyIndex(productCode: string, itemNumber: string) {
-    const element = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id, "cell-procedureProductCodes")]//input)['${itemNumber}']`);
-    await element.pressSequentially(productCode, { delay: 100 });
-    await element.press('ArrowDown');
-    await Promise.all([
-      this.page.waitForResponse(resp =>
-        resp.url().includes('/SalesTax/CalculateSalesTax') && resp.status() === 200
-      ),
-      await element.press('Enter')
-    ]);
-  }
+async setProductCodebyIndex(productCode: string, itemNumber: number) {
+  const element = this.page
+    .locator('//div[@class="ag-center-cols-container"]//span[contains(@id, "cell-procedureProductCodes")]//input')
+    .nth(itemNumber - 1); 
+
+  await element.focus();
+  await element.fill(''); // Clear existing value
+  await element.pressSequentially(productCode, { delay: 100 });
+
+  // Wait for dropdown to be visible before pressing ArrowDown
+  await this.page.waitForSelector('.dropdown-selector-or-option-class', { timeout: 5000 }).catch(() => {});
+  
+  const salesTaxPromise = this.page.waitForResponse(resp =>
+    resp.url().includes('/SalesTax/CalculateSalesTax') && resp.status() === 200,
+    { timeout: 10000 }
+  );
+
+  await element.press('ArrowDown');
+  await element.press('Enter');
+
+  await salesTaxPromise;
+}
+
 
   async setMiscCode(miscCodeElemCode: string) {
     const miscCodeElem = this.page.locator(`(//div[@col-id="procedureProductCodes"]//input)[4]`);
@@ -469,16 +482,15 @@ export class InvoicePage {
     return isNaN(num) ? defaultValue : num;
   }
 
-  getInsuranceWriteOffInputByServiceName(serviceName: string): Locator {
-    return this.page.locator(
-      `//div[@role='row'][.//span[normalize-space(text())='${serviceName}']]//div[@col-id='insuranceWriteOff']//input[contains(@class, 'MuiInputBase-inputAdornedStart')]`
-    );
-  }
-
-  async fillInsuranceWriteOff(serviceName: string, amount: string): Promise<void> {
-    const input = this.getInsuranceWriteOffInputByServiceName(serviceName);
-    await input.fill(amount);
-  }
+    getInsuranceWriteOffInputByServiceName(serviceName: string): Locator {
+      return this.page.locator(
+        `//div[@id='invoice-table']//div[@role='row'][.//div[@role='gridcell' and @col-id='procedureProductCodes'][contains(., "${serviceName}")]]//div[@role='gridcell' and @col-id='insuranceWriteOff']//input[contains(@class,'MuiInputBase-input')]`
+      );
+    }
+    async fillInsuranceWriteOff(serviceName: string, amount: string): Promise<void> {
+      const input = this.getInsuranceWriteOffInputByServiceName(serviceName);
+      await input.fill(amount);
+    }
 
   getPatientWriteOffInputByServiceName(serviceName: string): Locator {
     return this.page.locator(
@@ -554,7 +566,7 @@ export class InvoicePage {
     return insuranceAdjustmentText ? insuranceAdjustmentText.trim() : '';
   }
 
-  async getTotalTaxAmount(): Promise<number> {
+   async getTotalTaxAmount(): Promise<number> {
     const amountText = await this.totalTax.innerText();
     const match = amountText.match(/([\d,]+(?:\.\d+)?)/);
     const amount = match ? parseFloat(match[1].replace(/,/g, '')) : 0;

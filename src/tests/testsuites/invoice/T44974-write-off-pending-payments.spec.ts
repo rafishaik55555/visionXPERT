@@ -4,7 +4,7 @@ import type { ServiceProductList } from '@config/types';
 
 test.describe(
   'Invoice > Write Off Verify that the write-off is applied in invoices with pending payments and discounts.',
-  { tag: '@e2e' },
+  { tag: '@invoice' },
   () => {
     test('[T44974]', async ({
       loginPage,

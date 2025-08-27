@@ -4,7 +4,7 @@ import type { ServiceProductList } from '@config/types';
 
 test.describe(
   'GEM-T44968  Invoice > Write Off Verify that the Insurance and Patient Responsibility are updated after returning all items.',
-  { tag: '@e2e' },
+  { tag: '@invoice' },
   () => {
     test('[T44968]', async ({
       loginPage,
