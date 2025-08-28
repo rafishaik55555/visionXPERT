@@ -44,6 +44,7 @@ export class InvoicePaymentModalPage {
   private otherMenuOption(index: number, option: string): Locator {
     return this.page.locator(`//div[@id="menu-payments.${index}.other"]//li[normalize-space()="${option}"]`);
   }
+
   async input_amount_textBox(amount: number, index = 0): Promise<void> {
     await this.amountTextBox(index).fill(amount.toString());
   }

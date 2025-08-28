@@ -66,7 +66,7 @@ export class PrePaymentModalPage {
     //   this.page.waitForResponse(resp =>
     //     resp.url().includes('/summary/balances?locationId') && resp.status() === 200
     //   ),
-      await element.click()
+    await element.click();
     // ]);
   }
 }

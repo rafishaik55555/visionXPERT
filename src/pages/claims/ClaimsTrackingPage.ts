@@ -34,14 +34,13 @@ export class ClaimsTrackingPage {
   public eobAvailableButton: Locator;
   public postEOBButton: Locator;
 
-
   constructor(page: Page) {
     this.page = page;
 
     // Search Form Inputs (Tracking Tab)
     this.statusDropdown = page.locator('[name="SelectedClaimStatus"]');
     this.patientNameInput = page.locator('[name="PatientName"]');
-    this.filters = page.locator('//button[text()="Filters"]')
+    this.filters = page.locator('//button[text()="Filters"]');
     this.invoiceInput = page.locator('[name="invoiceNumber"]');
     this.claimTypeDropdown = page.locator('[name="SelectedClaimType"]');
     this.dateOfServiceStartInput = page.locator('[name="FromDate"]');
@@ -67,13 +66,12 @@ export class ClaimsTrackingPage {
     this.claimStatusDropdownButton = page.locator('//li/span[text()="Claim Status"]');
     this.eobAvailableButton = page.locator('//li/span[text()="EOB Available"]');
     this.postEOBButton = page.locator('//li/span[text()="Post EOB"]');
-    
   }
 
   async clickFiltersButton(): Promise<void> {
     const element = this.filters;
     await element.click();
-  } 
+  }
 
   async setInvoiceNumber(invoiceNumber: string): Promise<void> {
     const element = this.invoiceInput;
@@ -101,20 +99,20 @@ export class ClaimsTrackingPage {
 
   async scrollIntoViewClaims(): Promise<void> {
     const tableLocator = this.page.locator('.ag-body-horizontal-scroll-viewport');
-    await tableLocator.evaluate((el) => el.scrollLeft = el.scrollWidth);
+    await tableLocator.evaluate(el => el.scrollLeft = el.scrollWidth);
   }
 
   async clickMoreOptionsClaimButton(): Promise<void> {
     const element = this.moreOptionsClaimButton;
     await element.waitFor({ state: 'attached' });
-    await element.waitFor({ state: 'visible', timeout: 3000});
+    await element.waitFor({ state: 'visible', timeout: 3000 });
     await element.click();
   }
 
   async clickClaimStatusDropdownButton(): Promise<void> {
     const element = this.claimStatusDropdownButton;
     await element.waitFor({ state: 'attached' });
-    await element.waitFor({ state: 'visible', timeout: 3000});
+    await element.waitFor({ state: 'visible', timeout: 3000 });
     await element.scrollIntoViewIfNeeded();
     await element.click();
   }
@@ -122,7 +120,7 @@ export class ClaimsTrackingPage {
   async clickEobAvailableButton(): Promise<void> {
     const element = this.eobAvailableButton;
     await element.waitFor({ state: 'attached' });
-    await element.waitFor({ state: 'visible', timeout: 3000});
+    await element.waitFor({ state: 'visible', timeout: 3000 });
     await element.scrollIntoViewIfNeeded();
     await element.click();
     await this.page.waitForLoadState('networkidle');
@@ -131,9 +129,8 @@ export class ClaimsTrackingPage {
   async clickPostEOBButton(): Promise<void> {
     const element = this.postEOBButton;
     await element.waitFor({ state: 'attached' });
-    await element.waitFor({ state: 'visible', timeout: 3000});
+    await element.waitFor({ state: 'visible', timeout: 3000 });
     await element.scrollIntoViewIfNeeded();
     await element.click();
   }
-
 }

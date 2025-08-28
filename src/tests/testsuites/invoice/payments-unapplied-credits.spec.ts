@@ -15,7 +15,7 @@ test.describe('Payments > Unapplied Credits > Verify balances after making a Par
       invoicePaymentModalPage,
       randomDataGenerator,
       headerPage,
-      page,
+      page
     }) => {
       const patientFirstName = await randomDataGenerator.generateRandomFirstName();
       const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
@@ -28,7 +28,6 @@ test.describe('Payments > Unapplied Credits > Verify balances after making a Par
       let procedurePrice: number;
       let miscProduct = '';
       let miscPrice: number;
-
 
       await test.step('Login to application', async () => {
         await loginPage.navigate();
@@ -79,10 +78,10 @@ test.describe('Payments > Unapplied Credits > Verify balances after making a Par
         );
 
         await invoicePage.clickPayment();
-        await invoicePaymentModalPage.input_amount_textBox(procedurePrice/2);
+        await invoicePaymentModalPage.input_amount_textBox(procedurePrice / 2);
         await invoicePaymentModalPage.select_paymentMethod_dropDown('CreditMemo');
         await invoicePaymentModalPage.add_payment();
-        await invoicePaymentModalPage.input_amount_textBox(procedurePrice/2, 1);
+        await invoicePaymentModalPage.input_amount_textBox(procedurePrice / 2, 1);
         await invoicePaymentModalPage.select_paymentMethod_dropDown('Cash', 1);
         await invoicePaymentModalPage.click_postPayment_button();
         await invoicePaymentModalPage.click_close_button();
@@ -96,7 +95,7 @@ test.describe('Payments > Unapplied Credits > Verify balances after making a Par
         expect(await invoicePage.getTotalBalance()).toBe(0.00);
         await patientViewPage.click_first_invoice_tab_xIcon();
         const latestPrePaymentBalance = await patientViewPage.get_amount_from_unapplied_payment();
-        expect(latestPrePaymentBalance).toBe(previousPrePaymentBalanceFromUnAppliedPayment - procedurePrice/2);
+        expect(latestPrePaymentBalance).toBe(previousPrePaymentBalanceFromUnAppliedPayment - procedurePrice / 2);
       });
     });
   });
@@ -114,7 +113,7 @@ test.describe('Payments > Unapplied Credits > Verify balances after making a FUL
       invoicePaymentModalPage,
       randomDataGenerator,
       headerPage,
-      page,
+      page
     }) => {
       const patientFirstName = await randomDataGenerator.generateRandomFirstName();
       const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
@@ -127,7 +126,6 @@ test.describe('Payments > Unapplied Credits > Verify balances after making a FUL
       let procedurePrice: number;
       let miscProduct = '';
       let miscPrice: number;
-
 
       await test.step('Login to application', async () => {
         await loginPage.navigate();

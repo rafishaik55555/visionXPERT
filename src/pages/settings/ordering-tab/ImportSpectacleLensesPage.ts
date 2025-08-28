@@ -83,5 +83,4 @@ export class ImportSpectacleLensesPage {
   async click_import_confirmation_alert(): Promise<void> {
     await this.importConfirmationAlert.click();
   }
-
 }

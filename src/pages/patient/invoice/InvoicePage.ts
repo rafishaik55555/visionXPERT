@@ -60,7 +60,6 @@ export class InvoicePage {
     this.totalInvoicePatientPaid = this.page.locator('//div[@id="invoice-table"]/following-sibling::div[./div/span[text()="Total"]]/div[14]/span');
     this.totalInvoicePatientBalance = this.page.locator('//div[@id="invoice-table"]/following-sibling::div[./div/span[text()="Total"]]/div[15]/span');
 
-
     // ===== Write-Off Table =====
     this.writeOffReasonDropdown = this.page.locator('//div[@aria-label="Reason"]');
     this.allowableRateReason = this.page.locator(`//li[.//span[normalize-space(text())='Allowable Rate']]`);
@@ -238,7 +237,6 @@ export class InvoicePage {
     await element.waitFor({ state: 'attached' });
     await element.waitFor({ state: 'visible' });
     await element.click();
-    
   }
 
   async clickAddMiscButton() {
@@ -274,7 +272,7 @@ export class InvoicePage {
     const element = this.paymentButton;
     await element.waitFor({ state: 'attached' });
     await element.waitFor({ state: 'visible' });
-    await element.click()
+    await element.click();
   }
 
   async clickAddReturnButton() {
@@ -308,29 +306,28 @@ export class InvoicePage {
     await this.invoiceHeader.waitFor({ state: 'visible' });
   }
 
-async setProductCodebyIndex(productCode: string, itemNumber: number) {
-  const element = this.page
-    .locator('//div[@class="ag-center-cols-container"]//span[contains(@id, "cell-procedureProductCodes")]//input')
-    .nth(itemNumber - 1); 
+  async setProductCodebyIndex(productCode: string, itemNumber: number) {
+    const element = this.page
+      .locator('//div[@class="ag-center-cols-container"]//span[contains(@id, "cell-procedureProductCodes")]//input')
+      .nth(itemNumber - 1);
 
-  await element.focus();
-  await element.fill(''); // Clear existing value
-  await element.pressSequentially(productCode, { delay: 100 });
+    await element.focus();
+    await element.fill(''); // Clear existing value
+    await element.pressSequentially(productCode, { delay: 100 });
 
-  // Wait for dropdown to be visible before pressing ArrowDown
-  await this.page.waitForSelector('.dropdown-selector-or-option-class', { timeout: 5000 }).catch(() => {});
-  
-  const salesTaxPromise = this.page.waitForResponse(resp =>
-    resp.url().includes('/SalesTax/CalculateSalesTax') && resp.status() === 200,
+    // Wait for dropdown to be visible before pressing ArrowDown
+    await this.page.waitForSelector('.dropdown-selector-or-option-class', { timeout: 5000 }).catch(() => {});
+
+    const salesTaxPromise = this.page.waitForResponse(resp =>
+      resp.url().includes('/SalesTax/CalculateSalesTax') && resp.status() === 200,
     { timeout: 10000 }
-  );
+    );
 
-  await element.press('ArrowDown');
-  await element.press('Enter');
+    await element.press('ArrowDown');
+    await element.press('Enter');
 
-  await salesTaxPromise;
-}
-
+    await salesTaxPromise;
+  }
 
   async setMiscCode(miscCodeElemCode: string) {
     const miscCodeElem = this.page.locator(`(//div[@col-id="procedureProductCodes"]//input)[4]`);
@@ -343,7 +340,6 @@ async setProductCodebyIndex(productCode: string, itemNumber: number) {
     await dropdownOption.waitFor({ state: 'visible', timeout: 5000 });
     await dropdownOption.click();
   }
-
 
   async setProductCodeAndProcedureByIndex(productCode: string, procedure: string, itemNumber: string) {
     const productCodeElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[1]//input)['${itemNumber}']`).first();
@@ -482,15 +478,16 @@ async setProductCodebyIndex(productCode: string, itemNumber: number) {
     return isNaN(num) ? defaultValue : num;
   }
 
-    getInsuranceWriteOffInputByServiceName(serviceName: string): Locator {
-      return this.page.locator(
-        `//div[@id='invoice-table']//div[@role='row'][.//div[@role='gridcell' and @col-id='procedureProductCodes'][contains(., "${serviceName}")]]//div[@role='gridcell' and @col-id='insuranceWriteOff']//input[contains(@class,'MuiInputBase-input')]`
-      );
-    }
-    async fillInsuranceWriteOff(serviceName: string, amount: string): Promise<void> {
-      const input = this.getInsuranceWriteOffInputByServiceName(serviceName);
-      await input.fill(amount);
-    }
+  getInsuranceWriteOffInputByServiceName(serviceName: string): Locator {
+    return this.page.locator(
+      `//div[@id='invoice-table']//div[@role='row'][.//div[@role='gridcell' and @col-id='procedureProductCodes'][contains(., "${serviceName}")]]//div[@role='gridcell' and @col-id='insuranceWriteOff']//input[contains(@class,'MuiInputBase-input')]`
+    );
+  }
+
+  async fillInsuranceWriteOff(serviceName: string, amount: string): Promise<void> {
+    const input = this.getInsuranceWriteOffInputByServiceName(serviceName);
+    await input.fill(amount);
+  }
 
   getPatientWriteOffInputByServiceName(serviceName: string): Locator {
     return this.page.locator(
@@ -566,7 +563,7 @@ async setProductCodebyIndex(productCode: string, itemNumber: number) {
     return insuranceAdjustmentText ? insuranceAdjustmentText.trim() : '';
   }
 
-   async getTotalTaxAmount(): Promise<number> {
+  async getTotalTaxAmount(): Promise<number> {
     const amountText = await this.totalTax.innerText();
     const match = amountText.match(/([\d,]+(?:\.\d+)?)/);
     const amount = match ? parseFloat(match[1].replace(/,/g, '')) : 0;
@@ -641,10 +638,9 @@ async setProductCodebyIndex(productCode: string, itemNumber: number) {
     const text = await this.totalInvoicePatientPaid.innerText();
     return text?.trim() ?? '';
   }
-  
+
   async getTotalPatientBalanceValue(): Promise<string> {
     const text = await this.totalInvoicePatientBalance.innerText();
     return text?.trim() ?? '';
   }
-
 }

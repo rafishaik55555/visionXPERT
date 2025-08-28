@@ -51,7 +51,7 @@ export default defineConfig({
           }
         }
       }
-    ],
+    ]
     // temporary commented out for zephyr integration since jira cycle will get populated by test runs. Solution create a post script that will delete the test cycle from local run
     // [
     //   'playwright-zephyr/lib/src/cloud',
@@ -149,5 +149,5 @@ export default defineConfig({
   ],
   /* for testing purposes only */
   /* Specify the post script file */
-  globalTeardown: /*'./src/globals/global-teardown/ZephyrScaleVisionX.ts'*/''
+  globalTeardown: /* './src/globals/global-teardown/ZephyrScaleVisionX.ts' */''
 });

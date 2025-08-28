@@ -194,7 +194,6 @@ const pageFixtures = base.extend<PageType>({
     await use(new TransferBalanceModalPage(page));
   }
 
-
 });
 
 // fixtures for test data

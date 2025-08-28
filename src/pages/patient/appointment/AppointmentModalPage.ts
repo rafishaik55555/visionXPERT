@@ -50,7 +50,7 @@ export class AppointmentModalPage {
   }
 
   async click_next_button(): Promise<void> {
-    await this.nextButton.waitFor({ state: 'visible'});
+    await this.nextButton.waitFor({ state: 'visible' });
     await this.nextButton.isEnabled();
     await this.nextButton.click();
   }

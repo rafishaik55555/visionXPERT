@@ -12,7 +12,6 @@ test.describe('E2E> Patients > New Patient > Verify Patient creation is successf
     randomDataGenerator,
     patientUiHelper
   }) => {
-
     const patient = randomDataGenerator.createRandomPatient();
     const updatedPatient = randomDataGenerator.createRandomPatient();
 

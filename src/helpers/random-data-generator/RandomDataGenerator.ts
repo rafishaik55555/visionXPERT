@@ -1,13 +1,13 @@
-import { faker } from '@faker-js/faker';
 import {
   SEX_OPTIONS, TITLE_OPTIONS, SUFFIX_OPTIONS,
   GENDER_IDENTITY_OPTIONS, SEXUAL_ORIENTATION_OPTIONS,
   MARITAL_STATUS_OPTIONS, EMPLOYMENT_STATUS_OPTIONS,
   ETHNICITY_OPTIONS, RACE_OPTIONS,
   LANGUAGE_OPTIONS, PRONOUNS_OPTIONS,
-  STATE_OPTIONS,
+  STATE_OPTIONS
 } from '../../fixtures/types/patientOptions';
 import { Patient, CommunicationEntry } from '../../fixtures/types/patient';
+import { faker } from '@faker-js/faker';
 
 export class RandomDataGenerator {
   private mdy = (d: Date): string =>
@@ -43,7 +43,7 @@ export class RandomDataGenerator {
     const birthdate = faker.date.birthdate({ min: 18, max: 80, mode: 'age' });
     return this.mdy(birthdate);
   };
-  
+
   generateRandomZipCode = (): string => faker.location.zipCode('#####');
 
   formatAsMDY = (date: Date): string =>
@@ -55,7 +55,7 @@ export class RandomDataGenerator {
   generateStateCode = (): string => faker.location.state({ abbreviated: true }); // e.g., 'TX'
 
   generateSSN = (): string => faker.helpers.replaceSymbols('###-##-####');
-  
+
   generateRandomCheckNumber = (): string => faker.string.numeric(10);
 
   createRandomPatient(): Patient {
@@ -70,7 +70,7 @@ export class RandomDataGenerator {
       {
         method: 'Email', type: faker.helpers.arrayElement(['Home', 'Work']),
         contact: faker.internet.email({ firstName: first, lastName: last }).toLowerCase()
-      },
+      }
     ];
 
     return {
@@ -111,7 +111,7 @@ export class RandomDataGenerator {
       zip: faker.location.zipCode('#####'),
 
       // Communication — Phone and Email
-      communications,
+      communications
     };
   }
 }

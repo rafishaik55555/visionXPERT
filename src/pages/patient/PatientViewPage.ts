@@ -29,29 +29,29 @@ export class PatientViewPage {
     this.firstInvoiceTabXIcon = page.locator('//div[@id="LuxIslandNavigatorContainer"]//span[contains(text(), "Invoice")]//following-sibling::div').first();
     // ----- profile info section
     this.unAppliedPaymentsAmountLabel = page.locator('//span[text()="Unapplied Payments"]/following-sibling::div/h2');
-    this.patientNameLink = page.locator("//div[contains(@class, 'MuiAvatar-circular')]/parent::div/button");
+    this.patientNameLink = page.locator('//div[contains(@class, \'MuiAvatar-circular\')]/parent::div/button');
     // ----- create new section
     this.neworderButton = page.locator('//button//span[text()="New Order"]');
-    this.prePaymentButton = page.locator("//span[text()='Pre-Payment']");
-    this.invoiceButton = page.locator("//span[text()='Invoice']");
+    this.prePaymentButton = page.locator('//span[text()=\'Pre-Payment\']');
+    this.invoiceButton = page.locator('//span[text()=\'Invoice\']');
     this.appointmentButton = page.locator('//button//span[text()="Appt."]');
     /* Tab section */
     this.firstPatientNameTab = page.locator('//div[@id="LuxIslandNavigatorContainer"]//span').first();
-    this.professionalServiceButton = page.locator("//button[contains(., 'Professional Service')]");
-    this.procedureCodeInput = page.locator("//input[@role='combobox' and contains(@class, 'MuiAutocomplete-input')]").nth(1);
-    this.procedureCodeOption = page.locator("//span[contains(text(), '92004 Ophthalmological services')]");
-    this.doctorDropdownInput = this.page.locator("//input[@role='combobox' and contains(@class, 'MuiAutocomplete-input')]").nth(2);
-    this.automationDoctorOption = this.page.locator("//span[contains(text(), 'Automation, Doctor')]");
-    this.paymentButton = page.locator("//button[normalize-space()='Payment']");
+    this.professionalServiceButton = page.locator('//button[contains(., \'Professional Service\')]');
+    this.procedureCodeInput = page.locator('//input[@role=\'combobox\' and contains(@class, \'MuiAutocomplete-input\')]').nth(1);
+    this.procedureCodeOption = page.locator('//span[contains(text(), \'92004 Ophthalmological services\')]');
+    this.doctorDropdownInput = this.page.locator('//input[@role=\'combobox\' and contains(@class, \'MuiAutocomplete-input\')]').nth(2);
+    this.automationDoctorOption = this.page.locator('//span[contains(text(), \'Automation, Doctor\')]');
+    this.paymentButton = page.locator('//button[normalize-space()=\'Payment\']');
     this.paymentAmountInput = page.locator('input[name="payments.0.amount"]');
     this.paymentNoteInput = page.locator('input[name="payments.0.newNote"]');
-    this.paymentMethodDropdown = page.locator("//div[@id='mui-component-select-payments.0.paymentMethod']");
-    this.unappliedPaymentOption = page.locator("//li[normalize-space()='Unapplied Payments']");
-    this.postPaymentButton = page.locator("//button[normalize-space()='Post Payment']");
-    this.newOrderButton = page.locator("//button[normalize-space()='New Order']");
+    this.paymentMethodDropdown = page.locator('//div[@id=\'mui-component-select-payments.0.paymentMethod\']');
+    this.unappliedPaymentOption = page.locator('//li[normalize-space()=\'Unapplied Payments\']');
+    this.postPaymentButton = page.locator('//button[normalize-space()=\'Post Payment\']');
+    this.newOrderButton = page.locator('//button[normalize-space()=\'New Order\']');
     this.ordersButton = page.locator('//button//span[text()="Orders"]');
     /* Invoice section */
-    this.invoicesButton = page.locator("//button[normalize-space()='Invoices']");
+    this.invoicesButton = page.locator('//button[normalize-space()=\'Invoices\']');
   }
 
   async get_appointment_date_and_time_label_element(): Promise<Locator> {
@@ -75,7 +75,7 @@ export class PatientViewPage {
 
   async get_text_from_patient_summary(): Promise<string> {
     const name = this.patientNameLink;
-    await name.waitFor({ state: 'attached' })
+    await name.waitFor({ state: 'attached' });
     await name.waitFor({ state: 'visible' });
     const text = await name.textContent();
     // Remove all periods from the text
@@ -223,5 +223,4 @@ export class PatientViewPage {
     await tab.waitFor({ state: 'visible' });
     await tab.click();
   }
-
 }

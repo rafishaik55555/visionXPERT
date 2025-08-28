@@ -46,7 +46,7 @@ export class FrameOnlyOrder extends BaseOrder {
     await this.frameOnlyOrderHeader.waitFor();
   }
 
-    // Select a prescription type
+  // Select a prescription type
   async selectPrescriptionType(type: string = 'Frame Only') {
     await this.frameLocator.locator(`a:has-text('${type}')`).click();
   }
