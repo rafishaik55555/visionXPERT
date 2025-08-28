@@ -132,7 +132,7 @@ export class PatientModalPage {
     await element.click();
   }
 
-   async select_address_type_dropDown(addressType: string): Promise<void> {
+  async select_address_type_dropDown(addressType: string): Promise<void> {
     const addressTypeElem = this.addressTypeDropDown;
     const addressTypeOption = this.page.locator(`//span[text()="${addressType}"][1]`);
     await addressTypeElem.click();
@@ -187,7 +187,7 @@ export class PatientModalPage {
   }
 
   async input_ext_field(String: string): Promise<void> {
-    const element = this.extTextBox;  
+    const element = this.extTextBox;
     await element.fill(String);
   }
 

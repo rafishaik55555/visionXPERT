@@ -20,11 +20,10 @@ test.describe('Verify user can successfully import products, create eyeglasses o
       eyeglassesOrder,
       page
     }) => {
-
     const patientFirstName = await randomDataGenerator.generateRandomFirstName();
     const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
     const patientDob = await randomDataGenerator.generateRandomBirthday();
-    const { prescriptionType, frame } = eyeglassesOrderTestData;
+    // const { prescriptionType, frame } = eyeglassesOrderTestData;
 
     await test.step('Login to application', async () => {
       await loginPage.navigate();
@@ -66,6 +65,5 @@ test.describe('Verify user can successfully import products, create eyeglasses o
       // await prescriptionOrderModal.verifyModalIsVisible();
       // await prescriptionOrderModal.selectPrescriptionType(prescriptionType);
     });
-
   });
 });

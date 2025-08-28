@@ -1,7 +1,7 @@
 import { Logger } from 'src/utilities/logger-utils/Logger';
 import * as fs from 'fs';
 import * as path from 'path';
-import { fileURLToPath } from 'url';
+// import { fileURLToPath } from 'url';
 
 export class JsonReader {
   private filePath: string;

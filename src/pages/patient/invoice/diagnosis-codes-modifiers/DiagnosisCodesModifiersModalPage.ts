@@ -7,10 +7,10 @@ export class DiagnosisCodesModifiersModalPage {
   private readonly diagnosisCodeAButton: Locator;
   private readonly diagnosisCodeADropDown: Locator;
   private readonly diagnosisCodeBButton: Locator;
-  private readonly diagnosisCodeBDropDown: Locator
+  private readonly diagnosisCodeBDropDown: Locator;
   private readonly diagnosisCodeCButton: Locator;
   private readonly diagnosisCodeCDropDown: Locator;
-  private readonly diagnosisCodeDButton: Locator
+  private readonly diagnosisCodeDButton: Locator;
   private readonly diagnosisCodeDDropDown: Locator;
   private readonly diagnosisCodeEButton: Locator;
   private readonly diagnosisCodeEDropDown: Locator;
@@ -84,5 +84,4 @@ export class DiagnosisCodesModifiersModalPage {
     const element = this.saveButton;
     await element.click();
   }
-  
 }

@@ -9,7 +9,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       leftPanelPage,
       patientViewPage,
       patientSearchPage,
-      prePaymentModalPage,
+      // prePaymentModalPage,
       invoicePage,
       invoicePaymentModalPage,
       invoiceReturnModalPage,
@@ -22,7 +22,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
     const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
     const patientDob = await randomDataGenerator.generateRandomBirthday();
 
-    const prePaymentAmountDeposit = 150;
+    // const prePaymentAmountDeposit = 150;
     let accountBalanceAfterPost: number;
     let procedure = '';
     let provider = '';
@@ -43,7 +43,6 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       procedurePrice = product.ProductPrice;
       miscProduct = miscProduct1.ProductName;
       miscPrice = miscProduct1.ProductPrice;
-
     });
 
     await test.step('Create new patient', async () => {
@@ -54,7 +53,7 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       await patientUiHelper.createPatient(patientFirstName, patientLastName, patientDob);
     });
 
-    /*await test.step('Validate pre-payment deposit', async () => {
+    /* await test.step('Validate pre-payment deposit', async () => {
       const previousPrePaymentBalance = await patientViewPage.get_amount_from_unapplied_payment();
       await patientViewPage.click_prePayment_button();
       await prePaymentModalPage.input_amount_textBox(prePaymentAmountDeposit);
@@ -65,13 +64,13 @@ test.describe('Verify that a queue of all types of payments methods can be proce
       const newPrePaymentBalance = await patientViewPage.get_amount_from_unapplied_payment();
       // Assert unapplied payment wallet  after pre-payment deposit
       expect(newPrePaymentBalance).toBe(previousPrePaymentBalance + prePaymentAmountDeposit);
-    });*/
+    }); */
 
     await test.step('Validate misc invoice posting', async () => {
       await patientViewPage.click_invoice_button();
       const invoicePreviousAaccountBalance = await invoicePage.getAccountBalance();
       await invoicePage.clickAddMiscButton();
-      await invoicePage.setProductCodebyIndex(miscProduct, '1');
+      await invoicePage.setProductCodebyIndex(miscProduct, 1);
       await invoicePage.clickPost();
       await page.waitForTimeout(15000);// Wait for the invoice to be posted. We need to ping the batch job to update the invoice account balance in able to mitigate this hard wait
       await page.reload();

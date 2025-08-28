@@ -35,12 +35,12 @@ export class StandardContactsOrder extends BaseOrder {
 
   async clickSaveAndWait200(): Promise<PWResponse> {
     const [resp] = await Promise.all([
-      this.page.waitForResponse(r => {
+      this.page.waitForResponse((r) => {
         try {
           const u = new URL(r.url());
-          return StandardContactsOrder.SAVE_PATH.test(u.pathname) &&
-                 r.request().method() === 'POST' &&
-                 r.status() === 200;
+          return StandardContactsOrder.SAVE_PATH.test(u.pathname)
+            && r.request().method() === 'POST'
+            && r.status() === 200;
         } catch {
           return false;
         }

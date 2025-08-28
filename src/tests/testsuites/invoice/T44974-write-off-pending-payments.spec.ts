@@ -15,7 +15,7 @@ test.describe(
       patientUiHelper,
       randomDataGenerator,
       headerPage,
-      page,
+      page
     }) => {
       const patientFirstName = await randomDataGenerator.generateRandomFirstName();
       const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
@@ -55,7 +55,7 @@ test.describe(
 
       await test.step('Write-off invoice', async () => {
         await invoicePage.clickAddWriteOff();
-        await invoicePage.fillPatientWriteOff(procedure, "20");
+        await invoicePage.fillPatientWriteOff(procedure, '20');
         await invoicePage.selectWriteOffReason();
         await invoicePage.saveWriteOff();
       });
@@ -63,7 +63,6 @@ test.describe(
       await test.step('Assert Patient balance is updated', async () => {
         await invoicePage.verifyPatientWriteOffBalanceCalculation();
       });
-
     });
   }
 );

@@ -41,7 +41,7 @@ export class RemittanceTrackingPage {
   async getRemittanceStatus(): Promise<string> {
     await this.remittanceStatus.waitFor({ state: 'attached' });
     await this.remittanceStatus.waitFor({ state: 'visible' });
-    const remittanceStatus = await this.remittanceStatus.textContent()
+    const remittanceStatus = await this.remittanceStatus.textContent();
     if (!remittanceStatus) return '';
     return remittanceStatus;
   }

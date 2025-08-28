@@ -15,16 +15,9 @@ test.describe(
       patientUiHelper,
       randomDataGenerator,
       headerPage,
-      page,
+      page
     }) => {
       const patient = randomDataGenerator.createRandomPatient();
-      const patientFirstName = patient.firstName;
-      const patientLastName = patient.lastName;
-      const patientDob = patient.dateOfBirth;
-
-      const prePaymentAmountDeposit = 150;
-      let accountBalanceAfterPost: number;
-
       let procedure = '';
       let provider = '';
 
@@ -44,7 +37,7 @@ test.describe(
         await headerPage.click_searchPatient_link();
         await headerPage.set_searchPatient_textBox('test');
         await patientSearchPage.click_newPatient_button();
-        await patientUiHelper.createPatient(patientFirstName, patientLastName, patientDob);
+        await patientUiHelper.createPatient(patient.firstName, patient.lastName, patient.dateOfBirth);
       });
 
       await test.step('Create new invoice', async () => {

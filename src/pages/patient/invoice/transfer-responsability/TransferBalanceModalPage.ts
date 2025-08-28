@@ -1,7 +1,6 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class TransferBalanceModalPage {
-
   private readonly page: Page;
   private readonly trasnferAmountTextBox: Locator;
   private readonly insuranceToPatientButton: Locator;
@@ -63,5 +62,4 @@ export class TransferBalanceModalPage {
   async clickSaveButton() {
     await this.saveButton.click();
   }
-
 }

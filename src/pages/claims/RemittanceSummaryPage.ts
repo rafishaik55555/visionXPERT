@@ -1,30 +1,27 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class RemittanceSummaryPage {
-
-    private page: Page;
-    private remittanceTab: Locator;
-    private claimsTab: Locator;
-    private uprisePayerDropdown: Locator;
-    private paymentTypeCheck: Locator;
-    private referenceNumberInput: Locator;
-    private paymentDateInput: Locator;
-    private amountInput: Locator;
-    private displayClaimStatusCodeButton: Locator;
-    private notReviewedCheckbox: Locator;
-    private insPaymentInput: Locator;
-    private labChargebackInput: Locator;
-    private insAdjustmentInput: Locator;
-    private xferToPatientInput: Locator;
-    private leaveInInsBalInput: Locator;
-    private xferToPatientDropdown: Locator;
-    private cancelButton: Locator;
-    private deleteButton: Locator;
-    private postERAEOBButton: Locator;
-    private postERAEOBConfirmationNoButton: Locator;
-    private postERAEOBConfirmationYesButton: Locator;
-
-
+  private page: Page;
+  private remittanceTab: Locator;
+  private claimsTab: Locator;
+  private uprisePayerDropdown: Locator;
+  private paymentTypeCheck: Locator;
+  private referenceNumberInput: Locator;
+  private paymentDateInput: Locator;
+  private amountInput: Locator;
+  private displayClaimStatusCodeButton: Locator;
+  private notReviewedCheckbox: Locator;
+  private insPaymentInput: Locator;
+  private labChargebackInput: Locator;
+  private insAdjustmentInput: Locator;
+  private xferToPatientInput: Locator;
+  private leaveInInsBalInput: Locator;
+  private xferToPatientDropdown: Locator;
+  private cancelButton: Locator;
+  private deleteButton: Locator;
+  private postERAEOBButton: Locator;
+  private postERAEOBConfirmationNoButton: Locator;
+  private postERAEOBConfirmationYesButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -48,7 +45,6 @@ export class RemittanceSummaryPage {
     this.postERAEOBButton = page.locator('//button[text()="Post ERA/EOB"]');
     this.postERAEOBConfirmationNoButton = page.locator('//button[text()="No"]');
     this.postERAEOBConfirmationYesButton = page.locator('//button[text()="Yes"]');
-
   }
 
   async clickRemittanceTab(): Promise<void> {
@@ -89,8 +85,8 @@ export class RemittanceSummaryPage {
   }
 
   async setLabChargeback(value: string): Promise<void> {
-  await this.labChargebackInput.fill('');
-  await this.labChargebackInput.fill(value);
+    await this.labChargebackInput.fill('');
+    await this.labChargebackInput.fill(value);
   }
 
   async setInsAdjustment(value: string): Promise<void> {
@@ -131,5 +127,4 @@ export class RemittanceSummaryPage {
   async clickConfirmationERAEOBYesButton(): Promise<void> {
     await this.postERAEOBConfirmationYesButton.click();
   }
-
 }
