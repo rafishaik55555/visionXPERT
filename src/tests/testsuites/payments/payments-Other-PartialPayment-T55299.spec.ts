@@ -3,8 +3,8 @@ import { loadProduct } from '@config/utils/productLoader';
 import type { ServiceProductList } from '@config/types';
 
 
-test.describe ('Payments > CreditCard > Verify balances after making a Partial payment with Credit Card',  { tag: '@payments' },
-  () => { test('[T55301]', async ({
+test.describe ('Payments > Other > Verify balances after making a Partial payment with Other',  { tag: '@payments' },
+  () => { test('[T55299]', async ({
 
       loginPage,
       leftPanelPage,
@@ -18,7 +18,6 @@ test.describe ('Payments > CreditCard > Verify balances after making a Partial p
       page,
     }) => {
       const patient = randomDataGenerator.createRandomPatient();
-      const lastFourDigits = await randomDataGenerator.generateRandomFourDigitNumber();
 
       let procedure = '';
       let provider = '';
@@ -61,11 +60,11 @@ test.describe ('Payments > CreditCard > Verify balances after making a Partial p
       let totalPayableAmount = procedurePrice + taxAmount;
       let partialPaymentAmount = totalPayableAmount / 2; // 50% payment from the total payable amount
       // Change the 'Amount to Pay' to 50% of the total payable amount
+      await page.waitForTimeout(5000);
       await invoicePaymentModalPage.amount_ToPay_TextBox(partialPaymentAmount);
       await invoicePaymentModalPage.input_amount_textBox(partialPaymentAmount);
-      await invoicePaymentModalPage.select_paymentMethod_dropDown('CreditCard');
-      await invoicePaymentModalPage.select_cardType_radioButton('Visa');
-      await invoicePaymentModalPage.input_lastFourDigits_textBox(lastFourDigits);
+      await invoicePaymentModalPage.select_paymentMethod_dropDown('Other');
+      await invoicePaymentModalPage.select_otherPayment_dropDown('Manual Insurance Payment');
       await invoicePaymentModalPage.click_postPayment_button();
       await invoicePaymentModalPage.click_close_button();
       await invoicePaymentModalPage.click_noConfirmation_recall_button();

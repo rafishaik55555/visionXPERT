@@ -39,7 +39,7 @@ export class InvoicePage {
     this.magnifyingGlassIcon = this.page.locator('');
     this.totalCustFee = this.page.locator('');
     this.totalDiscount = this.page.locator('');
-    this.totalTax = this.page.locator('');
+    this.totalTax = this.page.locator('(//div[@id="invoice-table"]/following-sibling::div//span[text()="Total"]/parent::div/following-sibling::div//span)[9]');
     this.totalBalance = this.page.locator('(//div[@id="invoice-table"]/following-sibling::div//span[text()="Total"]/parent::div/following-sibling::div//span)[11]');
     this.totalPaidAmount = this.page.locator('(//div[@id="invoice-table"]/following-sibling::div//span[text()="Total"]/parent::div/following-sibling::div//span)[10]');
     this.productCodeTextField = this.page.locator('(//div[@class="ag-center-cols-container"]//span[contains(@id, "cell-procedureProductCodes")]//input)[1]');

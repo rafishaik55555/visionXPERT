@@ -61,6 +61,7 @@ test.describe ('Payments > Check > Verify balances after making a Partial paymen
         let totalPayableAmount = procedurePrice + taxAmount;
         let partialPaymentAmount = totalPayableAmount / 2; // 50% payment from the total payable amount
         // Change the 'Amount to Pay' to 50% of the total payable amount
+        await page.waitForTimeout(5000);
         await invoicePaymentModalPage.amount_ToPay_TextBox(partialPaymentAmount);
         await invoicePaymentModalPage.input_amount_textBox(partialPaymentAmount);
         await invoicePaymentModalPage.select_paymentMethod_dropDown('Check');

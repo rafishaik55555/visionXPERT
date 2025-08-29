@@ -36,13 +36,18 @@ export class InvoicePaymentModalPage {
     return this.page.locator('//div[@aria-label="Payment Method"]').nth(index);
   }
 
-  // “Other” dropdown uses an id that includes the index
+  /*// “Other” dropdown uses an id that includes the index
   private otherDropDown(index = 0): Locator {
     return this.page.locator(`//div[@id="mui-component-select-payments.${index}.other"]`);
+  }*/
+
+  private otherDropDown(): Locator {
+    return this.page.locator('//div[@aria-label="Other"]');
   }
 
-  private otherMenuOption(index: number, option: string): Locator {
-    return this.page.locator(`//div[@id="menu-payments.${index}.other"]//li[normalize-space()="${option}"]`);
+  private otherMenuOption(option: string): Locator {
+    // return this.page.locator(`//div[@id="menu-payments.${index}.other"]//li[normalize-space()="${option}"]`);
+    return this.page.locator(`//div//ul[@role="listbox"]//li//span[text()="${option}"]`);
   }
 
   async input_amount_textBox(amount: number, index = 0): Promise<void> {
@@ -68,9 +73,9 @@ export class InvoicePaymentModalPage {
     await option.click();
   }
 
-  async select_otherPayment_dropDown(paymentOption: string, index = 0): Promise<void> {
-    await this.otherDropDown(index).click();
-    const option = this.otherMenuOption(index, paymentOption);
+  async select_otherPayment_dropDown(paymentOption: string): Promise<void> {
+    await this.otherDropDown().click();
+    const option = this.otherMenuOption(paymentOption);
     await option.waitFor({ state: 'visible' });
     await option.click();
   }
@@ -104,7 +109,6 @@ export class InvoicePaymentModalPage {
   }
 
   async amount_ToPay_TextBox(amount: number): Promise<void> {
-    await this.amountToPayTextBox.fill(' '); // Clear any existing value
     await this.amountToPayTextBox.fill(amount.toString());
   }
 }
