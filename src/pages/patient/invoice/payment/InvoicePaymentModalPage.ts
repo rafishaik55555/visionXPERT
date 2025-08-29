@@ -36,10 +36,10 @@ export class InvoicePaymentModalPage {
     return this.page.locator('//div[@aria-label="Payment Method"]').nth(index);
   }
 
-  /*// “Other” dropdown uses an id that includes the index
+  /* // “Other” dropdown uses an id that includes the index
   private otherDropDown(index = 0): Locator {
     return this.page.locator(`//div[@id="mui-component-select-payments.${index}.other"]`);
-  }*/
+  } */
 
   private otherDropDown(): Locator {
     return this.page.locator('//div[@aria-label="Other"]');
