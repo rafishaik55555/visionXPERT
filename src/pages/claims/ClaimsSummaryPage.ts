@@ -1,7 +1,6 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class ClaimsSummaryPage {
-
   private page: Page;
   private claimsTab: Locator;
   private selectDateRangeDropdown: Locator;
@@ -23,7 +22,6 @@ export class ClaimsSummaryPage {
   private claimConfirmationNoButton: Locator;
   private claimConfirmationYesButton: Locator;
   private claimConfirmationCloseButton: Locator;
-  
 
   constructor(page: Page) {
     this.page = page;
@@ -126,9 +124,7 @@ export class ClaimsSummaryPage {
     } else {
       await this.clickElectronicallyOptionButton();
     }
-      await this.clickClaimConfirmationYesButton();
-      await this.clickClaimConfirmationCloseButton();
+    await this.clickClaimConfirmationYesButton();
+    await this.clickClaimConfirmationCloseButton();
   }
-
-
 }

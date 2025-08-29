@@ -12,7 +12,6 @@ test.describe('Login > Validate user is unable to login with invalid credentials
     // Verify error message
     const errorMessage = await loginPage.getErrorMessage();
     expect(errorMessage).toContain('Invalid username or password.');
-    
   });
 });
 

@@ -1,10 +1,10 @@
-import { test , expect } from 'src/hooks/BaseTest';
+import { test, expect } from 'src/hooks/BaseTest';
 import { loadProduct } from '@config/utils/productLoader';
 import type { ServiceProductList } from '@config/types';
 
-
-test.describe ('Payments > Cash > Verify balances after making a FULL payment with CASH',  { tag: '@payments' },
-  () => { test('[T55296]', async ({
+test.describe ('Payments > Cash > Verify balances after making a FULL payment with CASH', { tag: '@payments' },
+  () => {
+    test('[T55296]', async ({
 
       loginPage,
       leftPanelPage,
@@ -15,7 +15,7 @@ test.describe ('Payments > Cash > Verify balances after making a FULL payment wi
       patientUiHelper,
       randomDataGenerator,
       headerPage,
-      page,
+      page
     }) => {
       const patientFirstName = await randomDataGenerator.generateRandomFirstName();
       const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
@@ -57,24 +57,22 @@ test.describe ('Payments > Cash > Verify balances after making a FULL payment wi
       });
 
       await test.step('Validate Professional Service invoice using cash payment', async () => {
-      await invoicePage.clickPayment();
-      let taxAmount = await invoicePage.getTotalTaxAmount();
-      let totalPayableAmount = procedurePrice + taxAmount;
-      await invoicePaymentModalPage.input_amount_textBox(procedurePrice + taxAmount);
-      await invoicePaymentModalPage.select_paymentMethod_dropDown('Cash');
-      await invoicePaymentModalPage.click_postPayment_button();
-      await invoicePaymentModalPage.click_close_button();
-      await invoicePaymentModalPage.click_noConfirmation_recall_button();
-      // Assert balances in Patient Info Panel after payment
-      expect(await invoicePage.getPatientResponsibilityAmount()).toBe(procedurePrice);
-      expect(await invoicePage.getPatientPaymentsAmount()).toBe(totalPayableAmount);
-      expect(await invoicePage.getTotalPatientBalanceAmount()).toBe(0.00);
-      // Assert total balances in invoice table
-      expect(await invoicePage.getTotalPaidAmount()).toBe(totalPayableAmount);
-      expect(await invoicePage.getTotalBalance()).toBe(0.00);
+        await invoicePage.clickPayment();
+        let taxAmount = await invoicePage.getTotalTaxAmount();
+        let totalPayableAmount = procedurePrice + taxAmount;
+        await invoicePaymentModalPage.input_amount_textBox(procedurePrice + taxAmount);
+        await invoicePaymentModalPage.select_paymentMethod_dropDown('Cash');
+        await invoicePaymentModalPage.click_postPayment_button();
+        await invoicePaymentModalPage.click_close_button();
+        await invoicePaymentModalPage.click_noConfirmation_recall_button();
+        // Assert balances in Patient Info Panel after payment
+        expect(await invoicePage.getPatientResponsibilityAmount()).toBe(procedurePrice);
+        expect(await invoicePage.getPatientPaymentsAmount()).toBe(totalPayableAmount);
+        expect(await invoicePage.getTotalPatientBalanceAmount()).toBe(0.00);
+        // Assert total balances in invoice table
+        expect(await invoicePage.getTotalPaidAmount()).toBe(totalPayableAmount);
+        expect(await invoicePage.getTotalBalance()).toBe(0.00);
       // await patientViewPage.click_first_invoice_tab_xIcon();
-    });
-
+      });
     });
   });
-

@@ -1,10 +1,10 @@
-import { test , expect } from 'src/hooks/BaseTest';
+import { test, expect } from 'src/hooks/BaseTest';
 import { loadProduct } from '@config/utils/productLoader';
 import type { ServiceProductList } from '@config/types';
 
-
-test.describe ('Invoice > verify user able to perform a write-off in the invoice',  { tag: '@invoice' },
-  () => { test('[T55280]', async ({
+test.describe ('Invoice > verify user able to perform a write-off in the invoice', { tag: '@invoice' },
+  () => {
+    test('[T55280]', async ({
 
       loginPage,
       leftPanelPage,
@@ -14,7 +14,7 @@ test.describe ('Invoice > verify user able to perform a write-off in the invoice
       patientUiHelper,
       randomDataGenerator,
       headerPage,
-      page,
+      page
     }) => {
       const patientFirstName = await randomDataGenerator.generateRandomFirstName();
       const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
@@ -55,7 +55,7 @@ test.describe ('Invoice > verify user able to perform a write-off in the invoice
 
       await test.step('Write-off invoice', async () => {
         await invoicePage.clickAddWriteOff();
-        await invoicePage.fillPatientWriteOff(procedure, "30");
+        await invoicePage.fillPatientWriteOff(procedure, '30');
         await invoicePage.selectWriteOffReason();
         await invoicePage.saveWriteOff();
       });
@@ -63,7 +63,5 @@ test.describe ('Invoice > verify user able to perform a write-off in the invoice
       await test.step('verify Patient balance is updated', async () => {
         await invoicePage.verifyPatientWriteOffBalanceCalculation();
       });
-
     });
   });
-

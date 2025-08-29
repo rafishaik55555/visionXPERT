@@ -2,7 +2,6 @@ import { test, expect } from '@test-setup/BaseTest';
 import { loadProduct } from '@config/utils/productLoader';
 import type { ServiceProductList } from '@config/types';
 
-
 test.describe('Transfers > Transfer PARTIAL amount from Insurance to Insurance', { tag: '@smoke' }, () => {
   test('[T55458]', async (
     {
@@ -19,7 +18,6 @@ test.describe('Transfers > Transfer PARTIAL amount from Insurance to Insurance',
       transferBalanceModalPage,
       page
     }) => {
-
     const patient = randomDataGenerator.createRandomPatient();
     let procedure = '';
     let provider = '';
@@ -30,9 +28,8 @@ test.describe('Transfers > Transfer PARTIAL amount from Insurance to Insurance',
 
       const serviceProducts: ServiceProductList = loadProduct('professional-services');
       const product = serviceProducts.Service1;
-        procedure = product.ProductName;
-        provider = product.Provider;
-
+      procedure = product.ProductName;
+      provider = product.Provider;
     });
 
     await test.step('Create new patient', async () => {
@@ -88,10 +85,9 @@ test.describe('Transfers > Transfer PARTIAL amount from Insurance to Insurance',
       await transferBalanceModalPage.clickSaveButton();
     });
 
-    //Pending verifation
+    // Pending verifation
     await test.step('Verify the transfer in Invoice', async () => {
-      
-    });
 
+    });
   });
 });

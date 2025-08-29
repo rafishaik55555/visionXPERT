@@ -84,8 +84,8 @@ export class EyeglassesOrder extends BaseOrder {
   public specialInstructionsInput!: Locator;
   public specialInstructionsNoteLabel!: Locator;
 
-  private static readonly SAVE_QUOTE_PATH =
-    /\/Uprise\/PMS\/EyeGlassOrderEntry\/SaveQuote$/;
+  private static readonly SAVE_QUOTE_PATH
+    = /\/Uprise\/PMS\/EyeGlassOrderEntry\/SaveQuote$/;
 
   constructor(page: Page) {
     super(page);
@@ -266,12 +266,12 @@ export class EyeglassesOrder extends BaseOrder {
 
   async clickSaveAndWait200(): Promise<PWResponse> {
     const [resp] = await Promise.all([
-      this.page.waitForResponse(r => {
+      this.page.waitForResponse((r) => {
         try {
           const u = new URL(r.url());
-          return EyeglassesOrder.SAVE_QUOTE_PATH.test(u.pathname) &&
-                 r.request().method() === 'POST' &&
-                 r.status() === 200;
+          return EyeglassesOrder.SAVE_QUOTE_PATH.test(u.pathname)
+            && r.request().method() === 'POST'
+            && r.status() === 200;
         } catch {
           return false;
         }

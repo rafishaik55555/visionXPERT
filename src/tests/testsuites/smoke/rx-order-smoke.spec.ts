@@ -17,7 +17,6 @@ test.describe('User can create an Eyeglasses order', { tag: '@smoke' }, () => {
       prescriptionOrderModal,
       eyeglassesOrder
     }) => {
-
     const patientFirstName = await randomDataGenerator.generateRandomFirstName();
     const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
     const patientDob = await randomDataGenerator.generateRandomBirthday();
@@ -110,7 +109,6 @@ test.describe('User can create standard contacts order', { tag: '@smoke' }, () =
       patientViewPage,
       page
     }) => {
-
     const patientFirstName = await randomDataGenerator.generateRandomFirstName();
     const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
     const patientDob = await randomDataGenerator.generateRandomBirthday();

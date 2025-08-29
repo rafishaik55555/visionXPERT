@@ -36,7 +36,6 @@ import { ClaimsSummaryPage } from '@pages/claims/ClaimsSummaryPage';
 import { RemittanceSummaryPage } from '@pages/claims/RemittanceSummaryPage';
 import { TransferBalanceModalPage } from '@pages/patient/invoice/transfer-responsability/TransferBalanceModalPage';
 
-
 export interface PageFixtures {
   // patient POM
   patientModalPage: PatientModalPage;
@@ -59,7 +58,6 @@ export interface PageFixtures {
   // invoice payment POM
   invoicePaymentModalPage: InvoicePaymentModalPage;
   invoiceReturnModalPage: InvoiceReturnModalPage;
-  
 
   // common POM
   headerPage: HeaderPage;
@@ -96,7 +94,6 @@ export interface PageFixtures {
   setupTabPage: SetupTabPage;
   catalogsTabPage: CatalogsTabPage;
   importSpectacleLensesPage: ImportSpectacleLensesPage; // Assuming this is the page for importing spectacle lenses
-
 
   // settings > setup > user management
   createNewUserAndStaffPage: CeateNewUserAndStaffPage;

@@ -4,7 +4,7 @@ import {
   MaritalStatusOption, EmploymentStatusOption,
   EthnicityOption, RaceOption,
   LanguageOption, PronounsOption,
-  StateOption,
+  StateOption
 } from './patientOptions';
 
 export interface CommunicationEntry {
@@ -51,5 +51,5 @@ export interface Patient {
   zip: string;
 
   // Communication
-  communications: CommunicationEntry[];  // phone + email
+  communications: CommunicationEntry[]; // phone + email
 }

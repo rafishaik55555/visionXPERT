@@ -21,6 +21,6 @@ export class PatientSearchPage {
 
   async click_patientName_link_contains(fullName: string): Promise<void> {
     const element = this.page.locator(`(//span[text()="${fullName}"])[2]`);
-    await element.click()
+    await element.click();
   }
 }
