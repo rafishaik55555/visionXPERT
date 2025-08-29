@@ -2,9 +2,9 @@ import { test, expect } from 'src/hooks/BaseTest';
 import { loadProduct } from '@config/utils/productLoader';
 import type { ServiceProductList } from '@config/types';
 
-test.describe ('Payments > Check > Verify balances after making a Partial payment with Check', { tag: '@payments' },
+test.describe ('Payments > CreditCard > Verify balances after making a Partial payment with Credit Card', { tag: '@payments' },
   () => {
-    test('[T55297]', async ({
+    test('[T55301]', async ({
 
       loginPage,
       leftPanelPage,
@@ -17,8 +17,8 @@ test.describe ('Payments > Check > Verify balances after making a Partial paymen
       headerPage,
       page
     }) => {
-      const patient = await randomDataGenerator.createRandomPatient();
-      const checkNumber = await randomDataGenerator.generateRandomCheckNumber();
+      const patient = randomDataGenerator.createRandomPatient();
+      const lastFourDigits = await randomDataGenerator.generateRandomFourDigitNumber();
 
       let procedure = '';
       let provider = '';
@@ -61,10 +61,12 @@ test.describe ('Payments > Check > Verify balances after making a Partial paymen
         let totalPayableAmount = procedurePrice + taxAmount;
         let partialPaymentAmount = totalPayableAmount / 2; // 50% payment from the total payable amount
         // Change the 'Amount to Pay' to 50% of the total payable amount
+        await page.waitForTimeout(5000);
         await invoicePaymentModalPage.amount_ToPay_TextBox(partialPaymentAmount);
         await invoicePaymentModalPage.input_amount_textBox(partialPaymentAmount);
-        await invoicePaymentModalPage.select_paymentMethod_dropDown('Check');
-        await invoicePaymentModalPage.input_checkNumber_textBox(checkNumber);
+        await invoicePaymentModalPage.select_paymentMethod_dropDown('CreditCard');
+        await invoicePaymentModalPage.select_cardType_radioButton('Visa');
+        await invoicePaymentModalPage.input_lastFourDigits_textBox(lastFourDigits);
         await invoicePaymentModalPage.click_postPayment_button();
         await invoicePaymentModalPage.click_close_button();
         await invoicePaymentModalPage.click_noConfirmation_recall_button();
@@ -75,7 +77,6 @@ test.describe ('Payments > Check > Verify balances after making a Partial paymen
         // Assert total balances in invoice table
         expect(await invoicePage.getTotalPaidAmount()).toBe(partialPaymentAmount);
         expect(await invoicePage.getTotalBalance()).toBe(partialPaymentAmount);
-      // await patientViewPage.click_first_invoice_tab_xIcon();
       });
     });
   });
