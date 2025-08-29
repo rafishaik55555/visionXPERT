@@ -15,12 +15,15 @@ export class InvoicePaymentModalPage {
     this.disabledPostPaymentButton = page.locator('//button[text()="Post Payment" and @disabled]');
     this.closeButton = page.locator('//button[@icon="CloseIcon"]');
     this.noConfirmationRecallButton = page.locator('//button[text()="No"]');
-    this.addPaymentButton = page.locator('button:has-text("Add Payment")');
+    this.addPaymentButton = page.locator('//span[contains(., "Add Payment")]');
     this.amountToPayTextBox = page.locator('//div//span[text()="Amount to Pay"]//following-sibling::div//input');
   }
 
-  private amountTextBox(index = 0): Locator {
-    return this.page.locator(`//input[@name="payments.${index}.amount"]`);
+  private currentIndex = 0; // To keep track of the current payment row for dynamic locators
+  private amountTextBox(): Locator {
+    const locator = this.page.locator(`//input[@name="payments.${this.currentIndex}.amount"]`);
+    this.currentIndex++;
+    return locator;
   }
 
   private lastFourDigitsTextBox(index = 0): Locator {
@@ -32,8 +35,11 @@ export class InvoicePaymentModalPage {
   }
 
   // “Payment Method” dropdown appears once per row; use nth(index)
-  private paymentMethodDropDown(index = 0): Locator {
-    return this.page.locator('//div[@aria-label="Payment Method"]').nth(index);
+  private paymentMethodIndex = 0;
+  private paymentMethodDropDown(): Locator {
+    const locator = this.page.locator('//div[@aria-label="Payment Method"]').nth(this.paymentMethodIndex);
+    this.paymentMethodIndex++;
+    return locator;
   }
 
   /* // “Other” dropdown uses an id that includes the index
@@ -63,8 +69,8 @@ export class InvoicePaymentModalPage {
   }
 
   /** paymentMethod: Cash | Check | CreditCard | DebitCard | Other | CreditMemo ... */
-  async select_paymentMethod_dropDown(paymentMethod: string, index = 0): Promise<void> {
-    const dropdown = this.paymentMethodDropDown(index);
+  async select_paymentMethod_dropDown(paymentMethod: string): Promise<void> {
+    const dropdown = this.paymentMethodDropDown();
     await dropdown.click();
     const option = this.page.locator(
       `//div[@id="menu-"]//following-sibling::div//ul//li[@data-value="${paymentMethod}"]`
@@ -110,5 +116,9 @@ export class InvoicePaymentModalPage {
 
   async amount_ToPay_TextBox(amount: number): Promise<void> {
     await this.amountToPayTextBox.fill(amount.toString());
+  }
+
+  async clickAnywhereOnModal(): Promise<void> {
+    await this.page.locator('//h3[text()="Payment Details"]').click();
   }
 }

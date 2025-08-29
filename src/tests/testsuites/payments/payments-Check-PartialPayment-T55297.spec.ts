@@ -55,7 +55,7 @@ test.describe ('Payments > Check > Verify balances after making a Partial paymen
         await invoicePage.clickPost();
       });
 
-      await test.step('Validate Professional Service invoice using cash payment', async () => {
+      await test.step('Validate Professional Service invoice using check payment', async () => {
         await invoicePage.clickPayment();
         let taxAmount = await invoicePage.getTotalTaxAmount();
         let totalPayableAmount = procedurePrice + taxAmount;
