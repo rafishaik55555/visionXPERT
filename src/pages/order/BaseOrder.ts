@@ -171,7 +171,7 @@ export class BaseOrder {
     return new OrderNoteModal(this.frame);
   }
 
-  async clickRxOrderActionButton(label: 'Import Order' | 'Print Order' | 'Post to Invoice' | 'Save') {
+  async clickRxOrderActionButton(label: 'Import Order' | 'Print Order' | 'Post to Invoice' | 'Save' | 'Post to New Invoice' | 'Post to Selected invoice') {
     const button = this.toolbarButton(label);
     await button.waitFor({ state: 'visible' });
     await button.click();

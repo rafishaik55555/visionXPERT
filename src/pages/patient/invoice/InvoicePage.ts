@@ -412,7 +412,7 @@ export class InvoicePage {
     return 0;
   }
 
-  async addDiscount(): Promise<number> {
+  async addPartialDiscount(): Promise<number> {
   // Click the discount button
     const discountValue = this.page.locator('//button[normalize-space()="($0.00)"]');
     await discountValue.click();
@@ -421,14 +421,31 @@ export class InvoicePage {
     await reasonDropdownSpan.click();
     const contactLensSupply = this.getTestDataValue('contactLensSupply', 'Annual CL Supply');
     await this.page.locator(`//span[contains(text(), "${contactLensSupply}")]`).click();
-    const discountAmount = this.getTestDataValue('discount amount', '3');
+    const partialDiscountAmount = this.getTestDataValue('partial discount amount', '3');
     const amountInput = this.page.locator('//label[normalize-space(.)="Amount"]/following::input[1]');
     await amountInput.waitFor({ state: 'visible', timeout: 5000 });
     await amountInput.click();
-    await amountInput.fill(String(discountAmount));
+    await amountInput.fill(String(partialDiscountAmount));
     await this.page.locator('(//button[normalize-space(text())="Save"])[1]').click();
-    // Return the discount amount as a number
-    return Number(discountAmount);
+    return Number(partialDiscountAmount);
+  }
+
+  async addFullDiscount(): Promise<number> {
+  // Click the discount button
+    const discountValue = this.page.locator('//button[normalize-space()="($0.00)"]');
+    await discountValue.click();
+    const reasonDropdownSpan = this.page.locator('//div[@role="combobox"]');
+    await reasonDropdownSpan.waitFor({ state: 'visible', timeout: 5000 });
+    await reasonDropdownSpan.click();
+    const contactLensSupply = this.getTestDataValue('contactLensSupply', 'Annual CL Supply');
+    await this.page.locator(`//span[contains(text(), "${contactLensSupply}")]`).click();
+    const fullDiscountAmount = this.getTestDataValue('full discount amount', '150');
+    const amountInput = this.page.locator('//label[normalize-space(.)="Amount"]/following::input[1]');
+    await amountInput.waitFor({ state: 'visible', timeout: 5000 });
+    await amountInput.click();
+    await amountInput.fill(String(fullDiscountAmount));
+    await this.page.locator('(//button[normalize-space(text())="Save"])[1]').click();
+    return Number(fullDiscountAmount);
   }
 
   async verifyPatientBalance(): Promise<boolean> {
@@ -457,7 +474,6 @@ export class InvoicePage {
     const ptBalText = await ptBalElement.innerText();
     const ptBal = parseFloat(ptBalText.replace(/[^\d.-]/g, ''));
 
-    // Compare with a small tolerance for floating point errors
     const isBalanceCorrect = Math.abs(ptBal - expectedBalance) < 0.01;
     console.log(`Verification: Usual/Cust Fee ($${usualCustFee}) - Discount ($${discount}) + Tax ($${tax}) = $${expectedBalance}`);
     console.log(`Actual Patient Balance: $${ptBal}`);
