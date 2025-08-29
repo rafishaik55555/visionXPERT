@@ -77,7 +77,6 @@ test.describe ('Payments > CreditCard > Verify balances after making a Partial p
         // Assert total balances in invoice table
         expect(await invoicePage.getTotalPaidAmount()).toBe(partialPaymentAmount);
         expect(await invoicePage.getTotalBalance()).toBe(partialPaymentAmount);
-      // await patientViewPage.click_first_invoice_tab_xIcon();
       });
     });
   });

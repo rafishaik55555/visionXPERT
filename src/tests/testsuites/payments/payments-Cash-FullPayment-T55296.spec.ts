@@ -72,7 +72,6 @@ test.describe ('Payments > Cash > Verify balances after making a FULL payment wi
         // Assert total balances in invoice table
         expect(await invoicePage.getTotalPaidAmount()).toBe(totalPayableAmount);
         expect(await invoicePage.getTotalBalance()).toBe(0.00);
-        // await patientViewPage.click_first_invoice_tab_xIcon();
       });
     });
   });

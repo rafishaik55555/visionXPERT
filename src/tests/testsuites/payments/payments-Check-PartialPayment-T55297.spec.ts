@@ -76,7 +76,6 @@ test.describe ('Payments > Check > Verify balances after making a Partial paymen
         // Assert total balances in invoice table
         expect(await invoicePage.getTotalPaidAmount()).toBe(partialPaymentAmount);
         expect(await invoicePage.getTotalBalance()).toBe(partialPaymentAmount);
-      // await patientViewPage.click_first_invoice_tab_xIcon();
       });
     });
   });
