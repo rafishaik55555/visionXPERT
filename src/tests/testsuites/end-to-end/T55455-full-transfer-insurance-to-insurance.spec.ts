@@ -98,6 +98,5 @@ test.describe('Transfers > Transfer FULL amount from Insurance to Insurance', { 
       expect(await invoicePage.getTotalInsuranceBalanceValue()).toBe('$100.00');
       expect(await invoicePage.getTotalPatientPaidValue()).toBe('($100.00)');
     });
-
   });
 });

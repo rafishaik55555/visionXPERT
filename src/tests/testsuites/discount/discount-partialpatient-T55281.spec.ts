@@ -4,10 +4,10 @@ import type { MiscellaneousProductList, ServiceProductList } from '@config/types
 import { frameOnlyOrderTestData } from 'src/tests/resources/test-data/rx-order/frameOnlyOrderTestData';
 
 test.describe(
-  'Discount > Verify balances after a FULL Patient Discount from an invoice containing 2 Professional Services, a Frames RxOrder and a Misc Item',
+  'Discount > Verify balances after a PARTIAL Patient Discount from an invoice containing 2 Professional Services, a Frames RxOrder and a Misc Item',
   { tag: '@discount' },
   () => {
-    test('[T55279]', async ({
+    test('[T55281]', async ({
 
       loginPage,
       leftPanelPage,
@@ -71,33 +71,26 @@ test.describe(
         await frameOnlyOrder.selectFrameDropdownOption('brand', frame.brand);
         await frameOnlyOrder.selectFrameDropdownOption('model', frame.model);
         await frameOnlyOrder.selectFrameDropdownOption('frameColor', frame.frameColor);
-        await frameOnlyOrder.clickRxOrderActionButton('Save');
+        await frameOnlyOrder.clickRxOrderActionButton('Post to Invoice');
+        await frameOnlyOrder.clickRxOrderActionButton('Post to New Invoice');
       });
 
-      await test.step('Verify balances after a FULL Patient Discount from an invoice containing 2 Professional Services, a Frames RxOrder and a Misc Item', async () => {
+      await test.step('Verify balances after a PARTIAL Patient Discount from an invoice containing 2 Professional Services, a Frames RxOrder and a Misc Item', async () => {
         await patientViewPage.click_invoice_button();
         await page.waitForTimeout(2000);
 
-        // First Professional Service
+        // Professional Service
         await invoicePage.clickAddProfessionalService();
         await invoicePage.setProductCodeAndProcedureByIndex(procedure, provider, '1');
 
-        // Add discount
-        await invoicePage.addDiscount();
-
-        // Second Professional Service
-        await invoicePage.clickAddProfessionalService();
-        await invoicePage.setProductCodeAndProcedureByIndex(procedure, provider, '1');
-
-        // Add discount
-        await invoicePage.addDiscount();
+        // Partial discount
+        await invoicePage.addPartialDiscount();
 
         // Add misc
         await invoicePage.clickAddMiscButton();
         await invoicePage.setMiscCode(miscProduct);
         await page.waitForTimeout(15000);
 
-        // Verify balance after a FULL Patient Discount
         await test.step('Verify patient balance calculation', async () => {
           const isBalanceCorrect = await invoicePage.verifyPatientBalance();
           expect(isBalanceCorrect).toBeTruthy();
