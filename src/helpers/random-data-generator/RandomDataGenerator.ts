@@ -58,6 +58,8 @@ export class RandomDataGenerator {
   
   generateRandomCheckNumber = (): string => faker.string.numeric(10);
 
+  generateRandomFourDigitNumber = (): string => faker.string.numeric(4);
+
   createRandomPatient(): Patient {
     const first = faker.person.firstName();
     const last = this.generateRandomLastNameWithUUID();
