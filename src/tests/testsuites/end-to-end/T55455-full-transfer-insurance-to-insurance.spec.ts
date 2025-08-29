@@ -2,7 +2,7 @@ import { test, expect } from '@test-setup/BaseTest';
 import { loadProduct } from '@config/utils/productLoader';
 import type { ServiceProductList } from '@config/types';
 
-test.describe('Transfers > Transfer PARTIAL amount from Insurance to Patient', { tag: '@smoke' }, () => {
+test.describe('Transfers > Transfer FULL amount from Insurance to Insurance', { tag: '@smoke' }, () => {
   test('[T55455]', async (
     {
       loginPage,
@@ -19,7 +19,6 @@ test.describe('Transfers > Transfer PARTIAL amount from Insurance to Patient', {
       page
     }) => {
     const patient = randomDataGenerator.createRandomPatient();
-    let invoiceNumber = '';
     let procedure = '';
     let provider = '';
 
@@ -41,7 +40,7 @@ test.describe('Transfers > Transfer PARTIAL amount from Insurance to Patient', {
       await patientUiHelper.createPatientFromObject(patient);
     });
 
-    await test.step('Add insurance to patient', async () => {
+    await test.step('Add 2 insurances to patient', async () => {
       await patientViewPage.click_patient_tab_xIcon(patient.firstName + ' ' + patient.lastName);
       await headerPage.click_searchPatient_link();
       await headerPage.set_searchPatient_textBox(patient.firstName);
@@ -52,6 +51,12 @@ test.describe('Transfers > Transfer PARTIAL amount from Insurance to Patient', {
       await patientModalPage.select_carrier_dropDown('ENV TESTPAYER');
       await patientModalPage.select_classification_dropDown('Primary');
       await patientModalPage.input_insuranceId_field('123456789');
+      await patientModalPage.select_insurancePartyContact_dropDown('Self');
+      await patientModalPage.click_save_button();
+      await patientModalPage.click_add_insurance_button();
+      await patientModalPage.select_carrier_dropDown('EYE CARE');
+      await patientModalPage.select_classification_dropDown('Secondary');
+      await patientModalPage.input_insuranceId_field('987654321');
       await patientModalPage.select_insurancePartyContact_dropDown('Self');
       await patientModalPage.click_save_button();
       await patientModalPage.click_close_button();
@@ -78,17 +83,21 @@ test.describe('Transfers > Transfer PARTIAL amount from Insurance to Patient', {
       await invoicePaymentModalPage.click_noConfirmation_recall_button();
     });
 
-    await test.step('Transfer partial responsibility from Insurance to Insurance', async () => {
+    await test.step('Transfer full responsibility from Insurance to Insurance', async () => {
       await invoicePage.clickAddTransferResponsibilityButton();
       await transferBalanceModalPage.clickInsuranceToInsuranceButton();
-      await transferBalanceModalPage.setAmount(50);
-      await transferBalanceModalPage.selectReason('Not Covered by Insurance');
+      await transferBalanceModalPage.setAmount(100);
+      await transferBalanceModalPage.selectReason('Transfer to Other Insurance');
+      await transferBalanceModalPage.selectInsurance('EYE CARE');
       await transferBalanceModalPage.clickSaveButton();
     });
 
-    // Pending verification
     await test.step('Verify the transfer in Invoice', async () => {
-
+      await invoicePage.expandAllInvoiceDetails();
+      expect(await invoicePage.getTotalInsuranceAdjustmentValue()).toBe('$0.00');
+      expect(await invoicePage.getTotalInsuranceBalanceValue()).toBe('$100.00');
+      expect(await invoicePage.getTotalPatientPaidValue()).toBe('($100.00)');
     });
+
   });
 });
