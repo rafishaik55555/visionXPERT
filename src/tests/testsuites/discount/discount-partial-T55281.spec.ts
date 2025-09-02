@@ -55,7 +55,7 @@ test.describe(
         await patientUiHelper.createPatient(patientFirstName, patientLastName, patientDob);
       });
 
-      await test.step('Create new Order', async () => {
+      await test.step('Create new Order - Frame Only', async () => {
         await patientViewPage.click_new_order_button();
         await frameOnlyOrder.selectPrescriptionType(prescriptionType);
 
