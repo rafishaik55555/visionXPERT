@@ -2,8 +2,8 @@
   "discounts": {
       "contactLensSupply": "Annual CL Supply",
       "giftCert": "Gift Certificate",
-      "full discount amount": 150,
-      "partial discount amount": 150,
+      "full discount amount": 250,
+      "partial discount amount": 125,
       "usual/cust fee": "$150.00"
   }
 }
