@@ -27,6 +27,8 @@ export class InvoicePage {
 
     // ===== Add Items Buttons =====
     this.addRxOrderButton = this.page.locator('//button[normalize-space(.)="Rx Order"]');
+    this.rxOrderCheckbox = this.page.locator('//div[@role="gridcell"]//input[@type="checkbox"]');
+    this.addSelectedButton = this.page.locator('//button[normalize-space()="Add Selected"]');
     this.addProfessionalServiceButton = this.page.locator('//button[normalize-space(.)="Professional Service"]');
     this.addMiscButton = this.page.locator('button:has-text("Misc.")');
     this.addWriteOffButton = this.page.locator('button:has-text("Write Off")');
@@ -106,6 +108,8 @@ export class InvoicePage {
 
   // ===== Add Items Buttons =====
   private addRxOrderButton: Locator;
+  private rxOrderCheckbox: Locator;
+  private addSelectedButton: Locator;
   private addProfessionalServiceButton: Locator;
   private addMiscButton: Locator;
   private addWriteOffButton: Locator;
@@ -230,6 +234,14 @@ export class InvoicePage {
 
   async clickAddRxOrder() {
     await this.addRxOrderButton.click();
+  }
+
+  async selectRxOrder() {
+    await this.rxOrderCheckbox.click();
+  }
+
+  async clickAddSelected() {
+    await this.addSelectedButton.click();
   }
 
   async clickAddProfessionalService() {
@@ -415,14 +427,14 @@ export class InvoicePage {
   async addPartialDiscount(): Promise<number> {
   // Click the discount button
     const discountValue = this.page.locator('//button[normalize-space()="($0.00)"]');
-    await discountValue.click();
     const reasonDropdownSpan = this.page.locator('//div[@role="combobox"]');
+    const contactLensSupply = this.getTestDataValue('contactLensSupply', 'Annual CL Supply');
+    const partialDiscountAmount = this.getTestDataValue('partial discount amount', '125');
+    const amountInput = this.page.locator('//label[normalize-space(.)="Amount"]/following::input[1]');
+    await discountValue.click();
     await reasonDropdownSpan.waitFor({ state: 'visible', timeout: 5000 });
     await reasonDropdownSpan.click();
-    const contactLensSupply = this.getTestDataValue('contactLensSupply', 'Annual CL Supply');
     await this.page.locator(`//span[contains(text(), "${contactLensSupply}")]`).click();
-    const partialDiscountAmount = this.getTestDataValue('partial discount amount', '3');
-    const amountInput = this.page.locator('//label[normalize-space(.)="Amount"]/following::input[1]');
     await amountInput.waitFor({ state: 'visible', timeout: 5000 });
     await amountInput.click();
     await amountInput.fill(String(partialDiscountAmount));

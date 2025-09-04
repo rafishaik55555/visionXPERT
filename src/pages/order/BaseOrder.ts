@@ -22,7 +22,7 @@ export class BaseOrder {
   // Footer Buttons
   protected toolbarButton = (label: string): Locator =>
     this.frame.locator(
-      `//a[.//span[normalize-space(.)='${label}'] and not(contains(@style, 'display: none'))]`
+      `(//a[.//span[normalize-space(text())='${label}'] and not(contains(@style, 'display: none'))])[1]`
     );
 
   // Calendar
@@ -171,7 +171,7 @@ export class BaseOrder {
     return new OrderNoteModal(this.frame);
   }
 
-  async clickRxOrderActionButton(label: 'Import Order' | 'Print Order' | 'Post to Invoice' | 'Save' | 'Post to New Invoice' | 'Post to Selected invoice') {
+  async clickRxOrderActionButton(label: 'Cancel Order' | 'Import Order' | 'Print Order' | 'Post to Invoice' | 'Save' | 'Post to New Invoice' | 'Post to Selected invoice') {
     const button = this.toolbarButton(label);
     await button.waitFor({ state: 'visible' });
     await button.click();

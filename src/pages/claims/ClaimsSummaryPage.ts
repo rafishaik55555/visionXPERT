@@ -3,6 +3,7 @@ import { type Locator, type Page } from '@playwright/test';
 export class ClaimsSummaryPage {
   private page: Page;
   private claimsTab: Locator;
+  private patientNameSearchBox: Locator;
   private selectDateRangeDropdown: Locator;
   private selectInsuranceDropdown: Locator;
   private medicarePlanRadioButton: Locator;
@@ -27,6 +28,7 @@ export class ClaimsSummaryPage {
     this.page = page;
 
     // Search Fields
+    this.patientNameSearchBox = page.locator('//input[@placeholder="Patient Name"]');
     this.claimsTab = page.locator('//div[@id="LuxIslandNavigatorContainer"]//span[text()="Claims"]');
     this.selectDateRangeDropdown = page.locator('[name="ClaimSummaryEraDateRange"]');
     this.selectInsuranceDropdown = page.locator('[name="ClaimsEraInsurance"]');
@@ -47,6 +49,12 @@ export class ClaimsSummaryPage {
     this.claimConfirmationNoButton = page.locator('//button[text()="No"]');
     this.claimConfirmationYesButton = page.locator('//button[text()="Yes"]');
     this.claimConfirmationCloseButton = page.locator('//button[text()="Close"]');
+  }
+
+  async searchPatient(patientFirstName: string, patientLastName: string): Promise<void> {
+    await this.patientNameSearchBox.fill(`${patientFirstName} ${patientLastName}`);
+    await this.patientNameSearchBox.press('Enter');
+    await this.page.locator(`//span[contains(text(),'${patientFirstName} ${patientLastName}')]`).click();
   }
 
   async clickClaimsTab(): Promise<void> {
