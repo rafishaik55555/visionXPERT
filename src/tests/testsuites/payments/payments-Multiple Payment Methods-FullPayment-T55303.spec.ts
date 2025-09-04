@@ -15,6 +15,7 @@ test.describe ('Payments >  Multiple Payment Methods > Verify balances after mak
       patientUiHelper,
       randomDataGenerator,
       headerPage,
+      prePaymentModalPage,
       page
     }) => {
       const patient = randomDataGenerator.createRandomPatient();
@@ -23,6 +24,7 @@ test.describe ('Payments >  Multiple Payment Methods > Verify balances after mak
       let procedure = '';
       let provider = '';
       let procedurePrice: number;
+      let prePaymentAmountDeposit: number;
 
       await test.step('Login to application', async () => {
         await loginPage.navigate();
@@ -34,6 +36,7 @@ test.describe ('Payments >  Multiple Payment Methods > Verify balances after mak
         procedure = product.ProductName;
         provider = product.Provider;
         procedurePrice = product.ProductPrice;
+        prePaymentAmountDeposit = procedurePrice; 
       });
 
       await test.step('Create new patient', async () => {
@@ -42,6 +45,19 @@ test.describe ('Payments >  Multiple Payment Methods > Verify balances after mak
         await headerPage.set_searchPatient_textBox('test');
         await patientSearchPage.click_newPatient_button();
         await patientUiHelper.createPatient(patient.firstName, patient.lastName, patient.dateOfBirth);
+      });
+
+       await test.step('Add and validate pre-payment deposit', async () => {
+        const previousPrePaymentBalance = await patientViewPage.get_amount_from_unapplied_payment();
+        await patientViewPage.click_prePayment_button();
+        await prePaymentModalPage.input_amount_textBox(prePaymentAmountDeposit);
+        await prePaymentModalPage.select_paymentMethod_dropDown('Cash');
+        await prePaymentModalPage.click_postPayment_button();
+        await prePaymentModalPage.click_close_button();
+        await page.reload();
+        const newPrePaymentBalance = await patientViewPage.get_amount_from_unapplied_payment();
+        // Assert unapplied payment wallet  after pre-payment deposit
+        expect(newPrePaymentBalance).toBe(previousPrePaymentBalance + prePaymentAmountDeposit);
       });
 
       await test.step('Create new invoice with professional service', async () => {
@@ -65,7 +81,7 @@ test.describe ('Payments >  Multiple Payment Methods > Verify balances after mak
         // await invoicePaymentModalPage.amount_ToPay_TextBox(partialPaymentAmount);
         await invoicePaymentModalPage.input_amount_textBox(partialPaymentAmount);
         await invoicePaymentModalPage.select_paymentMethod_dropDown('CreditCard');
-        await invoicePaymentModalPage.select_cardType_radioButton('Visa');
+        await invoicePaymentModalPage.select_cardType_radioButton('MasterCard');
         await invoicePaymentModalPage.input_lastFourDigits_textBox(lastFourDigits);
         await invoicePaymentModalPage.clickAnywhereOnModal();
         await invoicePaymentModalPage.add_payment();
