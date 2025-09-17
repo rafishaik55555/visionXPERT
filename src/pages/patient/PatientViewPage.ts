@@ -33,7 +33,7 @@ export class PatientViewPage {
     // ----- create new section
     this.neworderButton = page.locator('//button//span[text()="New Order"]');
     this.prePaymentButton = page.locator('//span[text()=\'Pre-Payment\']');
-    this.invoiceButton = page.locator('//span[text()=\'Invoice\']');
+    this.invoiceButton = page.locator('//div[text()=\'Invoice\']');
     this.appointmentButton = page.locator('//button//span[text()="Appt."]');
     /* Tab section */
     this.firstPatientNameTab = page.locator('//div[@id="LuxIslandNavigatorContainer"]//span').first();
