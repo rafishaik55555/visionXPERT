@@ -29,7 +29,7 @@ export class DiagnosisCodesModifiersModalPage {
     this.page = page;
     this.diagnosisCodesModifiersTitle = page.locator('//heading3[text()="Diagnosis Codes/Modifiers"]');
     this.closeButton = page.locator('//button[@icon="CloseIcon"]');
-    this.diagnosisCodeAButton = page.locator('//h2[text()="Diagnosis Codes"]//following-sibling::div//button[text()="A"]');
+    this.diagnosisCodeAButton = page.locator('//span[text()="Diagnosis Codes"]//following-sibling::div//button[text()="A"]');
     this.diagnosisCodeADropDown = page.locator('//span[text()="Diagnosis Codes"]//following-sibling::div//button[text()="A"]//following-sibling::div//input');
     this.diagnosisCodeBButton = page.locator('//h2[text()="Diagnosis Codes"]//following-sibling::div//button[text()="B"]');
     this.diagnosisCodeBDropDown = page.locator('//h2[text()="Diagnosis Codes"]//following-sibling::div//button[text()="B"]//following-sibling::div//input');

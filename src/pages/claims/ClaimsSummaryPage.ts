@@ -23,6 +23,10 @@ export class ClaimsSummaryPage {
   private claimConfirmationNoButton: Locator;
   private claimConfirmationYesButton: Locator;
   private claimConfirmationCloseButton: Locator;
+  private saveButton: Locator;
+  private notExpandedclaimHistoryLabel: Locator;
+  private diagnosisPointerADropdownField: Locator;
+  private electronicallyDropToPaperOptionButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -45,10 +49,14 @@ export class ClaimsSummaryPage {
     this.submitButton = page.locator('//button[contains(text(), "Submit")]');
     this.manuallyOptionButton = page.locator('//span[text()="Submit Manually"]');
     this.electronicallyOptionButton = page.locator('//span[text()="Submit Electronically"]');
+    this.electronicallyDropToPaperOptionButton = page.locator('//span[text()="Submit Electronically - Drop to Paper"]');
     this.claimConfirmationModal = page.locator('//h3[text()="Claim Confirmation"]');
     this.claimConfirmationNoButton = page.locator('//button[text()="No"]');
     this.claimConfirmationYesButton = page.locator('//button[text()="Yes"]');
     this.claimConfirmationCloseButton = page.locator('//button[text()="Close"]');
+    this.saveButton = page.locator('//button[text()="Save" and not(@disabled)]');
+    this.notExpandedclaimHistoryLabel = page.locator('//div[@role="button" and @aria-expanded="false"]//h3[text()="Claim History"]');
+    this.diagnosisPointerADropdownField = page.locator('//input[@placeholder="Select" and @id="A"]');
   }
 
   async searchPatient(patientFirstName: string, patientLastName: string): Promise<void> {
@@ -94,7 +102,13 @@ export class ClaimsSummaryPage {
   }
 
   async setDate(dateText: string): Promise<void> {
-    await this.dateInput.fill(dateText);
+    await this.dateInput.waitFor({ state: 'visible' });
+    
+    await this.dateInput.click({ clickCount: 3 });
+    await this.dateInput.press('Backspace');
+    await this.dateInput.pressSequentially(dateText);
+    
+    await this.dateInput.press('Tab');
   }
 
   async setSigned2(signed2Text: string): Promise<void> {
@@ -134,5 +148,29 @@ export class ClaimsSummaryPage {
     }
     await this.clickClaimConfirmationYesButton();
     await this.clickClaimConfirmationCloseButton();
+  }
+
+  async selectDiagnosisPointerA(): Promise<void>
+  {
+    await this.diagnosisPointerADropdownField.click();
+  }
+
+  async select_diagnosis_pointer(diagnosisCodeAOption: string): Promise<void> {
+    const diagnosisPointerADropDownOption = this.page.locator(`//ul/li//span[text()="${diagnosisCodeAOption}"]`);
+    await diagnosisPointerADropDownOption.click();
+  }
+
+  async clickSaveButton(): Promise<void> {
+    await this.saveButton.click();
+  }
+
+  async clickClaimHistoryLabel(): Promise<void> {
+    if (await this.notExpandedclaimHistoryLabel.isVisible()) {
+      await this.notExpandedclaimHistoryLabel.click();
+    }
+  }
+
+  async clickElectronicallyDropToPaperOptionButton(): Promise<void> {
+    await this.electronicallyDropToPaperOptionButton.click();
   }
 }

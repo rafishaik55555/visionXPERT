@@ -40,7 +40,7 @@ export class ClaimsTrackingPage {
     // Search Form Inputs (Tracking Tab)
     this.statusDropdown = page.locator('[name="SelectedClaimStatus"]');
     this.patientNameInput = page.locator('[name="PatientName"]');
-    this.filters = page.locator('//button[text()="Filters"]');
+    this.filters = page.locator('//span[contains(text(), "Filters")]');
     this.invoiceInput = page.locator('[name="invoiceNumber"]');
     this.claimTypeDropdown = page.locator('[name="SelectedClaimType"]');
     this.dateOfServiceStartInput = page.locator('[name="FromDate"]');
@@ -84,8 +84,9 @@ export class ClaimsTrackingPage {
   }
 
   async clickFirstClaimLink(): Promise<void> {
-    const firstClaimLink = this.page.locator('//a[contains(@class, "css-1x8f0k2")][1]');
-    await firstClaimLink.click();
+    // const firstClaimLink = this.page.locator('//a[contains(@class, "css-1x8f0k2")][1]');
+    const element = this.firstClaimLink;
+    await element.click();
   }
 
   async clickFirstClaimLinkAndWait(): Promise<void> {
