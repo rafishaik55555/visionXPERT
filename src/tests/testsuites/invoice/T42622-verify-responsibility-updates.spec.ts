@@ -2,7 +2,6 @@ import { test, expect } from '@test-setup/BaseTest';
 import { loadProduct } from '@config/utils/productLoader';
 import type { ServiceProductList } from '@config/types';
 
-
 test.describe('write off > Verify the Insurance and Patient Responsibility after a FULL RETURN', { tag: '@invoice' }, () => {
   test('[T42622]', async (
     {
@@ -19,7 +18,6 @@ test.describe('write off > Verify the Insurance and Patient Responsibility after
       transferBalanceModalPage,
       page
     }) => {
-
     const patient = randomDataGenerator.createRandomPatient();
     let procedure = '';
     let provider = '';
@@ -30,9 +28,8 @@ test.describe('write off > Verify the Insurance and Patient Responsibility after
 
       const serviceProducts: ServiceProductList = loadProduct('professional-services');
       const product = serviceProducts.Service1;
-        procedure = product.ProductName;
-        provider = product.Provider;
-
+      procedure = product.ProductName;
+      provider = product.Provider;
     });
 
     await test.step('Create new patient', async () => {
@@ -94,6 +91,5 @@ test.describe('write off > Verify the Insurance and Patient Responsibility after
       expect(await invoicePage.getTotalPatientAdjustmentValue()).toBe('$100.00');
       expect(await invoicePage.getTotalPatientBalanceValue()).toBe('$100.00');
     });
-
   });
 });
