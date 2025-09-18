@@ -90,12 +90,12 @@ test.describe('Claims > Verify a claim is submitted successfully when the claim 
     });
 
     await test.step('Post Invoice', async () => {
-        await invoicePage.clickPost();
+      await invoicePage.clickPost();
     });
 
     await test.step('Get Invoice Number, Search and Open the Claim using Invoice Number', async () => {
       const invoiceNumber = await invoicePage.getInvoiceNumber();
-      const inNumber = 'IN'+invoiceNumber;
+      const inNumber = 'IN' + invoiceNumber;
       await leftPanelPage.click_claims_button();
       await page.waitForTimeout(2000);
       await claimsTrackingPage.clickFiltersButton();

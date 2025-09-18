@@ -1,4 +1,4 @@
-import { type Locator, type Page } from '@playwright/test';
+import { type Locator, type Page, expect } from '@playwright/test';
 
 export class RemittanceSummaryPage {
   private page: Page;
@@ -126,5 +126,35 @@ export class RemittanceSummaryPage {
 
   async clickConfirmationERAEOBYesButton(): Promise<void> {
     await this.postERAEOBConfirmationYesButton.click();
+  }
+
+  async closeClaimIcon(): Promise<void> {
+    const remittanceIcon = this.page.locator('//div[contains(@class, "70qvj9")]//*[name()="svg"]');
+    await remittanceIcon.click();
+    await this.page.waitForTimeout(1000);
+  }
+
+  async verifyRemittanceBalance(): Promise<void> {
+    const inputAmount = parseFloat('200.00');
+    // Get the value of the "Applied" field
+    const appliedField = this.page.locator(`//span[contains(text(),'$ ${inputAmount.toFixed(2)}')]`);
+    const appliedText = await appliedField.textContent();
+    const appliedValue = parseFloat(appliedText?.replace(/[^0-9.-]+/g, '') || '0');
+
+    // Calculate the expected remaining value
+    const expectedRemaining = appliedValue - inputAmount;
+
+    // Get the value of the "Remaining" field
+    const remainingField = this.page.locator('//span[contains(@class, \'bfxh4u\')]//span[starts-with(normalize-space(), \'$\')]');
+    const remainingText = await remainingField.textContent();
+    const remainingValue = parseFloat(remainingText?.replace(/[^0-9.-]+/g, '') || '0');
+
+    // Verify the "Applied" field shows the correct value
+    await expect(appliedField).toBeVisible();
+    expect(appliedValue).toBeCloseTo(inputAmount, 2);
+
+    // Verify the "Remaining" field shows the calculated value
+    await expect(remainingField).toBeVisible();
+    expect(remainingValue).toBeCloseTo(expectedRemaining, 2);
   }
 }

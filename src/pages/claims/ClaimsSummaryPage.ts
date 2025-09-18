@@ -103,11 +103,11 @@ export class ClaimsSummaryPage {
 
   async setDate(dateText: string): Promise<void> {
     await this.dateInput.waitFor({ state: 'visible' });
-    
+
     await this.dateInput.click({ clickCount: 3 });
     await this.dateInput.press('Backspace');
     await this.dateInput.pressSequentially(dateText);
-    
+
     await this.dateInput.press('Tab');
   }
 
@@ -150,8 +150,7 @@ export class ClaimsSummaryPage {
     await this.clickClaimConfirmationCloseButton();
   }
 
-  async selectDiagnosisPointerA(): Promise<void>
-  {
+  async selectDiagnosisPointerA(): Promise<void> {
     await this.diagnosisPointerADropdownField.click();
   }
 
