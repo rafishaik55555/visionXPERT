@@ -21,6 +21,9 @@ test.describe('Claims > Verify user can create and submit a secondary claim', { 
     page
   }) => {
     const patient = randomDataGenerator.createRandomPatient();
+    const patientFirstName = patient.firstName;
+    const patientLastName = patient.lastName;
+    const patientDob = patient.dateOfBirth;
     const primaryInsuranceId = randomDataGenerator.generateRandomNumber();
     const secondaryInsuranceId = randomDataGenerator.generateRandomNumber();
     let procedure = '';
@@ -46,31 +49,20 @@ test.describe('Claims > Verify user can create and submit a secondary claim', { 
       await page.waitForTimeout(2000);
     });
 
-    await test.step('Create new patient with address', async () => {
+    await test.step('Create new patient', async () => {
       await leftPanelPage.click_patient_button();
       await headerPage.click_searchPatient_link();
       await headerPage.set_searchPatient_textBox('test');
       await patientSearchPage.click_newPatient_button();
-      
-      // Create patient with address as specified in the steps
-      const patientWithAddress = {
-        ...patient,
-        address: {
-          street: '123 Test Street',
-          city: 'Test City',
-          state: 'CA',
-          zipCode: '90210'
-        }
-      };
-      await patientUiHelper.createPatientFromObject(patientWithAddress);
+      await patientUiHelper.createPatient(patientFirstName, patientLastName, patientDob);
     });
 
     await test.step('Add Primary Insurance EnvTestPayer to patient', async () => {
-      await patientViewPage.click_patient_tab_xIcon(patient.firstName + ' ' + patient.lastName);
+      await patientViewPage.click_patient_tab_xIcon(patientFirstName + ' ' + patientLastName);
       await headerPage.click_searchPatient_link();
-      await headerPage.set_searchPatient_textBox(patient.firstName);
-      await patientSearchPage.click_patientName_link_contains(patient.lastName + ', ' + patient.firstName);
-      await patientViewPage.click_patientName_link(patient.firstName + ' ' + patient.lastName);
+      await headerPage.set_searchPatient_textBox(patientFirstName);
+      await patientSearchPage.click_patientName_link_contains(patientLastName + ', ' + patientFirstName);
+      await patientViewPage.click_patientName_link(patientFirstName + ' ' + patientLastName);
       await patientModalPage.click_insurance_button();
       await patientModalPage.click_add_insurance_button();
       await patientModalPage.select_carrier_dropDown('ENV TESTPAYER');
@@ -227,7 +219,7 @@ test.describe('Claims > Verify user can create and submit a secondary claim', { 
       await claimsTrackingPage.clickFiltersButton();
       const patientFilter = page.locator('//input[contains(@placeholder, "Patient Name") or contains(@name, "patientName")]').first();
       if (await patientFilter.isVisible()) {
-        await patientFilter.fill(patient.firstName + ' ' + patient.lastName);
+        await patientFilter.fill(patientFirstName + ' ' + patientLastName);
       }
       await claimsTrackingPage.clickApplyButton();
       await page.waitForTimeout(2000);
