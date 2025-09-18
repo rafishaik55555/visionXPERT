@@ -140,7 +140,7 @@ test.describe('Claims > Verify user can create and submit a secondary claim', { 
     await test.step('Wait for RA generation and click on RA link from claims page', async () => {
       // Wait for RA to be generated - may need to wait longer in real scenario
       await page.waitForTimeout(10000);
-      
+
       // Navigate back to claims page to find RA link
       await leftPanelPage.click_claims_button();
       await page.waitForTimeout(2000);
@@ -149,7 +149,7 @@ test.describe('Claims > Verify user can create and submit a secondary claim', { 
       await claimsTrackingPage.setInvoiceNumber(inNumber);
       await claimsTrackingPage.clickApplyButton();
       await page.waitForTimeout(2000);
-      
+
       // Click on RA link - this may need adjustment based on actual UI
       const raLink = page.locator('//a[contains(text(), "RA") or contains(@href, "remittance")]').first();
       await expect(raLink).toBeVisible({ timeout: 10000 });
@@ -163,15 +163,15 @@ test.describe('Claims > Verify user can create and submit a secondary claim', { 
         await expandDropdown.click();
         await page.waitForTimeout(2000);
       }
-      
+
       // Find insurance payment field and get current value
       const insurancePaymentField = page.locator('//input[contains(@name, "insurancePayment") or contains(@placeholder, "Insurance Payment")]').first();
       await expect(insurancePaymentField).toBeVisible({ timeout: 5000 });
-      
+
       const currentPayment = await insurancePaymentField.inputValue();
       const currentAmount = parseFloat(currentPayment || '200');
       const reducedAmount = currentAmount - 50; // Reduce by $50
-      
+
       // Change insurance payment to less than the original amount
       await insurancePaymentField.fill(reducedAmount.toString());
     });
@@ -181,13 +181,13 @@ test.describe('Claims > Verify user can create and submit a secondary claim', { 
       const transferField = page.locator('//input[contains(@name, "transferToInsurance") or contains(@placeholder, "Transfer")]').first();
       await expect(transferField).toBeVisible({ timeout: 5000 });
       await transferField.fill('50.00');
-      
+
       // Select the secondary insurance (ENV TESTPAYER88)
       const secondaryInsuranceDropdown = page.locator('//select[contains(@name, "secondaryInsurance") or contains(@name, "transferInsurance")]').first();
       if (await secondaryInsuranceDropdown.isVisible()) {
         await secondaryInsuranceDropdown.selectOption({ label: 'ENV TESTPAYER88' });
       }
-      
+
       // Ensure all other fields are zero for balance
       const otherFields = page.locator('//input[contains(@name, "patientPayment") or contains(@name, "adjustment")]');
       const fieldCount = await otherFields.count();
@@ -204,7 +204,7 @@ test.describe('Claims > Verify user can create and submit a secondary claim', { 
       await expect(createSecondaryClaimButton).toBeVisible({ timeout: 10000 });
       await createSecondaryClaimButton.click();
       await page.waitForTimeout(3000);
-      
+
       // Verify secondary claim creation success
       const successMessage = page.locator('text=Secondary claim created successfully');
       await expect(successMessage).toBeVisible({ timeout: 10000 });
@@ -214,7 +214,7 @@ test.describe('Claims > Verify user can create and submit a secondary claim', { 
       // Navigate back to claims page to find the secondary claim
       await leftPanelPage.click_claims_button();
       await page.waitForTimeout(2000);
-      
+
       // Filter by patient name to find secondary claim
       await claimsTrackingPage.clickFiltersButton();
       const patientFilter = page.locator('//input[contains(@placeholder, "Patient Name") or contains(@name, "patientName")]').first();
@@ -223,7 +223,7 @@ test.describe('Claims > Verify user can create and submit a secondary claim', { 
       }
       await claimsTrackingPage.clickApplyButton();
       await page.waitForTimeout(2000);
-      
+
       // Look for secondary claim (should contain "Secondary" or "ENV TESTPAYER88")
       const secondaryClaimRow = page.locator('//tr[contains(., "Secondary") or contains(., "ENV TESTPAYER88")]').first();
       const secondaryClaimLink = secondaryClaimRow.locator('//a').first();
@@ -255,11 +255,11 @@ test.describe('Claims > Verify user can create and submit a secondary claim', { 
       const locator = page.locator('//span[text()="ElectronicallySubmitted"]');
       const count = await locator.count();
       expect(count).toBeGreaterThan(0);
-      
+
       // Additional verification for secondary claim
       const secondaryClaimIndicator = page.locator('text=Secondary');
       await expect(secondaryClaimIndicator).toBeVisible();
-      
+
       // Verify insurance is ENV TESTPAYER88 (secondary)
       const secondaryInsurance = page.locator('text=ENV TESTPAYER88');
       await expect(secondaryInsurance).toBeVisible();
