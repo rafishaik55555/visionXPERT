@@ -1,25 +1,52 @@
 name: ESLint
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
+  workflow_dispatch: {}
   push:
-    branches: [main]
+    branches: [master, main, ci-cd-set-up]
+    paths:
+      - '**/*.ts'
+      - '**/*.tsx'
+      - '.eslintrc*'
+      - 'eslint*.*'
+      - 'package*.json'
+      - 'src/**'
   pull_request:
-    branches: [main]
+    branches: [master, main, ci-cd-set-up]
+    paths:
+      - '**/*.ts'
+      - '**/*.tsx'
+      - '.eslintrc*'
+      - 'eslint*.*'
+      - 'package*.json'
+      - 'src/**'
 
 jobs:
   lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Checkout the repository
-        uses: actions/checkout@v2
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Set up Node.js
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v4
         with:
-          node-version: '16'
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Enable ESLint problem matcher
+        uses: xt0rted/eslint-problem-matcher@v3
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Run ESLint
-        run: npx eslint '**/*.{ts,tsx}' # Specify the patterns to match your TypeScript files
+        run: npx eslint --max-warnings=0 "**/*.{ts,tsx}"

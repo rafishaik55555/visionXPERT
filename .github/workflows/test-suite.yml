@@ -1,4 +1,8 @@
 name: Test Suite
+run-name: Test Suite - ${{ github.event.inputs.suite }} - ${{ github.event.inputs.environment }}
+
+permissions:
+  contents: read
 
 on:
   workflow_dispatch:
@@ -14,74 +18,67 @@ on:
           - PP1
           - PP2
           - UAT
+      suite:
+        description: 'Which test suite to run'
+        required: true
+        default: smoke
+        type: choice
+        options:
+          - smoke
+          - e2e
+          - claims
+          - discount
+          - invoice
+          - all
 
 jobs:
-  smoke_tests:
-    name: Run Smoke Tests
-    if: ${{ github.event_name == 'workflow_dispatch' }}
+  run:
+    name: ${{ matrix.suite }} - shard ${{ matrix.shard }}/4
     runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.55.0-jammy
+    environment:
+      name: ${{ github.event.inputs.environment }}
+    timeout-minutes: 60
+    concurrency:
+      group: suite-${{ matrix.suite }}-${{ github.ref }}
+      cancel-in-progress: true
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON(github.event.inputs.suite == 'all' && '["smoke","e2e","claims","discount","invoice"]' || format('["{0}"]', github.event.inputs.suite)) }}
+        shard: [1, 2, 3, 4]
+    env:
+      APP_ENV: ${{ github.event.inputs.environment }}
+      CI: true
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v2
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '16'
-      - name: Install dependencies
-        run: npm install
-      - name: Run Smoke Tests
-        run: npm run test:smoke
-
-  e2e_tests:
-    name: Run E2E Tests
-    if: ${{ github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v2
+          node-version: '20'
+          cache: 'npm'
+      - name: Cache Playwright browsers
+        id: cache-browsers
+        uses: actions/cache@v4
         with:
-          node-version: '16'
+          path: |
+            ~/.cache/ms-playwright
+            /ms-playwright
+          key: browsers-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            browsers-${{ runner.os }}-
       - name: Install dependencies
-        run: npm install
-      - name: Run E2E Tests
-        run: npm run test:e2e
-
-  claims_tests:
-    name: Run Claims Tests
-    if: ${{ github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v2
+        run: npm ci
+      - name: Run ${{ matrix.suite }} tests
+        run: npm run test:${{ matrix.suite }} -- --shard=${{ matrix.shard }}/4
+      - name: Upload artifacts (${{ matrix.suite }})
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          node-version: '16'
-      - name: Install dependencies
-        run: npm install
-      - name: Run Claims Tests
-        run: npm run test:claims
-
-  discount_tests:
-    name: Run Discount Tests
-    if: ${{ github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v2
-        with:
-          node-version: '16'
-      - name: Install dependencies
-        run: npm install
-      - name: Run Discount Tests
-        run: npm run test:discount
-
-  invoice_tests:
-    name: Run Invoice Tests
-    if: ${{ github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v2
-        with:
-          node-version: '16'
-      - name: Install dependencies
-        run: npm install
-      - name: Run Invoice Tests
-        run: npm run test:invoice
+          name: ${{ matrix.suite }}-artifacts
+          path: |
+            playwright-report/**
+            test-results/**
+            blob-report/**
+            allure-results/**
+          if-no-files-found: ignore
+          retention-days: 7

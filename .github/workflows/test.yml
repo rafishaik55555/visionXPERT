@@ -1,25 +1,64 @@
 name: Run Tests
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
+  workflow_dispatch: {}
   push:
-    branches: [main]
+    branches: [master, main, ci-cd-set-up]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - '**/*.ts'
+      - '**/*.tsx'
+      - 'package*.json'
+      - 'playwright*.config.*'
   pull_request:
-    branches: [main]
+    branches: [master, main, ci-cd-set-up]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - '**/*.ts'
+      - '**/*.tsx'
+      - 'package*.json'
+      - 'playwright*.config.*'
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Set up Node.js
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v4
         with:
-          node-version: '16'
+          node-version: '20'
+          cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
-      - name: Run Tests
-        run: npm test # Replace with the actual command to run your tests
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+
+      - name: Run E2E Tests
+        run: npm run test:e2e
+
+      - name: Upload test artifacts (if present)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-artifacts
+          path: |
+            playwright-report/**
+            test-results/**
+            blob-report/**
+            allure-results/**
+          if-no-files-found: ignore
