@@ -34,7 +34,6 @@ export default defineConfig({
       use: {
         browserName: 'chromium',
         ...devices['Desktop Chrome'],
-        channel: 'chrome',
         testIdAttribute: 'data-test',
         viewport: { width: 1920, height: 1080 },
         launchOptions: {
@@ -48,7 +47,6 @@ export default defineConfig({
       use: {
         browserName: 'chromium',
         ...devices['Desktop Edge'],
-        channel: 'msedge',
         testIdAttribute: 'data-test',
         viewport: { width: 1280, height: 800 },
         launchOptions: {
@@ -62,7 +60,6 @@ export default defineConfig({
       use: {
         browserName: 'firefox',
         ...devices['Desktop Firefox'],
-        channel: 'firefox',
         testIdAttribute: 'data-test',
         viewport: { width: 1280, height: 800 },
         launchOptions: {
@@ -76,7 +73,6 @@ export default defineConfig({
       use: {
         browserName: 'webkit',
         ...devices['Desktop Safari'],
-        channel: 'webkit',
         testIdAttribute: 'data-test',
         viewport: { width: 1280, height: 800 },
         deviceScaleFactor: 1,
