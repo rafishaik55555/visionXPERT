@@ -20,13 +20,6 @@ on:
       - 'playwright*.config.*'
   pull_request:
     branches: [master, main, ci-cd-set-up]
-    paths:
-      - 'src/**'
-      - 'tests/**'
-      - '**/*.ts'
-      - '**/*.tsx'
-      - 'package*.json'
-      - 'playwright*.config.*'
 
 jobs:
   test:

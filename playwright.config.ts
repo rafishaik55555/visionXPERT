@@ -95,7 +95,7 @@ export default defineConfig({
         // storageState: STORAGE_STATE_LOGIN,
         viewport: { width: 1920, height: 1080 },
         launchOptions: {
-          args: ['--use-gl=egl', '--disable-web-security', '--start-maximized', '--no-sandbox'],
+          args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
           headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
@@ -110,7 +110,7 @@ export default defineConfig({
         userAgent: Constants.AUTOMATION_USER_AGENT,
         viewport: { width: 1280, height: 800 },
         launchOptions: {
-          args: ['--use-gl=egl', '--disable-web-security', '--start-maximized', '--no-sandbox'],
+          args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
           headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
@@ -125,7 +125,7 @@ export default defineConfig({
         userAgent: Constants.AUTOMATION_USER_AGENT,
         viewport: { width: 1280, height: 800 },
         launchOptions: {
-          args: ['--use-gl=egl', '--disable-web-security', '--start-maximized', '--no-sandbox'],
+          args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
           headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
@@ -141,7 +141,7 @@ export default defineConfig({
         viewport: { width: 1280, height: 800 },
         deviceScaleFactor: 1, // Zoom out by reducing the scale factor
         launchOptions: {
-          args: ['--use-gl=egl', '--disable-web-security', '--start-maximized', '--no-sandbox'],
+          args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
           headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
