@@ -10,7 +10,7 @@ export class PatientFormComponent extends BaseComponent {
 
   constructor(page: Page) {
     super(page, '[data-testid="patient-form"], .patient-form, form:has-text("Patient Information")');
-    
+
     // Enhanced locator strategies
     this.firstNameField = this.getChild(`
       :is(

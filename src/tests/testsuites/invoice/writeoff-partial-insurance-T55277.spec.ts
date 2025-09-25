@@ -109,21 +109,21 @@ test.describe('Write Off > Verify balances after a PARTIAL Insurance Writeoff fr
       await test.step('Create invoice with 2 Professional Services, Frames RxOrder and Misc Item', async () => {
         await patientViewPage.click_invoice_button();
         await page.waitForTimeout(2000);
-        
+
         // Add first professional service
         await invoicePage.clickAddProfessionalService();
         await invoicePage.setProductCodeAndProcedureByIndex(procedure1, provider1, '1');
         await invoicePage.setInsuranceDx('ENV TESTPAYER88 (Primary)');
-        
+
         // Add second professional service
         await invoicePage.clickAddProfessionalService();
         await invoicePage.setProductCodeAndProcedureByIndex(procedure2, provider2, '2');
         await invoicePage.setInsuranceDx('ENV TESTPAYER88 (Primary)');
-        
+
         // Add miscellaneous item
         await invoicePage.clickAddMiscButton();
         await invoicePage.setMiscCode(miscProduct);
-        
+
         await invoicePage.clickPost();
         await page.waitForTimeout(15000);
         await page.reload();
@@ -131,7 +131,7 @@ test.describe('Write Off > Verify balances after a PARTIAL Insurance Writeoff fr
 
       await test.step('Capture initial balances before write-off', async () => {
         const initialTotalBalance = await invoicePage.getTotalBalance();
-        
+
         // Store initial balances for comparison
         console.log(`Initial Total Balance: ${initialTotalBalance}`);
       });
@@ -139,14 +139,14 @@ test.describe('Write Off > Verify balances after a PARTIAL Insurance Writeoff fr
       await test.step('Perform partial insurance write-off on first professional service', async () => {
         // Add write-off for the first professional service
         await invoicePage.clickAddWriteOff();
-        
+
         // Enter partial write-off amount for insurance
         const partialWriteOffAmount = '50.00';
         await invoicePage.fillInsuranceWriteOff(procedure1, partialWriteOffAmount);
-        
+
         // Select write-off reason
         await invoicePage.selectWriteOffReason();
-        
+
         // Save write-off
         await invoicePage.saveWriteOff();
         await page.waitForTimeout(3000);
@@ -157,13 +157,13 @@ test.describe('Write Off > Verify balances after a PARTIAL Insurance Writeoff fr
         // Get updated balances
         const updatedTotalBalance = await invoicePage.getTotalBalance();
         const insuranceAdjustment = await invoicePage.getInsuranceAdjustment();
-        
+
         console.log(`Updated Total Balance: ${updatedTotalBalance}`);
         console.log(`Insurance Adjustment: ${insuranceAdjustment}`);
-        
+
         // Verify insurance balance calculation
         await invoicePage.verifyInsuranceBalanceCalculation();
-        
+
         // Verify that write-off amount is properly reflected
         expect(insuranceAdjustment).toContain('50.00');
       });
@@ -172,10 +172,10 @@ test.describe('Write Off > Verify balances after a PARTIAL Insurance Writeoff fr
         // Verify invoice status
         const invoiceStatus = await invoicePage.getInvoiceStatus();
         expect(invoiceStatus).toBe('Posted');
-        
+
         // Verify patient balance calculation
         await invoicePage.verifyPatientBalance();
-        
+
         // Verify insurance balance calculation
         await invoicePage.verifyInsuranceBalanceCalculation();
       });
@@ -183,15 +183,15 @@ test.describe('Write Off > Verify balances after a PARTIAL Insurance Writeoff fr
       await test.step('Verify write-off appears in invoice totals', async () => {
         // Expand invoice details to see all totals
         await invoicePage.expandAllInvoiceDetails();
-        
+
         // Get and verify insurance adjustment total
         const insuranceAdjustmentTotal = await invoicePage.getTotalInsuranceAdjustmentValue();
         expect(insuranceAdjustmentTotal).toContain('50.00');
-        
+
         // Verify total balances are calculated correctly
         const totalInsuranceBalance = await invoicePage.getTotalInsuranceBalanceValue();
         const totalPatientBalance = await invoicePage.getTotalPatientBalanceValue();
-        
+
         console.log(`Total Insurance Balance: ${totalInsuranceBalance}`);
         console.log(`Total Patient Balance: ${totalPatientBalance}`);
       });

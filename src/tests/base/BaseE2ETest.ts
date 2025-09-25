@@ -1,7 +1,7 @@
-import { test as baseTest, expect } from '@playwright/test';
 import { SmartRetryHandler } from '../../utilities/SmartRetryHandler';
 import { TestMetricsCollector } from '../../reporting/TestMetricsCollector';
 import { ConfigManager } from '../../config/ConfigManager';
+import { test as baseTest, expect } from '@playwright/test';
 
 export interface TestContext {
   testId: string;
@@ -17,7 +17,7 @@ export const e2eTest = baseTest.extend({
   smartPage: async ({ page, browserName }, use, testInfo) => {
     const config = ConfigManager.getInstance();
     const metricsCollector = new TestMetricsCollector();
-    
+
     const context: TestContext = {
       testId: testInfo.testId,
       environment: config.getEnvironment(),
@@ -60,14 +60,14 @@ export const e2eTest = baseTest.extend({
 export { expect };
 
 // Enhanced test step with automatic screenshot and logging
-export const Given = (description: string, fn: () => Promise<void>) => 
+export const Given = (description: string, fn: () => Promise<void>) =>
   baseTest.step(`Given ${description}`, fn);
 
-export const When = (description: string, fn: () => Promise<void>) => 
+export const When = (description: string, fn: () => Promise<void>) =>
   baseTest.step(`When ${description}`, fn);
 
-export const Then = (description: string, fn: () => Promise<void>) => 
+export const Then = (description: string, fn: () => Promise<void>) =>
   baseTest.step(`Then ${description}`, fn);
 
-export const And = (description: string, fn: () => Promise<void>) => 
+export const And = (description: string, fn: () => Promise<void>) =>
   baseTest.step(`And ${description}`, fn);
