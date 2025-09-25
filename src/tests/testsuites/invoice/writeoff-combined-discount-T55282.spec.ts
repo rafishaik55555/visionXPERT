@@ -109,21 +109,21 @@ test.describe('Discount/WriteOff > Verify balances after a PARTIAL Patient Disco
       await test.step('Create invoice with 2 Professional Services, Frames RxOrder and Misc Item', async () => {
         await patientViewPage.click_invoice_button();
         await page.waitForTimeout(2000);
-        
+
         // Add first professional service
         await invoicePage.clickAddProfessionalService();
         await invoicePage.setProductCodeAndProcedureByIndex(procedure1, provider1, '1');
         await invoicePage.setInsuranceDx('ENV TESTPAYER88 (Primary)');
-        
+
         // Add second professional service
         await invoicePage.clickAddProfessionalService();
         await invoicePage.setProductCodeAndProcedureByIndex(procedure2, provider2, '2');
         await invoicePage.setInsuranceDx('ENV TESTPAYER88 (Primary)');
-        
+
         // Add miscellaneous item
         await invoicePage.clickAddMiscButton();
         await invoicePage.setMiscCode(miscProduct);
-        
+
         await invoicePage.clickPost();
         await page.waitForTimeout(15000);
         await page.reload();
@@ -132,7 +132,7 @@ test.describe('Discount/WriteOff > Verify balances after a PARTIAL Patient Disco
       await test.step('Capture initial balances before discount and write-off', async () => {
         const initialTotalBalance = await invoicePage.getTotalBalance();
         const initialPatientResponsibility = await invoicePage.getPatientResponsibilityAmount();
-        
+
         console.log(`Initial Total Balance: ${initialTotalBalance}`);
         console.log(`Initial Patient Responsibility: ${initialPatientResponsibility}`);
       });
@@ -140,7 +140,7 @@ test.describe('Discount/WriteOff > Verify balances after a PARTIAL Patient Disco
       await test.step('Apply partial patient discount', async () => {
         // Apply partial discount using existing method
         const discountAmount = await invoicePage.addPartialDiscount();
-        
+
         console.log(`Applied partial discount: ${discountAmount}`);
         await page.waitForTimeout(3000);
         await page.reload();
@@ -150,7 +150,7 @@ test.describe('Discount/WriteOff > Verify balances after a PARTIAL Patient Disco
         const balanceAfterDiscount = await invoicePage.getTotalBalance();
         const patientResponsibilityAfterDiscount = await invoicePage.getPatientResponsibilityAmount();
         const discountAmount = await invoicePage.getDiscountsAmount();
-        
+
         console.log(`Balance after discount: ${balanceAfterDiscount}`);
         console.log(`Patient responsibility after discount: ${patientResponsibilityAfterDiscount}`);
         console.log(`Discount amount applied: ${discountAmount}`);
@@ -159,14 +159,14 @@ test.describe('Discount/WriteOff > Verify balances after a PARTIAL Patient Disco
       await test.step('Apply partial insurance write-off', async () => {
         // Add write-off for the first professional service
         await invoicePage.clickAddWriteOff();
-        
+
         // Enter partial write-off amount for insurance
         const partialWriteOffAmount = '75.00';
         await invoicePage.fillInsuranceWriteOff(procedure1, partialWriteOffAmount);
-        
+
         // Select write-off reason
         await invoicePage.selectWriteOffReason();
-        
+
         // Save write-off
         await invoicePage.saveWriteOff();
         await page.waitForTimeout(3000);
@@ -179,12 +179,12 @@ test.describe('Discount/WriteOff > Verify balances after a PARTIAL Patient Disco
         const finalPatientResponsibility = await invoicePage.getPatientResponsibilityAmount();
         const finalDiscountAmount = await invoicePage.getDiscountsAmount();
         const finalInsuranceAdjustment = await invoicePage.getInsuranceAdjustment();
-        
+
         console.log(`Final Total Balance: ${finalTotalBalance}`);
         console.log(`Final Patient Responsibility: ${finalPatientResponsibility}`);
         console.log(`Final Discount Amount: ${finalDiscountAmount}`);
         console.log(`Final Insurance Adjustment: ${finalInsuranceAdjustment}`);
-        
+
         // Verify both adjustments are reflected
         expect(finalDiscountAmount).toBeTruthy();
         expect(finalInsuranceAdjustment).toContain('75.00');
@@ -193,15 +193,15 @@ test.describe('Discount/WriteOff > Verify balances after a PARTIAL Patient Disco
       await test.step('Verify discount and write-off transactions', async () => {
         // Expand invoice details to see all line items and totals
         await invoicePage.expandAllInvoiceDetails();
-        
+
         // Verify patient adjustments (discount)
         const patientAdjustmentTotal = await invoicePage.getTotalPatientAdjustmentValue();
         console.log(`Patient Adjustment Total: ${patientAdjustmentTotal}`);
-        
+
         // Verify insurance adjustments (write-off)
         const insuranceAdjustmentTotal = await invoicePage.getTotalInsuranceAdjustmentValue();
         console.log(`Insurance Adjustment Total: ${insuranceAdjustmentTotal}`);
-        
+
         expect(patientAdjustmentTotal).toBeTruthy();
         expect(insuranceAdjustmentTotal).toContain('75.00');
       });
@@ -210,12 +210,12 @@ test.describe('Discount/WriteOff > Verify balances after a PARTIAL Patient Disco
         // Verify balance calculations are correct after both adjustments
         await invoicePage.verifyPatientBalance();
         await invoicePage.verifyInsuranceBalanceCalculation();
-        
+
         // Get all final totals
         const totalInsuranceBalance = await invoicePage.getTotalInsuranceBalanceValue();
         const totalPatientBalance = await invoicePage.getTotalPatientBalanceValue();
         const totalUsualCustFee = await invoicePage.getTotalUsualCustFeeValue();
-        
+
         console.log(`Total Usual/Cust Fee: ${totalUsualCustFee}`);
         console.log(`Total Insurance Balance: ${totalInsuranceBalance}`);
         console.log(`Total Patient Balance: ${totalPatientBalance}`);
@@ -225,11 +225,11 @@ test.describe('Discount/WriteOff > Verify balances after a PARTIAL Patient Disco
         // Verify invoice status
         const invoiceStatus = await invoicePage.getInvoiceStatus();
         expect(invoiceStatus).toBe('Posted');
-        
+
         // Verify all balance calculations are still correct
         await invoicePage.verifyPatientWriteOffBalanceCalculation();
         await invoicePage.verifyInsuranceBalanceCalculation();
-        
+
         // Get final comprehensive totals
         const finalComprehensiveTotals = {
           usualCustFee: await invoicePage.getTotalUsualCustFeeValue(),
@@ -244,9 +244,9 @@ test.describe('Discount/WriteOff > Verify balances after a PARTIAL Patient Disco
           tax: await invoicePage.getTotalTaxValue(),
           totalBalance: await invoicePage.getTotalBalance()
         };
-        
+
         console.log('Final Comprehensive Totals:', finalComprehensiveTotals);
-        
+
         // Verify that both discount and write-off are properly reflected
         expect(finalComprehensiveTotals.patientAdjustment).toBeTruthy();
         expect(finalComprehensiveTotals.insuranceAdjustment).toBeTruthy();

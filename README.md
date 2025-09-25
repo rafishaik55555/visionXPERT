@@ -62,6 +62,21 @@ Run the test with UI mode:
 npx playwright test --ui
 ```
 
+How to Run a Specific Test 
+
+bash
+$env:TEST_ENV="{env}"; npx playwright test src/tests/testsuites/{Test Suite Folder}.{TestName}.spec.ts --project={browser}} --headed --workers=1
+💡Sample:
+TEST_ENV="uat" →Define what environment to use
+
+patientcredit.spec.ts → This is a sample test file you're running.
+
+--project=chrome → The test will run in the Chrome browser.
+
+--headed → The browser will open up so you can watch the test happen.
+
+--workers=1 → The test will run one at a time, not in parallel, to avoid issues
+
 ## 📊 Viewing Test Results
 
 ### Install Allure Commandline To View Test results
