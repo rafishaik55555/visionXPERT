@@ -3,9 +3,15 @@
   "version": "1.0.0",
   "main": "index.js",
   "type": "module",
+  
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "test": "echo \"Error: no test specified\" && exit 1",
+  "test:smoke": "playwright test --config=playwright.smoke.config.js",
+  "test:e2e": "playwright test --config=playwright.e2e.config.js",
+  "test:claims": "playwright test --config=playwright.claims.config.js",
+  "test:discount": "playwright test --config=playwright.discount.config.js",
+  "test:invoice": "playwright test --config=playwright.invoice.config.js"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
