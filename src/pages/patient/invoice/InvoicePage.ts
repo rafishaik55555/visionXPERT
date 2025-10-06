@@ -671,4 +671,23 @@ export class InvoicePage {
     const text = await this.totalInvoicePatientBalance.innerText();
     return text?.trim() ?? '';
   }
+
+  async processPartialReturn(): Promise<void> {
+    await this.page.locator('selector-for-partial-return-checkbox').click();
+    await this.page.locator('selector-for-quantity-input').fill('1');
+    await this.page.locator('selector-for-confirm-return').click();
+  }
+
+  async processFullRefund(): Promise<void> {
+    await this.page.locator('selector-for-select-all').click();
+    await this.page.locator('selector-for-confirm-return').click();
+  }
+
+  async processPartialRefund(): Promise<void> {
+    await this.page.locator('button:has-text("Refund")').click();
+    // Select the item(s) to refund partially
+    await this.page.locator('selector-for-partial-refund-checkbox').click();
+    await this.page.locator('selector-for-partial-refund-amount-or-qty-input').fill('1');
+    await this.page.locator('selector-for-confirm-refund').click();
+}
 }
