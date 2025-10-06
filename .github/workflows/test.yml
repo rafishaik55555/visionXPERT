@@ -12,7 +12,10 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Auto-select any available QA runner (ensure all three have label 'qa')
+    runs-on: [self-hosted, Linux, X64, qa]
+    env:
+      CI: true
     timeout-minutes: 60
     steps:
       - name: Checkout code
