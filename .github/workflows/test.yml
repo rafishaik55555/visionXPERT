@@ -9,11 +9,21 @@ concurrency:
 
 on:
   workflow_dispatch: {}
+  push:
+    branches: [master, main, ci-cd-set-up]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - '**/*.ts'
+      - '**/*.tsx'
+      - 'package*.json'
+      - 'playwright*.config.*'
+  pull_request:
+    branches: [master, main, ci-cd-set-up]
 
 jobs:
   test:
-    # Auto-select any available QA runner (ensure all three have label 'qa')
-    runs-on: [self-hosted, Linux, X64, qa]
+    runs-on: [self-hosted, Linux, X64, colo]
     env:
       CI: true
     timeout-minutes: 60

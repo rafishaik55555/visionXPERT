@@ -30,7 +30,7 @@ A comprehensive end-to-end test automation framework for VisionX application bui
 
 ---
 
-## 🎯 Overview
+## Overview
 
 The VisionX UI Test Automation Framework is an enterprise-grade testing solution designed to ensure the quality and reliability of the VisionX healthcare management application. It provides comprehensive test coverage across multiple modules including patient management, invoicing, claims processing, appointments, and more.
 
@@ -43,9 +43,9 @@ The VisionX UI Test Automation Framework is an enterprise-grade testing solution
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
-### 🏗️ Architecture
+###  Architecture
 - **Page Object Model (POM)**: Clean separation of test logic and page interactions
 - **Fixture-based Design**: Reusable test fixtures for pages, helpers, and data
 - **Base Test Framework**: Centralized test setup and teardown
@@ -1609,40 +1609,7 @@ When reporting issues, include:
 6. **Environment**: OS, Node version, browser
 7. **Logs**: Relevant error logs
 
-### Feature Requests
-
-For feature requests, provide:
-
-1. **Use Case**: Why is this needed?
-2. **Proposed Solution**: How should it work?
-3. **Alternatives**: Other approaches considered
-4. **Additional Context**: Any other relevant information
-
 ---
-
-## 📄 License
-
-This project is licensed under the ISC License.
-
----
-
-## 📞 Contact
-
-For questions or support:
-
-- **Repository**: https://github.com/VisionWebEng/visionx-ui-test-automation
-- **Issues**: https://github.com/VisionWebEng/visionx-ui-test-automation/issues
-
----
-
-## 🙏 Acknowledgments
-
-- Playwright Team for the excellent testing framework
-- VisionX Development Team for application support
-- QA Team for continuous feedback and improvements
-
----
-
-**Last Updated**: January 2025
+**Last Updated**: october 2025
 
 **Version**: 1.0.0
