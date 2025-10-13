@@ -58,6 +58,10 @@ jobs:
         run: |
           docker build -t playwright-smoke-tests:${{ github.run_id }} .
 
+      - name: Create report directories
+        run: |
+          mkdir -p playwright-report test-results blob-report allure-results xml-reports
+
       - name: Run Smoke Tests in Docker
         run: |
           docker run --rm \
