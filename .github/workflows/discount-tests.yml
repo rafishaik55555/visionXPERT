@@ -1,0 +1,97 @@
+name: Discount Tests
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branch to run tests from'
+        required: false
+        default: 'master'
+        type: string
+      environment:
+        description: 'Environment to run tests against'
+        required: true
+        default: 'QA'
+        type: choice
+        options:
+          - QA
+          - DEV
+          - PP1
+          - PP2
+          - UAT
+      test_file:
+        description: 'Specific test file to run (leave empty for all discount tests)'
+        required: false
+        type: string
+  push:
+    branches: [master, main]
+    paths:
+      - 'src/tests/testsuites/discount/**'
+      - 'playwright.discount.config.js'
+      - 'package*.json'
+
+jobs:
+  discount-tests:
+    name: Discount Tests - ${{ github.event.inputs.environment || 'QA' }}
+    runs-on: [self-hosted, Linux, X64,gemini-qua,gmnupr-qua]
+    environment:
+      name: ${{ github.event.inputs.environment || 'QA' }}
+    env:
+      CI: true
+      APP_ENV: ${{ github.event.inputs.environment || 'QA' }}
+    timeout-minutes: 60
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.branch || github.ref }}
+
+      - name: Build Docker image
+        run: |
+          docker build -t playwright-discount-tests:${{ github.run_id }} .
+
+      - name: Run Discount Tests in Docker
+        run: |
+          docker run --rm \
+            --name playwright-discount-${{ github.run_id }} \
+            -e APP_ENV=${{ github.event.inputs.environment || 'QA' }} \
+            -e TEST_FILE="${{ github.event.inputs.test_file }}" \
+            -e CONFIG_FILE="playwright.discount.config.js" \
+            -e TEST_COMMAND="test:discount" \
+            -e QA_URL="${{ secrets.QA_URL }}" \
+            -e DEV_URL="${{ secrets.DEV_URL }}" \
+            -e PP1_URL="${{ secrets.PP1_URL }}" \
+            -e PP2_URL="${{ secrets.PP2_URL }}" \
+            -v $(pwd)/playwright-report:/app/playwright-report \
+            -v $(pwd)/test-results:/app/test-results \
+            -v $(pwd)/blob-report:/app/blob-report \
+            -v $(pwd)/allure-results:/app/allure-results \
+            -v $(pwd)/xml-reports:/app/xml-reports \
+            playwright-discount-tests:${{ github.run_id }}
+
+      - name: Cleanup Docker image
+        if: always()
+        run: |
+          docker rmi playwright-discount-tests:${{ github.run_id }} || true
+
+      - name: Upload test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: discount-test-results-${{ github.run_number }}-${{ github.event.inputs.environment || 'QA' }}
+          path: |
+            playwright-report/**
+            test-results/**
+            blob-report/**
+            allure-results/**
+            xml-reports/**
+          if-no-files-found: ignore
+          retention-days: 7

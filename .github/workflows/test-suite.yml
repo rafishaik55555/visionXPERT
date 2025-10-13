@@ -34,8 +34,8 @@ on:
 jobs:
   run:
     name: ${{ matrix.suite }} - shard ${{ matrix.shard }}/4
-    runs-on: ubuntu-latest
-    container: mcr.microsoft.com/playwright:v1.55.0-jammy
+    # Runs on corpbuild01 runner with 'colo' label
+    runs-on: [self-hosted, Linux, X64, colo]
     environment:
       name: ${{ github.event.inputs.environment }}
     timeout-minutes: 60
@@ -62,19 +62,21 @@ jobs:
         with:
           path: |
             ~/.cache/ms-playwright
-            /ms-playwright
           key: browsers-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
           restore-keys: |
             browsers-${{ runner.os }}-
       - name: Install dependencies
         run: npm ci
+      - name: Install Playwright browsers (with system deps)
+        run: |
+          npx playwright install --with-deps || npx playwright install
       - name: Run ${{ matrix.suite }} tests
         run: npm run test:${{ matrix.suite }} -- --shard=${{ matrix.shard }}/4
       - name: Upload artifacts (${{ matrix.suite }})
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.suite }}-artifacts
+          name: ${{ matrix.suite }}-shard-${{ matrix.shard }}-artifacts
           path: |
             playwright-report/**
             test-results/**
