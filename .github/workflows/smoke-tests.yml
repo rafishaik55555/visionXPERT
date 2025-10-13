@@ -40,7 +40,7 @@ on:
 jobs:
   smoke-tests:
     name: Smoke Tests - ${{ github.event.inputs.environment || 'QA' }}
-    runs-on: [self-hosted, Linux, X64, azupr-prd2]
+    runs-on: [self-hosted, Linux, X64, gemini-qua, gmnupr-qua]
     environment:
       name: ${{ github.event.inputs.environment || 'QA' }}
     env:
