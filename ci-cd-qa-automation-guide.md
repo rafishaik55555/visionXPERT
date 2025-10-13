@@ -1,18 +1,19 @@
 # GitHub Actions CI/CD Guide for Playwright Test Automation
 
-## Complete Implementation Guide with Self-Hosted Runners
-
-This guide provides a **line-by-line explanation** of GitHub Actions workflows for running Playwright tests with ESLint code quality checks. Every configuration is explained clearly so anyone can understand, implement, modify, and extend the CI/CD pipeline.
+This comprehensive guide provides **line-by-line explanations** of GitHub Actions workflows for running Playwright tests with ESLint code quality checks. Every configuration is explained clearly so anyone can understand, implement, modify, and extend the CI/CD pipeline using **Azure self-hosted runners**.
 
 ---
 
 ## Table of Contents
 
 1. [Prerequisites](#prerequisites)
-2. [Self-Hosted Runner Setup](#self-hosted-runner-setup)
-3. [Workflow 1: ESLint Code Quality](#workflow-1-eslint-code-quality)
-4. [Workflow 2: Run E2E Tests](#workflow-2-run-e2e-tests)
-5. [Workflow 3: Test Suite with Matrix & Sharding](#workflow-3-test-suite-with-matrix--sharding)
+2. [Azure Self-Hosted Runner Setup](#azure-self-hosted-runner-setup)
+3. [Current Workflow Architecture](#current-workflow-architecture)
+4. [Creating New GitHub Actions Workflows](#creating-new-github-actions-workflows)
+5. [Workflow Examples with Detailed Explanations](#workflow-examples-with-detailed-explanations)
+   - [Smoke Tests Workflow](#smoke-tests-workflow)
+   - [E2E Tests Workflow](#e2e-tests-workflow)
+   - [Claims Tests Workflow](#claims-tests-workflow)
 6. [Package.json Scripts Explained](#packagejson-scripts-explained)
 7. [Troubleshooting Common Issues](#troubleshooting-common-issues)
 8. [Extending the Workflows](#extending-the-workflows)
@@ -24,24 +25,34 @@ This guide provides a **line-by-line explanation** of GitHub Actions workflows f
 Before implementing these workflows, ensure you have:
 
 1. **GitHub Repository** with your Playwright test automation code
-2. **Self-Hosted Runner** configured with label `colo` (see setup below)
-3. **Node.js 20+** installed on your runner machine
+2. **Azure Self-Hosted Runners** configured with labels `azupr-prd2` or `azupr-reg1`
+3. **Node.js 20+** installed on your runner machines
 4. **Playwright** project with test suites configured
-5. **package.json** with test scripts defined
+5. **package.json** with test scripts defined (test:smoke, test:e2e, test:claims, etc.)
 
 ---
 
-## Self-Hosted Runner Setup
+## Azure Self-Hosted Runner Setup
 
-### Why Self-Hosted Runners?
+### Why Azure Self-Hosted Runners?
 
-Self-hosted runners provide:
-- **Faster execution** (no cold starts, cached dependencies)
-- **Cost savings** (no GitHub Actions minutes consumed)
-- **Custom environment** (specific OS, tools, network access)
-- **Better control** over test execution environment
+Azure self-hosted runners provide:
+- **Faster execution** - No cold starts, persistent caching, pre-installed dependencies
+- **Cost savings** - No GitHub Actions minutes consumed
+- **Custom environment** - Specific OS, tools, network access to internal resources
+- **Better control** - Dedicated resources, predictable performance
+- **Security** - Tests run within your Azure infrastructure
 
-### Setting Up a Self-Hosted Runner with 'colo' Label
+### Runner Labels Explained
+
+We use two Azure runner labels based on test duration and resource requirements:
+
+| Runner Label | Purpose | Use For | Timeout |
+|-------------|---------|---------|---------|
+| **azupr-prd2** | Quick tests | Smoke tests, E2E tests | 30-60 min |
+| **azupr-reg1** | Long-running tests | Claims, Invoice, Discount tests | 60+ min |
+
+### Setting Up Azure Self-Hosted Runners
 
 #### Step 1: Navigate to Repository Settings
 
@@ -49,16 +60,17 @@ Self-hosted runners provide:
 2. Click **Settings** → **Actions** → **Runners**
 3. Click **New self-hosted runner**
 
-#### Step 2: Install Runner on Your Machine (corpbuild01)
+#### Step 2: Install Runner on Azure VM
 
-Follow GitHub's instructions for your OS. For Linux:
+Follow GitHub's instructions for your OS. For Linux (Ubuntu):
 
 ```bash
 # Create a folder for the runner
 mkdir actions-runner && cd actions-runner
 
 # Download the latest runner package
-curl -o actions-runner-linux-x64-2.319.1.tar.gz -L https://github.com/actions/runner/releases/download/v2.319.1/actions-runner-linux-x64-2.319.1.tar.gz
+curl -o actions-runner-linux-x64-2.319.1.tar.gz -L \
+  https://github.com/actions/runner/releases/download/v2.319.1/actions-runner-linux-x64-2.319.1.tar.gz
 
 # Extract the installer
 tar xzf ./actions-runner-linux-x64-2.319.1.tar.gz
@@ -66,62 +78,353 @@ tar xzf ./actions-runner-linux-x64-2.319.1.tar.gz
 # Configure the runner
 ./config.sh --url https://github.com/YOUR-ORG/YOUR-REPO --token YOUR-TOKEN
 
-# When prompted for labels, enter: colo,Linux,X64
-# This adds the 'colo' label for corpbuild01 runner along with OS/architecture labels
+# When prompted for labels, enter one of:
+# For quick tests runner: azupr-prd2,Linux,X64
+# For long tests runner: azupr-reg1,Linux,X64
 ```
+
+**Important:** The runner label you choose determines which workflows can use this runner.
 
 #### Step 3: Install Runner as a Service
 
 ```bash
-# Install the service
+# Install the service (runs runner automatically on boot)
 sudo ./svc.sh install
 
 # Start the service
 sudo ./svc.sh start
 
-# Check status
+# Check status (should show "active (running)")
 sudo ./svc.sh status
 ```
 
 #### Step 4: Verify Runner Labels
 
-In GitHub Settings → Actions → Runners, you should see your runner with labels:
-- `self-hosted`
-- `Linux`
-- `X64`
-- `colo` ← Your custom label
+In GitHub **Settings → Actions → Runners**, you should see your runner with labels:
+- `self-hosted` (automatically added)
+- `Linux` (automatically added)
+- `X64` (automatically added)
+- `azupr-prd2` or `azupr-reg1` (your custom label)
 
 #### Step 5: Install Required Dependencies on Runner
 
 ```bash
-# Install Node.js 20
+# Install Node.js 20 (LTS version)
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt-get install -y nodejs
 
-# Install Playwright system dependencies
+# Install Playwright system dependencies (browsers, fonts, libraries)
 npx playwright install-deps
 
 # Verify installations
 node --version  # Should show v20.x.x
 npm --version   # Should show 10.x.x
+npx playwright --version  # Should show 1.x.x
+```
+
+#### Step 6: Test Runner Connectivity
+
+```bash
+# Check if runner is listening for jobs
+sudo ./svc.sh status
+
+# Expected output:
+# ● actions.runner.YOUR-ORG-YOUR-REPO.RUNNER-NAME.service - GitHub Actions Runner
+#    Loaded: loaded
+#    Active: active (running)
 ```
 
 ---
 
-## Workflow 1: ESLint Code Quality
+## Current Workflow Architecture
 
-**File Location:** `.github/workflows/eslint.yml`
+Our CI/CD pipeline uses **5 separate workflow files**, each dedicated to a specific test suite:
 
-This workflow runs ESLint to check code quality and enforce coding standards.
+| Workflow File | Test Suite | Runner | Timeout | Triggers |
+|--------------|------------|--------|---------|----------|
+| `smoke-tests.yml` | Smoke tests | azupr-prd2 | 30 min | Manual, Push, PR |
+| `e2e-tests.yml` | E2E tests | azupr-prd2 | 60 min | Manual, Push, PR |
+| `claims-tests.yml` | Claims tests | azupr-reg1 | 60 min | Manual, Push, PR |
+| `invoice-tests.yml` | Invoice tests | azupr-reg1 | 60 min | Manual, Push, PR |
+| `discount-tests.yml` | Discount tests | azupr-reg1 | 60 min | Manual, Push, PR |
 
-### Complete YAML with Line-by-Line Explanation
+### Why Separate Workflows?
+
+1. **Clarity** - Each workflow has a single, clear purpose
+2. **Flexibility** - Run specific test suites independently
+3. **Performance** - Parallel execution across multiple runners
+4. **Maintenance** - Easier to update individual workflows
+5. **Monitoring** - Clear visibility into which suite failed
+
+### Workflow Trigger Strategy
+
+Each workflow can be triggered in three ways:
+
+1. **Manual (workflow_dispatch)** - Click "Run workflow" button in GitHub Actions
+2. **Push** - Automatically runs when code is pushed to main/develop branches
+3. **Pull Request** - Automatically runs when PR is created/updated
+
+---
+
+## Creating New GitHub Actions Workflows
+
+Follow these **exact steps** to create a new GitHub Actions workflow for a new test suite.
+
+### Step-by-Step Workflow Creation Guide
+
+#### Step 1: Create Workflow File
+
+1. Navigate to your repository's `.github/workflows/` directory
+2. Create a new file: `<suite-name>-tests.yml` (e.g., `payment-tests.yml`)
+3. Use the template below as your starting point
+
+#### Step 2: Choose the Right Runner
+
+**Decision Matrix:**
+
+| Test Characteristics | Use Runner | Timeout |
+|---------------------|------------|---------|
+| Quick tests (< 30 min) | azupr-prd2 | 30 min |
+| Standard tests (30-60 min) | azupr-prd2 | 60 min |
+| Long tests (> 60 min) | azupr-reg1 | 90 min |
+| Resource-intensive tests | azupr-reg1 | 90 min |
+
+#### Step 3: Workflow Template
+
+Copy this template and customize the marked sections:
 
 ```yaml
-name: ESLint
+# ============================================
+# SECTION 1: WORKFLOW METADATA
+# ============================================
+name: Payment Tests  # ← CHANGE: Your test suite name
+run-name: Payment Tests - ${{ github.event.inputs.environment }}
+
+# ============================================
+# SECTION 2: SECURITY PERMISSIONS
+# ============================================
+permissions:
+  contents: read  # Read-only access to repository code
+
+# ============================================
+# SECTION 3: TRIGGER CONFIGURATION
+# ============================================
+on:
+  # Manual trigger with environment selection
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to run tests against'
+        required: true
+        default: 'QA'
+        type: choice
+        options:
+          - QA
+          - DEV
+          - PP1
+          - PP2
+          - UAT
+  
+  # Automatic trigger on push to main/develop
+  push:
+    branches:
+      - main
+      - develop
+    paths:  # ← CHANGE: Paths relevant to your test suite
+      - 'src/tests/testsuites/payment/**'
+      - 'src/pages/**'
+      - 'playwright.payment.config.js'  # ← CHANGE: Your config file
+      - 'package.json'
+  
+  # Automatic trigger on pull requests
+  pull_request:
+    branches:
+      - main
+      - develop
+    paths:  # ← CHANGE: Same paths as push trigger
+      - 'src/tests/testsuites/payment/**'
+      - 'src/pages/**'
+      - 'playwright.payment.config.js'
+      - 'package.json'
+
+# ============================================
+# SECTION 4: CONCURRENCY CONTROL
+# ============================================
+concurrency:
+  group: payment-tests-${{ github.ref }}  # ← CHANGE: Use your suite name
+  cancel-in-progress: true  # Cancel old runs when new one starts
+
+# ============================================
+# SECTION 5: JOB DEFINITION
+# ============================================
+jobs:
+  test:
+    name: Payment Tests  # ← CHANGE: Your test suite name
+    runs-on: [self-hosted, Linux, X64, azupr-prd2]  # ← CHANGE: Choose azupr-prd2 or azupr-reg1
+    timeout-minutes: 60  # ← CHANGE: Adjust based on test duration
+    
+    # Link to GitHub Environment for secrets
+    environment:
+      name: ${{ github.event.inputs.environment || 'QA' }}
+    
+    # Environment variables available to all steps
+    env:
+      APP_ENV: ${{ github.event.inputs.environment || 'QA' }}
+      CI: true
+    
+    # ============================================
+    # SECTION 6: WORKFLOW STEPS
+    # ============================================
+    steps:
+      # STEP 1: Checkout repository code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      # STEP 2: Setup Node.js with npm caching
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      
+      # STEP 3: Cache Playwright browsers
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+          key: browsers-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            browsers-${{ runner.os }}-
+      
+      # STEP 4: Install npm dependencies
+      - name: Install dependencies
+        run: npm ci
+      
+      # STEP 5: Install Playwright browsers
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+      
+      # STEP 6: Run tests
+      - name: Run Payment Tests  # ← CHANGE: Your test suite name
+        run: npm run test:payment  # ← CHANGE: Your npm script
+      
+      # STEP 7: Upload test artifacts (always runs, even on failure)
+      - name: Upload test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: payment-test-results  # ← CHANGE: Your artifact name
+          path: |
+            playwright-report/**
+            test-results/**
+            blob-report/**
+            allure-results/**
+            xml-reports/**
+          if-no-files-found: ignore
+          retention-days: 7
+```
+
+#### Step 4: Customize the Template
+
+**Required Changes:**
+
+1. **Line 4:** Change workflow name (e.g., "Payment Tests")
+2. **Line 28-30:** Update file paths to match your test suite location
+3. **Line 31:** Update config file name (e.g., `playwright.payment.config.js`)
+4. **Line 38-40:** Update same paths for PR trigger
+5. **Line 48:** Update concurrency group name
+6. **Line 55:** Update job name
+7. **Line 56:** Choose runner: `azupr-prd2` (quick) or `azupr-reg1` (long)
+8. **Line 57:** Set appropriate timeout
+9. **Line 95:** Update test step name
+10. **Line 96:** Update npm script (e.g., `npm run test:payment`)
+11. **Line 103:** Update artifact name
+
+#### Step 5: Create npm Script in package.json
+
+Add your test script to `package.json`:
+
+```json
+{
+  "scripts": {
+    "test:payment": "playwright test --config=playwright.payment.config.js"
+  }
+}
+```
+
+#### Step 6: Create Playwright Config File
+
+Create `playwright.payment.config.js`:
+
+```javascript
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './src/tests/testsuites/payment',
+  timeout: 30000,
+  retries: 2,
+  workers: 4,
+  reporter: [
+    ['html'],
+    ['allure-playwright'],
+    ['junit', { outputFile: 'xml-reports/payment.xml' }]
+  ],
+  use: {
+    baseURL: process.env.BASE_URL || 'https://qa.example.com',
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+    trace: 'retain-on-failure',
+  },
+});
+```
+
+#### Step 7: Commit and Push
+
+```bash
+git add .github/workflows/payment-tests.yml
+git add package.json
+git add playwright.payment.config.js
+git commit -m "Add payment tests workflow"
+git push origin main
+```
+
+#### Step 8: Verify Workflow
+
+1. Go to GitHub → Actions tab
+2. You should see "Payment Tests" in the workflow list
+3. Click "Run workflow" to test manually
+4. Select environment (QA, DEV, etc.)
+5. Click "Run workflow" button
+
+---
+
+## Workflow Examples with Detailed Explanations
+
+### Smoke Tests Workflow
+
+**File:** `.github/workflows/smoke-tests.yml`
+
+This workflow runs quick smoke tests to verify critical functionality.
+
+#### Complete YAML with Line-by-Line Explanation
+
+```yaml
+name: Smoke Tests
 ```
 **Purpose:** Sets the workflow name displayed in GitHub Actions UI  
-**What it does:** When you view workflow runs, you'll see "ESLint" as the workflow name  
+**What it does:** When you view workflow runs, you'll see "Smoke Tests" as the workflow name  
 **Why it matters:** Clear naming helps identify workflows quickly in the Actions tab
+
+---
+
+```yaml
+run-name: Smoke Tests - ${{ github.event.inputs.environment }}
+```
+**Purpose:** Creates dynamic run name showing selected environment  
+**What it does:** Each run shows as "Smoke Tests - QA" or "Smoke Tests - UAT"  
+**Why it matters:** Quickly identify which environment was tested without opening the run  
+**Example:** "Smoke Tests - QA" vs "Smoke Tests - PROD"
 
 ---
 
@@ -133,415 +436,6 @@ permissions:
 **What it does:** Limits the workflow to only READ repository contents (cannot write/modify)  
 **Why it matters:** Security best practice - workflows should have minimal permissions needed  
 **How to modify:** Add `contents: write` if you need to commit changes back to repo
-
----
-
-```yaml
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-```
-**Purpose:** Prevents duplicate workflow runs on the same branch  
-**What it does:**  
-- `group`: Creates a unique identifier using workflow name + branch/tag reference  
-- `cancel-in-progress: true`: Cancels previous runs if a new one starts on same branch  
-**Why it matters:** Saves CI resources and prevents wasted runs  
-**Example:** If you push 3 commits quickly to `main`, only the latest run executes
-
----
-
-```yaml
-on:
-  workflow_dispatch: {}
-```
-**Purpose:** Defines when the workflow triggers  
-**What it does:** Enables manual triggering via "Run workflow" button in GitHub UI  
-**Why it matters:** Gives you control over when to run linting  
-**How to extend:**
-```yaml
-on:
-  workflow_dispatch: {}
-  pull_request:           # Auto-run on PRs
-    branches: [main, dev]
-  push:                   # Auto-run on pushes
-    branches: [main]
-```
-
----
-
-```yaml
-jobs:
-  lint:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-```
-**Purpose:** Defines a job named "lint" with execution environment  
-**What it does:**  
-- `runs-on: ubuntu-latest`: Uses GitHub-hosted Ubuntu runner (free tier)  
-- `timeout-minutes: 15`: Kills job if it runs longer than 15 minutes  
-**Why it matters:** Prevents hanging jobs from consuming resources  
-**How to use self-hosted:** Change to `runs-on: [self-hosted, Linux, X64, colo]`
-
----
-
-```yaml
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-```
-**Purpose:** Downloads your repository code to the runner  
-**What it does:** Clones the git repository at the current commit/branch  
-**Why it matters:** Without this, the runner has no code to lint  
-**Technical details:** Uses GitHub's official checkout action v4 (latest stable)
-
----
-
-```yaml
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-```
-**Purpose:** Installs Node.js and configures npm caching  
-**What it does:**  
-- Installs Node.js version 20 (LTS)  
-- Enables automatic npm cache (speeds up `npm ci` by ~50%)  
-**Why it matters:** Ensures consistent Node version and faster dependency installation  
-**How caching works:** Caches `node_modules` based on `package-lock.json` hash
-
----
-
-```yaml
-      - name: Enable ESLint problem matcher
-        uses: xt0rted/eslint-problem-matcher@v3
-```
-**Purpose:** Enhances ESLint error display in GitHub Actions UI  
-**What it does:** Parses ESLint output and creates annotations on files/lines with issues  
-**Why it matters:** Makes it easy to see exactly where code quality issues are  
-**Visual result:** Errors appear as inline comments in the Actions log
-
----
-
-```yaml
-      - name: Install dependencies
-        run: npm ci
-```
-**Purpose:** Installs exact dependencies from package-lock.json  
-**What it does:**  
-- Deletes existing `node_modules`  
-- Installs dependencies matching `package-lock.json` exactly  
-**Why `npm ci` instead of `npm install`:**  
-- Faster (10-50% speed improvement)  
-- More reliable (reproducible builds)  
-- Fails if package.json and package-lock.json are out of sync  
-**When it runs:** Every workflow run (but uses cache from previous step)
-
----
-
-```yaml
-      - name: Run ESLint
-        run: npx eslint --max-warnings=0 "**/*.{ts,tsx}"
-```
-**Purpose:** Executes ESLint on all TypeScript files  
-**What it does:**  
-- `npx eslint`: Runs ESLint from node_modules  
-- `--max-warnings=0`: Treats warnings as errors (strict mode)  
-- `"**/*.{ts,tsx}"`: Checks all .ts and .tsx files recursively  
-**Why it matters:** Enforces code quality standards before merging  
-**Exit codes:**  
-- `0` = No issues (workflow passes)  
-- `1` = Issues found (workflow fails)  
-**How to modify:**
-```bash
-# Allow up to 10 warnings
-npx eslint --max-warnings=10 "**/*.{ts,tsx}"
-
-# Check JavaScript too
-npx eslint --max-warnings=0 "**/*.{ts,tsx,js,jsx}"
-
-# Use config file
-npx eslint --config eslint.config.js "src/**/*.ts"
-```
-
----
-
-## Workflow 2: Run E2E Tests
-
-**File Location:** `.github/workflows/test.yml`
-
-This workflow runs end-to-end Playwright tests on a self-hosted runner.
-
-### Complete YAML with Line-by-Line Explanation
-
-```yaml
-name: Run Tests
-```
-**Purpose:** Workflow name for E2E test execution  
-**Displayed as:** "Run Tests" in GitHub Actions UI
-
----
-
-```yaml
-permissions:
-  contents: read
-```
-**Purpose:** Read-only access to repository  
-**Security:** Prevents accidental code modifications during test runs
-
----
-
-```yaml
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-```
-**Purpose:** Prevents multiple test runs on same branch  
-**Behavior:** Cancels in-progress runs when new commit is pushed  
-**Benefit:** Saves runner resources and provides faster feedback
-
----
-
-```yaml
-on:
-  workflow_dispatch: {}
-```
-**Purpose:** Manual trigger only  
-**How to trigger:** GitHub UI → Actions → Run Tests → "Run workflow" button  
-**Extension example:**
-```yaml
-on:
-  workflow_dispatch: {}
-  schedule:
-    - cron: '0 2 * * *'  # Run daily at 2 AM UTC
-  pull_request:
-    branches: [main]
-```
-
----
-
-```yaml
-jobs:
-  test:
-    runs-on: [self-hosted, Linux, X64, colo]
-```
-**Purpose:** Specifies which runner executes the job  
-**What it does:** GitHub selects a runner matching ALL these labels:  
-- `self-hosted`: Not a GitHub-hosted runner  
-- `Linux`: Operating system  
-- `X64`: Architecture (64-bit)  
-- `colo`: Your custom label  
-**Why self-hosted:** Faster execution, no cold starts, persistent cache  
-**Fallback to GitHub-hosted:** Change to `runs-on: ubuntu-latest`
-
----
-
-```yaml
-    env:
-      CI: true
-```
-**Purpose:** Sets environment variable for all steps in this job  
-**What it does:** Makes `CI=true` available to all commands  
-**Why it matters:** Playwright uses this to:  
-- Fail tests if `.only()` is used (prevents accidental focused tests)  
-- Disable interactive prompts  
-- Enable CI-specific behaviors  
-**How tests access it:** `process.env.CI` in JavaScript/TypeScript
-
----
-
-```yaml
-    timeout-minutes: 60
-```
-**Purpose:** Maximum job execution time  
-**What it does:** Kills the job if it runs longer than 60 minutes  
-**Why it matters:** Prevents infinite loops or hanging tests from blocking runner  
-**How to adjust:** Increase for large test suites, decrease for quick smoke tests
-
----
-
-```yaml
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-```
-**Purpose:** Downloads repository code to runner  
-**What it does:** Clones git repo at the commit that triggered the workflow  
-**Default behavior:** Shallow clone (faster, only latest commit)  
-**Full history clone:**
-```yaml
-- uses: actions/checkout@v4
-  with:
-    fetch-depth: 0  # All history
-```
-
----
-
-```yaml
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-```
-**Purpose:** Installs Node.js 20 with npm caching  
-**Cache behavior:**  
-- First run: Downloads and caches dependencies  
-- Subsequent runs: Restores from cache (90% faster)  
-- Cache key: Based on `package-lock.json` hash  
-**Cache invalidation:** Automatic when package-lock.json changes
-
----
-
-```yaml
-      - name: Install dependencies
-        run: npm ci
-```
-**Purpose:** Installs project dependencies  
-**What happens:**  
-1. Deletes `node_modules` if exists  
-2. Reads `package-lock.json`  
-3. Downloads exact versions specified  
-4. Installs to `node_modules`  
-**Time saved with cache:** ~2-5 minutes on typical projects  
-**Failure scenarios:**  
-- package.json and package-lock.json mismatch → fails  
-- Network issues → retries automatically
-
----
-
-```yaml
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps
-```
-**Purpose:** Downloads Playwright browser binaries and system dependencies  
-**What it installs:**  
-- Chromium browser binary  
-- Firefox browser binary  
-- WebKit browser binary  
-- System libraries (libgbm, libx11, etc.)  
-**Where installed:** `~/.cache/ms-playwright/` on Linux  
-**Size:** ~500MB total  
-**First run:** Downloads browsers (~3-5 minutes)  
-**Subsequent runs:** Uses cached browsers (instant)  
-**Flags explained:**  
-- `--with-deps`: Installs OS-level dependencies (fonts, libraries)  
-- Without flag: Only browser binaries (may fail on fresh systems)
-
----
-
-```yaml
-      - name: Run E2E Tests
-        run: npm run test:e2e
-```
-**Purpose:** Executes the E2E test suite  
-**What it does:** Runs the script defined in package.json:  
-```json
-"test:e2e": "playwright test --config=playwright.e2e.config.js"
-```
-**Actual command executed:**  
-```bash
-playwright test --config=playwright.e2e.config.js
-```
-**What happens during execution:**  
-1. Playwright reads `playwright.e2e.config.js`  
-2. Discovers test files matching config patterns  
-3. Launches browsers  
-4. Runs tests in parallel (based on config)  
-5. Generates reports (HTML, Allure, XML)  
-6. Exits with code 0 (pass) or 1 (fail)  
-**Output locations:**  
-- `playwright-report/` - HTML report  
-- `test-results/` - Screenshots, videos, traces  
-- `allure-results/` - Allure JSON results
-
----
-
-```yaml
-      - name: Upload test artifacts (if present)
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-artifacts
-          path: |
-            playwright-report/**
-            test-results/**
-            blob-report/**
-            allure-results/**
-          if-no-files-found: ignore
-```
-**Purpose:** Saves test results for download/analysis  
-**Line-by-line breakdown:**
-
-**`if: always()`**  
-- Runs this step even if previous steps failed  
-- Ensures artifacts are uploaded even when tests fail  
-- Alternative conditions: `if: failure()`, `if: success()`
-
-**`uses: actions/upload-artifact@v4`**  
-- GitHub's official artifact upload action  
-- Stores files for 90 days by default  
-- Accessible via Actions UI → Workflow run → Artifacts section
-
-**`name: test-artifacts`**  
-- Name of the artifact archive  
-- Appears as "test-artifacts.zip" in download  
-- Must be unique per workflow run
-
-**`path: |` (multi-line paths)**  
-- `playwright-report/**` - HTML test report  
-- `test-results/**` - Screenshots, videos, traces  
-- `blob-report/**` - Binary report data  
-- `allure-results/**` - Allure framework results  
-- `**` means "all files recursively"
-
-**`if-no-files-found: ignore`**  
-- Don't fail if some directories don't exist  
-- Alternative: `warn` (shows warning), `error` (fails step)  
-- Useful when different test runs produce different artifacts
-
-**How to download artifacts:**  
-1. Go to workflow run in GitHub Actions  
-2. Scroll to "Artifacts" section  
-3. Click "test-artifacts" to download ZIP
-
-**Retention customization:**
-```yaml
-- uses: actions/upload-artifact@v4
-  with:
-    name: test-artifacts
-    path: playwright-report/**
-    retention-days: 7  # Keep for 7 days instead of 90
-```
-
----
-
-## Workflow 3: Test Suite with Matrix & Sharding
-
-**File Location:** `.github/workflows/test-suite.yml`
-
-This advanced workflow runs multiple test suites in parallel with sharding for faster execution.
-
-### Complete YAML with Line-by-Line Explanation
-
-```yaml
-name: Test Suite
-run-name: Test Suite - ${{ github.event.inputs.suite }} - ${{ github.event.inputs.environment }}
-```
-**Purpose:** Defines workflow name and dynamic run name  
-**`name`:** Static name shown in workflow list  
-**`run-name`:** Dynamic name for each run, includes user selections  
-**Example run name:** "Test Suite - smoke - QA"  
-**Why useful:** Quickly identify which suite/environment ran
-
----
-
-```yaml
-permissions:
-  contents: read
-```
-**Purpose:** Read-only repository access  
-**Security:** Prevents test runs from modifying code
 
 ---
 
@@ -561,19 +455,19 @@ on:
           - PP2
           - UAT
 ```
-**Purpose:** Creates interactive dropdown for environment selection  
-**Line-by-line:**
+**Purpose:** Defines when the workflow triggers and what inputs it accepts  
+**Line-by-line breakdown:**
 
-**`workflow_dispatch:`** - Enables manual triggering with inputs  
-**`inputs:`** - Defines user-selectable parameters  
-**`environment:`** - Input parameter name (accessible as `${{ github.event.inputs.environment }}`)  
-**`description:`** - Help text shown in UI  
-**`required: true`** - User must select a value  
-**`default: 'QA'`** - Pre-selected option  
-**`type: choice`** - Creates dropdown (alternatives: `string`, `boolean`, `number`)  
-**`options:`** - List of available choices
+- **`workflow_dispatch:`** - Enables manual triggering via "Run workflow" button
+- **`inputs:`** - Defines user-selectable parameters
+- **`environment:`** - Input parameter name (accessible as `${{ github.event.inputs.environment }}`)
+- **`description:`** - Help text shown in GitHub UI
+- **`required: true`** - User must select a value before running
+- **`default: 'QA'`** - Pre-selected option when opening the run dialog
+- **`type: choice`** - Creates dropdown menu (alternatives: `string`, `boolean`, `number`)
+- **`options:`** - List of available environment choices
 
-**How it appears in UI:**  
+**How it appears in GitHub UI:**
 ```
 Environment to run tests against: [QA ▼]
   QA
@@ -583,186 +477,248 @@ Environment to run tests against: [QA ▼]
   UAT
 ```
 
-**How to access in workflow:**  
+---
+
 ```yaml
-env:
-  SELECTED_ENV: ${{ github.event.inputs.environment }}
+  push:
+    branches:
+      - main
+      - develop
+    paths:
+      - 'src/tests/testsuites/smoke/**'
+      - 'src/pages/**'
+      - 'playwright.smoke.config.js'
+      - 'package.json'
 ```
+**Purpose:** Automatically triggers workflow when code is pushed to specific branches  
+**Line-by-line breakdown:**
+
+- **`push:`** - Trigger type (runs on git push)
+- **`branches:`** - Only trigger on these branches
+  - **`main`** - Production branch
+  - **`develop`** - Development branch
+- **`paths:`** - Only trigger if these files/directories change
+  - **`src/tests/testsuites/smoke/**`** - Any smoke test file
+  - **`src/pages/**`** - Any page object file
+  - **`playwright.smoke.config.js`** - Smoke test configuration
+  - **`package.json`** - Dependency changes
+
+**Why path filtering matters:**  
+- Saves CI resources by not running smoke tests when unrelated files change
+- Example: Changing README.md won't trigger smoke tests
+- Example: Changing a smoke test file WILL trigger smoke tests
 
 ---
 
 ```yaml
-      suite:
-        description: 'Which test suite to run'
-        required: true
-        default: smoke
-        type: choice
-        options:
-          - smoke
-          - e2e
-          - claims
-          - discount
-          - invoice
-          - all
+  pull_request:
+    branches:
+      - main
+      - develop
+    paths:
+      - 'src/tests/testsuites/smoke/**'
+      - 'src/pages/**'
+      - 'playwright.smoke.config.js'
+      - 'package.json'
 ```
-**Purpose:** Dropdown to select which test suite to execute  
-**Special option `all`:** Runs all suites in parallel (handled by matrix strategy)  
-**Maps to package.json scripts:**  
-- `smoke` → `npm run test:smoke`  
-- `e2e` → `npm run test:e2e`  
-- `claims` → `npm run test:claims`  
-- etc.
+**Purpose:** Automatically triggers workflow when pull request is created or updated  
+**What it does:**  
+- Runs tests when PR is opened
+- Runs tests when new commits are pushed to PR
+- Runs tests when PR is synchronized
+- Uses same path filtering as push trigger
+
+**Why it matters:**  
+- Catches bugs before merging to main
+- Provides test results directly in PR
+- Prevents broken code from reaching production
+
+---
+
+```yaml
+concurrency:
+  group: smoke-tests-${{ github.ref }}
+  cancel-in-progress: true
+```
+**Purpose:** Prevents duplicate workflow runs on the same branch  
+**Line-by-line breakdown:**
+
+- **`group:`** - Creates unique identifier for this workflow run
+  - **`smoke-tests-`** - Workflow identifier
+  - **`${{ github.ref }}`** - Branch/tag reference (e.g., "refs/heads/main")
+  - **Full example:** "smoke-tests-refs/heads/main"
+- **`cancel-in-progress: true`** - Cancels previous runs if new one starts
+
+**How it works:**
+1. Push commit A to main → Smoke tests start (Run 1)
+2. Push commit B to main → Run 1 is cancelled, Run 2 starts
+3. Push commit C to develop → Run 2 continues (different branch), Run 3 starts
+
+**Why it matters:**  
+- Saves CI resources (no wasted runs)
+- Faster feedback (always testing latest code)
+- Prevents queue buildup
 
 ---
 
 ```yaml
 jobs:
-  run:
-    name: ${{ matrix.suite }} - shard ${{ matrix.shard }}/4
+  test:
+    name: Smoke Tests
+    runs-on: [self-hosted, Linux, X64, azupr-prd2]
 ```
-**Purpose:** Dynamic job name showing suite and shard number  
-**Example names:**  
-- "smoke - shard 1/4"  
-- "e2e - shard 2/4"  
-- "claims - shard 3/4"  
-**Why useful:** Easy to identify which parallel job failed
+**Purpose:** Defines a job named "test" with execution environment  
+**Line-by-line breakdown:**
+
+- **`jobs:`** - Container for all jobs in this workflow
+- **`test:`** - Job identifier (used internally)
+- **`name: Smoke Tests`** - Display name in GitHub UI
+- **`runs-on:`** - Specifies which runner executes the job
+  - **`self-hosted`** - Not a GitHub-hosted runner
+  - **`Linux`** - Operating system requirement
+  - **`X64`** - Architecture requirement (64-bit)
+  - **`azupr-prd2`** - Custom Azure runner label for quick tests
+
+**How runner selection works:**  
+GitHub finds a runner matching ALL these labels. If multiple runners match, GitHub picks one automatically.
+
+**Why azupr-prd2 for smoke tests:**  
+- Smoke tests are quick (< 30 minutes)
+- azupr-prd2 is optimized for fast execution
+- Leaves azupr-reg1 available for longer tests
 
 ---
 
 ```yaml
-    runs-on: [self-hosted, Linux, X64, colo]
+    timeout-minutes: 30
 ```
-**Purpose:** Uses self-hosted runner with 'colo' label  
-**Behavior:** GitHub selects any available runner matching all labels  
-**Multiple runners:** If you have 3 runners with 'colo' label, jobs distribute across them  
-**Load balancing:** Automatic - GitHub assigns jobs to available runners
+**Purpose:** Maximum job execution time  
+**What it does:** Kills the job if it runs longer than 30 minutes  
+**Why it matters:**  
+- Prevents infinite loops from blocking runner
+- Catches performance regressions (tests taking too long)
+- Frees up runner for other jobs
+
+**When to adjust:**
+- Increase if tests legitimately take longer
+- Decrease for very quick test suites
+- Monitor actual run times and set timeout to 2x average
 
 ---
 
 ```yaml
     environment:
-      name: ${{ github.event.inputs.environment }}
+      name: ${{ github.event.inputs.environment || 'QA' }}
 ```
-**Purpose:** Links job to GitHub Environment (for secrets/protection rules)  
+**Purpose:** Links job to GitHub Environment for secrets and protection rules  
 **What it does:**  
-- Loads environment-specific secrets (e.g., QA_API_KEY, UAT_DB_PASSWORD)  
-- Applies protection rules (e.g., require approval for PROD)  
-- Tracks deployments in GitHub UI  
-**Setup required:** Create environments in Settings → Environments  
-**Example environment secrets:**  
-- QA environment: `QA_BASE_URL`, `QA_API_TOKEN`  
-- UAT environment: `UAT_BASE_URL`, `UAT_API_TOKEN`
+- Loads environment-specific secrets (e.g., QA_API_KEY, UAT_DB_PASSWORD)
+- Applies protection rules (e.g., require approval for PROD)
+- Tracks deployments in GitHub UI
 
----
+**Fallback logic:**  
+- Manual trigger: Uses selected environment (e.g., "UAT")
+- Push/PR trigger: Uses default "QA" (since no input provided)
 
-```yaml
-    timeout-minutes: 60
+**Setup required:**  
+1. GitHub → Settings → Environments
+2. Create environments: QA, DEV, PP1, PP2, UAT
+3. Add secrets to each environment
+
+**Example environment secrets:**
 ```
-**Purpose:** Maximum execution time per matrix job  
-**Applies to:** Each individual shard (not total workflow time)  
-**Example:** If running 4 shards, each can run up to 60 minutes
+QA Environment:
+  - BASE_URL = https://qa.example.com
+  - API_KEY = qa_key_123
 
----
-
-```yaml
-    concurrency:
-      group: suite-${{ matrix.suite }}-${{ github.ref }}
-      cancel-in-progress: true
+UAT Environment:
+  - BASE_URL = https://uat.example.com
+  - API_KEY = uat_key_456
 ```
-**Purpose:** Prevents duplicate runs per suite on same branch  
-**How it works:**  
-- `group`: Unique ID = "suite-smoke-refs/heads/main"  
-- Different suites can run simultaneously  
-- Same suite on same branch cancels previous run  
-**Example scenario:**  
-- Run 1: smoke suite on main (in progress)  
-- Run 2: smoke suite on main (triggered) → Run 1 cancelled  
-- Run 3: e2e suite on main (triggered) → Runs alongside Run 2
-
----
-
-```yaml
-    strategy:
-      fail-fast: false
-      matrix:
-        suite: ${{ fromJSON(github.event.inputs.suite == 'all' && '["smoke","e2e","claims","discount","invoice"]' || format('["{0}"]', github.event.inputs.suite)) }}
-        shard: [1, 2, 3, 4]
-```
-**Purpose:** Creates parallel jobs using matrix strategy  
-**Line-by-line breakdown:**
-
-**`strategy:`** - Defines job multiplication strategy  
-**`fail-fast: false`** - Continue running other jobs if one fails  
-- `true` = Stop all jobs on first failure  
-- `false` = Run all jobs regardless of failures
-
-**`matrix:`** - Defines variables that create job combinations  
-**`suite:`** - Dynamic array based on user input  
-**Complex logic explained:**
-```javascript
-// If user selects "all"
-github.event.inputs.suite == 'all' 
-  ? '["smoke","e2e","claims","discount","invoice"]'  // Run all suites
-  : format('["{0}"]', github.event.inputs.suite)     // Run selected suite only
-
-// Examples:
-// Input: "smoke" → suite: ["smoke"]
-// Input: "all" → suite: ["smoke","e2e","claims","discount","invoice"]
-```
-
-**`shard: [1, 2, 3, 4]`** - Split each suite into 4 parallel shards
-
-**Total jobs created:**
-- If suite = "smoke": 4 jobs (smoke-shard-1, smoke-shard-2, smoke-shard-3, smoke-shard-4)
-- If suite = "all": 20 jobs (5 suites × 4 shards each)
-
-**Matrix variables accessible as:**
-- `${{ matrix.suite }}` - Current suite name
-- `${{ matrix.shard }}` - Current shard number (1-4)
 
 ---
 
 ```yaml
     env:
-      APP_ENV: ${{ github.event.inputs.environment }}
+      APP_ENV: ${{ github.event.inputs.environment || 'QA' }}
       CI: true
 ```
-**Purpose:** Sets environment variables for all steps  
-**`APP_ENV`:** Your application can read this to determine environment  
-**`CI: true`:** Playwright uses this for CI-specific behavior  
-**How tests access these:**
+**Purpose:** Sets environment variables for all steps in this job  
+**Line-by-line breakdown:**
+
+- **`env:`** - Environment variables section
+- **`APP_ENV:`** - Custom variable for your application
+  - Value: Selected environment or "QA" default
+  - Accessible in tests as `process.env.APP_ENV`
+- **`CI: true`** - Standard CI indicator
+  - Playwright uses this to enable strict mode
+  - Fails tests if `.only()` is used
+  - Disables interactive prompts
+
+**How tests use these:**
 ```typescript
-const environment = process.env.APP_ENV; // "QA", "DEV", etc.
-const isCI = process.env.CI === 'true';
+// In your test code
+const environment = process.env.APP_ENV; // "QA", "UAT", etc.
+const baseUrl = environment === 'QA' 
+  ? 'https://qa.example.com' 
+  : 'https://uat.example.com';
 ```
 
 ---
 
 ```yaml
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 ```
-**Purpose:** Clones repository code  
-**Behavior:** Checks out the commit that triggered the workflow
+**Purpose:** Downloads your repository code to the runner  
+**What it does:**  
+1. Clones git repository
+2. Checks out the commit that triggered the workflow
+3. Makes code available in runner's workspace
+
+**Default behavior:**  
+- Shallow clone (only latest commit)
+- Faster than full clone
+- Sufficient for most CI needs
+
+**Full history clone (if needed):**
+```yaml
+- uses: actions/checkout@v4
+  with:
+    fetch-depth: 0  # All commits
+```
 
 ---
 
 ```yaml
-      - uses: actions/setup-node@v4
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
 ```
-**Purpose:** Installs Node.js 20 with npm caching  
-**Cache key:** Based on `package-lock.json` hash  
-**Cache hit:** Restores node_modules instantly  
-**Cache miss:** Downloads dependencies (first run or after package changes)
+**Purpose:** Installs Node.js 20 and configures npm caching  
+**Line-by-line breakdown:**
+
+- **`uses: actions/setup-node@v4`** - GitHub's official Node.js setup action
+- **`node-version: '20'`** - Installs Node.js version 20 (LTS)
+- **`cache: 'npm'`** - Enables automatic npm cache
+
+**How caching works:**
+1. **First run:** Downloads dependencies, caches `node_modules`
+2. **Second run:** Restores from cache (90% faster)
+3. **Cache key:** Based on `package-lock.json` hash
+4. **Cache invalidation:** Automatic when package-lock.json changes
+
+**Time savings:**  
+- Without cache: 2-5 minutes for `npm ci`
+- With cache: 10-30 seconds
 
 ---
 
 ```yaml
       - name: Cache Playwright browsers
-        id: cache-browsers
         uses: actions/cache@v4
         with:
           path: |
@@ -772,34 +728,28 @@ const isCI = process.env.CI === 'true';
             browsers-${{ runner.os }}-
 ```
 **Purpose:** Caches Playwright browser binaries for faster runs  
-**Line-by-line:**
+**Line-by-line breakdown:**
 
-**`id: cache-browsers`** - Unique identifier for this step  
-**`uses: actions/cache@v4`** - GitHub's caching action  
-**`path: ~/.cache/ms-playwright`** - Where Playwright stores browsers on Linux  
-**`key:`** - Unique cache identifier  
-- `browsers-Linux-abc123def456` (hash of package-lock.json)  
-- Changes when Playwright version updates  
-**`restore-keys:`** - Fallback keys if exact match not found  
-- Tries `browsers-Linux-` (any previous browser cache)  
-- Partial matches speed up downloads
+- **`uses: actions/cache@v4`** - GitHub's caching action
+- **`path:`** - Directory to cache
+  - **`~/.cache/ms-playwright`** - Where Playwright stores browsers on Linux
+- **`key:`** - Unique cache identifier
+  - **`browsers-`** - Cache prefix
+  - **`${{ runner.os }}`** - Operating system (Linux)
+  - **`${{ hashFiles('package-lock.json') }}`** - Hash of package-lock.json
+  - **Full example:** "browsers-Linux-abc123def456"
+- **`restore-keys:`** - Fallback keys if exact match not found
+  - **`browsers-${{ runner.os }}-`** - Any previous browser cache for this OS
 
 **Cache behavior:**
 1. **First run:** No cache → Downloads browsers (~500MB, 3-5 min)
 2. **Second run:** Cache hit → Instant restore
 3. **After Playwright update:** Cache miss → Downloads new version
 
-**Cache output:**
-```yaml
-steps.cache-browsers.outputs.cache-hit  # 'true' or 'false'
-```
-
-**Conditional browser install:**
-```yaml
-- name: Install browsers only if cache miss
-  if: steps.cache-browsers.outputs.cache-hit != 'true'
-  run: npx playwright install --with-deps
-```
+**Why this matters:**  
+- Browsers are large (~500MB total)
+- Downloading every run wastes time and bandwidth
+- Cache reduces run time by 3-5 minutes
 
 ---
 
@@ -807,125 +757,208 @@ steps.cache-browsers.outputs.cache-hit  # 'true' or 'false'
       - name: Install dependencies
         run: npm ci
 ```
-**Purpose:** Installs project dependencies from package-lock.json  
-**Speed:** Fast due to npm cache from setup-node step  
-**Reliability:** Fails if package.json and package-lock.json mismatch
+**Purpose:** Installs exact dependencies from package-lock.json  
+**What it does:**  
+1. Deletes existing `node_modules` (if any)
+2. Reads `package-lock.json`
+3. Downloads exact versions specified
+4. Installs to `node_modules`
+
+**Why `npm ci` instead of `npm install`:**
+- **Faster:** 10-50% speed improvement
+- **More reliable:** Reproducible builds
+- **Stricter:** Fails if package.json and package-lock.json mismatch
+- **Cleaner:** Always starts fresh
+
+**Speed with cache:**  
+- First run: 2-5 minutes
+- Cached runs: 10-30 seconds
 
 ---
 
 ```yaml
-      - name: Install Playwright browsers (with system deps)
-        run: |
-          npx playwright install --with-deps || npx playwright install
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
 ```
-**Purpose:** Ensures browsers are installed with fallback  
-**Line-by-line:**
+**Purpose:** Downloads Playwright browser binaries and system dependencies  
+**What it installs:**  
+- Chromium browser binary (~150MB)
+- Firefox browser binary (~100MB)
+- WebKit browser binary (~100MB)
+- System libraries (libgbm, libx11, fonts, etc.)
 
-**`run: |`** - Multi-line shell script  
-**`npx playwright install --with-deps`** - Primary command  
-- Installs browsers + system dependencies  
-- May fail on some systems due to permission issues  
-**`||`** - Shell OR operator (fallback)  
-**`npx playwright install`** - Fallback command  
-- Installs only browsers (no system deps)  
-- More likely to succeed
+**Flags explained:**
+- **`npx playwright install`** - Installs browser binaries only
+- **`--with-deps`** - Also installs OS-level dependencies
 
-**Why fallback needed:**  
-- Some systems lack sudo access  
-- System deps may already be installed  
-- Ensures workflow doesn't fail unnecessarily
+**Where installed:**  
+- Browsers: `~/.cache/ms-playwright/`
+- System deps: System-wide (requires sudo on first install)
+
+**First run vs cached:**
+- First run: 3-5 minutes (downloads ~500MB)
+- Cached run: Instant (browsers already present)
+
+---
+
+```yaml
+      - name: Run Smoke Tests
+        run: npm run test:smoke
+```
+**Purpose:** Executes the smoke test suite  
+**What it does:**  
+1. Runs the script defined in package.json: `"test:smoke": "playwright test --config=playwright.smoke.config.js"`
+2. Playwright reads `playwright.smoke.config.js`
+3. Discovers test files matching config patterns
+4. Launches browsers
+5. Runs tests in parallel (based on config)
+6. Generates reports (HTML, Allure, XML)
+7. Exits with code 0 (pass) or 1 (fail)
+
+**Output locations:**
+- `playwright-report/` - HTML report
+- `test-results/` - Screenshots, videos, traces
+- `allure-results/` - Allure JSON results
+- `xml-reports/` - JUnit XML reports
 
 **Exit codes:**
-- First command succeeds → Second command skipped
-- First command fails → Second command runs
-- Both fail → Step fails
+- `0` = All tests passed (workflow succeeds)
+- `1` = One or more tests failed (workflow fails)
 
 ---
 
 ```yaml
-      - name: Run ${{ matrix.suite }} tests
-        run: npm run test:${{ matrix.suite }} -- --shard=${{ matrix.shard }}/4
-```
-**Purpose:** Executes test suite with sharding  
-**Dynamic command examples:**
-```bash
-# Matrix: suite=smoke, shard=1
-npm run test:smoke -- --shard=1/4
-
-# Matrix: suite=e2e, shard=3
-npm run test:e2e -- --shard=3/4
-
-# Matrix: suite=claims, shard=4
-npm run test:claims -- --shard=4/4
-```
-
-**How sharding works:**
-1. Playwright discovers all tests in suite
-2. Divides tests into 4 equal groups
-3. Runs only the assigned shard's tests
-4. Example: 100 tests → Shard 1 runs tests 1-25, Shard 2 runs 26-50, etc.
-
-**Package.json script:**
-```json
-"test:smoke": "playwright test --config=playwright.smoke.config.js"
-```
-
-**Final executed command:**
-```bash
-playwright test --config=playwright.smoke.config.js --shard=1/4
-```
-
-**Benefits of sharding:**
-- 4x faster execution (parallel)
-- Better resource utilization
-- Faster feedback on failures
-
----
-
-```yaml
-      - name: Upload artifacts (${{ matrix.suite }})
+      - name: Upload test artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.suite }}-artifacts
+          name: smoke-test-results
           path: |
             playwright-report/**
             test-results/**
             blob-report/**
             allure-results/**
+            xml-reports/**
           if-no-files-found: ignore
           retention-days: 7
 ```
-**Purpose:** Uploads test results for each suite/shard  
-**Line-by-line:**
+**Purpose:** Saves test results for download and analysis  
+**Line-by-line breakdown:**
 
-**`if: always()`** - Runs even if tests failed  
-**`name: ${{ matrix.suite }}-artifacts`** - Dynamic artifact name  
-- Examples: "smoke-artifacts", "e2e-artifacts"  
-- Each suite creates separate artifact  
-**`path:`** - Directories to include  
-**`if-no-files-found: ignore`** - Don't fail if directory missing  
-**`retention-days: 7`** - Auto-delete after 7 days (saves storage)
+- **`if: always()`** - Runs this step even if previous steps failed
+  - Ensures artifacts are uploaded even when tests fail
+  - Alternative conditions: `if: failure()`, `if: success()`
 
-**Artifact structure:**
+- **`uses: actions/upload-artifact@v4`** - GitHub's artifact upload action
+  - Stores files in GitHub's artifact storage
+  - Accessible via Actions UI → Workflow run → Artifacts
+
+- **`name: smoke-test-results`** - Artifact archive name
+  - Appears as "smoke-test-results.zip" in download
+  - Must be unique per workflow run
+
+- **`path: |`** - Multi-line list of files/directories to include
+  - **`playwright-report/**`** - HTML test report
+  - **`test-results/**`** - Screenshots, videos, traces
+  - **`blob-report/**`** - Binary report data
+  - **`allure-results/**`** - Allure framework results
+  - **`xml-reports/**`** - JUnit XML reports
+  - **`**`** means "all files recursively"
+
+- **`if-no-files-found: ignore`** - Don't fail if some directories don't exist
+  - Alternative: `warn` (shows warning), `error` (fails step)
+  - Useful when different test runs produce different artifacts
+
+- **`retention-days: 7`** - Keep artifacts for 7 days
+  - Default is 90 days
+  - Shorter retention saves storage costs
+  - Adjust based on your needs
+
+**How to download artifacts:**
+1. Go to workflow run in GitHub Actions
+2. Scroll to "Artifacts" section at bottom
+3. Click "smoke-test-results" to download ZIP
+4. Extract and open `playwright-report/index.html` in browser
+
+---
+
+### E2E Tests Workflow
+
+**File:** `.github/workflows/e2e-tests.yml`
+
+This workflow runs comprehensive end-to-end tests. The structure is identical to smoke tests with these key differences:
+
+**Differences from Smoke Tests:**
+
+1. **Timeout:** 60 minutes (vs 30 for smoke)
+```yaml
+timeout-minutes: 60  # E2E tests take longer
 ```
-smoke-artifacts.zip
-├── playwright-report/
-│   └── index.html
-├── test-results/
-│   ├── screenshots/
-│   └── videos/
-├── blob-report/
-└── allure-results/
+
+2. **Test paths:** Points to e2e test directory
+```yaml
+paths:
+  - 'src/tests/testsuites/e2e/**'  # E2E test location
+  - 'playwright.e2e.config.js'     # E2E config
 ```
 
-**Download location:** GitHub Actions → Workflow run → Artifacts section
+3. **npm script:** Runs e2e tests
+```yaml
+run: npm run test:e2e
+```
+
+4. **Artifact name:** Different artifact name
+```yaml
+name: e2e-test-results
+```
+
+All other configuration (runner selection, caching, steps) remains the same.
+
+---
+
+### Claims Tests Workflow
+
+**File:** `.github/workflows/claims-tests.yml`
+
+This workflow runs claims-specific tests on the **azupr-reg1** runner (for longer-running tests).
+
+**Key Differences from Smoke/E2E:**
+
+1. **Runner:** Uses azupr-reg1 (long-running tests)
+```yaml
+runs-on: [self-hosted, Linux, X64, azupr-reg1]
+```
+
+2. **Timeout:** 60 minutes (can be increased if needed)
+```yaml
+timeout-minutes: 60
+```
+
+3. **Test paths:** Points to claims test directory
+```yaml
+paths:
+  - 'src/tests/testsuites/claims/**'
+  - 'playwright.claims.config.js'
+```
+
+4. **npm script:** Runs claims tests
+```yaml
+run: npm run test:claims
+```
+
+**Why azupr-reg1:**
+- Claims tests typically take longer to execute
+- May involve complex business logic testing
+- Requires more resources
+- Separates long-running tests from quick smoke/e2e tests
 
 ---
 
 ## Package.json Scripts Explained
 
-Your `package.json` defines test commands that workflows execute:
+Your `package.json` defines test commands that workflows execute. Here's how they work:
+
+### Current Test Scripts
 
 ```json
 {
@@ -947,9 +980,9 @@ playwright test --config=<config-file>
 ```
 
 **What each part does:**
-- `playwright test` - Playwright CLI test runner
-- `--config=` - Specifies configuration file
-- `playwright.smoke.config.js` - Suite-specific config
+- **`playwright test`** - Playwright CLI test runner
+- **`--config=`** - Specifies configuration file
+- **`playwright.smoke.config.js`** - Suite-specific config
 
 ### Configuration Files
 
@@ -980,36 +1013,15 @@ export default defineConfig({
 
 **Key configuration options:**
 
-**`testDir`** - Directory containing test files  
-**`timeout`** - Maximum time per test (milliseconds)  
-**`retries`** - Number of retry attempts for failed tests  
-**`workers`** - Parallel test execution (4 = run 4 tests simultaneously)  
-**`reporter`** - Output formats (HTML, Allure, JUnit XML)  
-**`use.baseURL`** - Base URL for navigation (e.g., `page.goto('/')`)  
-**`use.screenshot`** - When to capture screenshots  
-**`use.video`** - When to record videos  
-**`use.trace`** - When to capture traces (for debugging)
-
-### Adding New Test Suites
-
-To add a new test suite (e.g., "payments"):
-
-1. **Create config file:** `playwright.payments.config.js`
-2. **Add npm script to package.json:**
-```json
-"test:payments": "playwright test --config=playwright.payments.config.js"
-```
-3. **Update workflow:** Add "payments" to test-suite.yml options
-```yaml
-options:
-  - smoke
-  - e2e
-  - claims
-  - discount
-  - invoice
-  - payments  # New suite
-  - all
-```
+- **`testDir`** - Directory containing test files
+- **`timeout`** - Maximum time per test (milliseconds)
+- **`retries`** - Number of retry attempts for failed tests
+- **`workers`** - Parallel test execution (4 = run 4 tests simultaneously)
+- **`reporter`** - Output formats (HTML, Allure, JUnit XML)
+- **`use.baseURL`** - Base URL for navigation (e.g., `page.goto('/')`)
+- **`use.screenshot`** - When to capture screenshots
+- **`use.video`** - When to record videos
+- **`use.trace`** - When to capture traces (for debugging)
 
 ---
 
@@ -1030,10 +1042,13 @@ sudo ./svc.sh status
 # Should show: "Active: active (running)"
 ```
 
-2. **Check runner labels:**
-```bash
-# In GitHub: Settings → Actions → Runners
-# Verify labels include: self-hosted, Linux, X64, colo
+2. **Check runner labels match workflow:**
+```yaml
+# In workflow file
+runs-on: [self-hosted, Linux, X64, azupr-prd2]
+
+# In GitHub Settings → Actions → Runners
+# Verify runner has ALL these labels
 ```
 
 3. **Restart runner service:**
@@ -1042,9 +1057,10 @@ sudo ./svc.sh stop
 sudo ./svc.sh start
 ```
 
-4. **Check workflow runs-on matches runner labels:**
-```yaml
-runs-on: [self-hosted, Linux, X64, colo]  # Must match exactly
+4. **Check runner logs:**
+```bash
+# View runner logs
+sudo journalctl -u actions.runner.* -f
 ```
 
 ---
@@ -1127,7 +1143,7 @@ use: {
 **Solutions:**
 
 1. **Verify report directories exist:**
-```bash
+```yaml
 # Add debug step before upload
 - name: List report directories
   run: |
@@ -1152,68 +1168,7 @@ reporter: [
 
 ---
 
-### Issue 5: Sharding Not Working
-
-**Symptoms:**
-- All shards run same tests
-- Tests run multiple times
-
-**Solutions:**
-
-1. **Verify shard syntax:**
-```bash
-# Correct
-npm run test:smoke -- --shard=1/4
-
-# Incorrect (missing --)
-npm run test:smoke --shard=1/4
-```
-
-2. **Check Playwright version:**
-```bash
-# Sharding requires Playwright 1.30+
-npx playwright --version
-```
-
-3. **Ensure tests are discoverable:**
-```javascript
-// In config
-testDir: './src/tests/testsuites/smoke',
-testMatch: '**/*.spec.ts',  // Pattern to find tests
-```
-
----
-
-### Issue 6: Concurrency Conflicts
-
-**Symptoms:**
-- Jobs cancelled unexpectedly
-- "Cancelled by concurrency group"
-
-**Solutions:**
-
-1. **Adjust concurrency group:**
-```yaml
-concurrency:
-  group: suite-${{ matrix.suite }}-${{ github.ref }}-${{ matrix.shard }}
-  cancel-in-progress: true
-```
-
-2. **Disable for debugging:**
-```yaml
-# Temporarily remove concurrency block
-# concurrency:
-#   group: ...
-```
-
-3. **Use unique groups per shard:**
-```yaml
-group: ${{ github.workflow }}-${{ matrix.suite }}-shard-${{ matrix.shard }}-${{ github.ref }}
-```
-
----
-
-### Issue 7: npm ci Fails
+### Issue 5: npm ci Fails
 
 **Symptoms:**
 - "package-lock.json out of sync"
@@ -1228,18 +1183,48 @@ rm package-lock.json
 npm install
 git add package-lock.json
 git commit -m "Regenerate package-lock.json"
+git push
 ```
 
-2. **Use npm install instead (temporary):**
+2. **Clear npm cache on runner:**
+```bash
+# On runner machine
+npm cache clean --force
+```
+
+3. **Use npm install instead (temporary):**
 ```yaml
 - name: Install dependencies
   run: npm install  # Less strict than npm ci
 ```
 
-3. **Clear npm cache:**
-```bash
-# On runner
-npm cache clean --force
+---
+
+### Issue 6: Workflow Cancelled Unexpectedly
+
+**Symptoms:**
+- Jobs cancelled with "Cancelled by concurrency group"
+
+**Solutions:**
+
+1. **Check concurrency configuration:**
+```yaml
+concurrency:
+  group: smoke-tests-${{ github.ref }}
+  cancel-in-progress: true  # This cancels previous runs
+```
+
+2. **Disable for debugging:**
+```yaml
+# Temporarily comment out concurrency block
+# concurrency:
+#   group: ...
+```
+
+3. **Use unique groups per run:**
+```yaml
+group: ${{ github.workflow }}-${{ github.run_id }}
+cancel-in-progress: false
 ```
 
 ---
@@ -1304,7 +1289,7 @@ on:
             "type": "section",
             "text": {
               "type": "mrkdwn",
-              "text": "*Workflow:* ${{ github.workflow }}\n*Suite:* ${{ matrix.suite }}\n*Branch:* ${{ github.ref }}\n*Run:* <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Details>"
+              "text": "*Workflow:* ${{ github.workflow }}\n*Environment:* ${{ github.event.inputs.environment }}\n*Branch:* ${{ github.ref }}\n*Run:* <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Details>"
             }
           }
         ]
@@ -1345,81 +1330,6 @@ on:
 
 ---
 
-### Adding Multiple Environments
-
-**Create GitHub Environments:**
-
-1. Settings → Environments → New environment
-2. Create: QA, UAT, PROD
-3. Add environment-specific secrets:
-   - QA: `QA_BASE_URL`, `QA_API_KEY`
-   - UAT: `UAT_BASE_URL`, `UAT_API_KEY`
-   - PROD: `PROD_BASE_URL`, `PROD_API_KEY`
-
-**Add protection rules:**
-- PROD: Require approval before deployment
-- UAT: Restrict to specific branches
-
-**Access in workflow:**
-```yaml
-environment:
-  name: ${{ github.event.inputs.environment }}
-  
-steps:
-  - name: Run tests
-    env:
-      BASE_URL: ${{ secrets.BASE_URL }}  # Auto-loads from selected environment
-      API_KEY: ${{ secrets.API_KEY }}
-```
-
----
-
-### Adding Allure Report Publishing
-
-**1. Generate Allure report:**
-```yaml
-- name: Generate Allure Report
-  if: always()
-  run: npx allure generate allure-results -o allure-report --clean
-```
-
-**2. Deploy to GitHub Pages:**
-```yaml
-- name: Deploy Allure Report to GitHub Pages
-  if: always()
-  uses: peaceiris/actions-gh-pages@v3
-  with:
-    github_token: ${{ secrets.GITHUB_TOKEN }}
-    publish_dir: ./allure-report
-    destination_dir: reports/${{ github.run_number }}
-```
-
-**3. Access report:**
-- URL: `https://YOUR-ORG.github.io/YOUR-REPO/reports/RUN_NUMBER`
-
----
-
-### Adding Performance Metrics
-
-**Track test execution time:**
-
-```yaml
-- name: Run tests with timing
-  id: test-run
-  run: |
-    START_TIME=$(date +%s)
-    npm run test:${{ matrix.suite }} -- --shard=${{ matrix.shard }}/4
-    END_TIME=$(date +%s)
-    DURATION=$((END_TIME - START_TIME))
-    echo "duration=$DURATION" >> $GITHUB_OUTPUT
-
-- name: Report Duration
-  run: |
-    echo "Tests completed in ${{ steps.test-run.outputs.duration }} seconds"
-```
-
----
-
 ### Adding Retry Logic for Flaky Tests
 
 **In Playwright config:**
@@ -1449,7 +1359,10 @@ export default defineConfig({
 ```
 
 ---
-### Quick Reference Commands
+
+## Quick Reference
+
+### Common Commands
 
 **Start runner:**
 ```bash
@@ -1469,8 +1382,33 @@ npx playwright install --with-deps
 **Run tests locally:**
 ```bash
 npm run test:smoke
-npm run test:e2e -- --shard=1/4
+npm run test:e2e
+npm run test:claims
 ```
 
 **Trigger workflow:**
 - GitHub → Actions → Select workflow → Run workflow
+
+---
+
+## Additional Resources
+
+For more detailed guides, see:
+
+- **[CREATE_NEW_WORKFLOW_GUIDE.md](CREATE_NEW_WORKFLOW_GUIDE.md)** - Step-by-step guide for creating new workflows
+- **[WORKFLOWS_SUMMARY.md](WORKFLOWS_SUMMARY.md)** - Overview of all configured workflows
+
+---
+
+## Summary
+
+This guide covered:
+
+✅ **Azure Self-Hosted Runner Setup** - How to configure azupr-prd2 and azupr-reg1 runners  
+✅ **Workflow Architecture** - 5 separate workflows for different test suites  
+✅ **Creating New Workflows** - Step-by-step template and customization guide  
+✅ **Detailed Explanations** - Line-by-line breakdown of every YAML configuration  
+✅ **Troubleshooting** - Common issues and solutions  
+✅ **Extensions** - How to add notifications, scheduling, and more
+
+You now have everything needed to understand, implement, modify, and extend GitHub Actions workflows for Playwright test automation using Azure self-hosted runners.
