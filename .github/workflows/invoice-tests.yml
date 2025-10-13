@@ -40,7 +40,7 @@ on:
 jobs:
   invoice-tests:
     name: Invoice Tests - ${{ github.event.inputs.environment || 'QA' }}
-    runs-on: [self-hosted, Linux, X64, azupr-reg1]
+    runs-on: [self-hosted, Linux, X64,gemini-qua,gmnupr-qua]
     environment:
       name: ${{ github.event.inputs.environment || 'QA' }}
     env:
@@ -54,35 +54,33 @@ jobs:
         with:
           ref: ${{ github.event.inputs.branch || github.ref }}
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: Cache Playwright browsers
-        id: cache-browsers
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cache/ms-playwright
-          key: browsers-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-          restore-keys: |
-            browsers-${{ runner.os }}-
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
-
-      - name: Run Invoice Tests
+      - name: Build Docker image
         run: |
-          if [ -n "${{ github.event.inputs.test_file }}" ]; then
-            npx playwright test ${{ github.event.inputs.test_file }} --config=playwright.invoice.config.js
-          else
-            npm run test:invoice
-          fi
+          docker build -t playwright-invoice-tests:${{ github.run_id }} .
+
+      - name: Run Invoice Tests in Docker
+        run: |
+          docker run --rm \
+            --name playwright-invoice-${{ github.run_id }} \
+            -e APP_ENV=${{ github.event.inputs.environment || 'QA' }} \
+            -e TEST_FILE="${{ github.event.inputs.test_file }}" \
+            -e CONFIG_FILE="playwright.invoice.config.js" \
+            -e TEST_COMMAND="test:invoice" \
+            -e QA_URL="${{ secrets.QA_URL }}" \
+            -e DEV_URL="${{ secrets.DEV_URL }}" \
+            -e PP1_URL="${{ secrets.PP1_URL }}" \
+            -e PP2_URL="${{ secrets.PP2_URL }}" \
+            -v $(pwd)/playwright-report:/app/playwright-report \
+            -v $(pwd)/test-results:/app/test-results \
+            -v $(pwd)/blob-report:/app/blob-report \
+            -v $(pwd)/allure-results:/app/allure-results \
+            -v $(pwd)/xml-reports:/app/xml-reports \
+            playwright-invoice-tests:${{ github.run_id }}
+
+      - name: Cleanup Docker image
+        if: always()
+        run: |
+          docker rmi playwright-invoice-tests:${{ github.run_id }} || true
 
       - name: Upload test artifacts
         if: always()
