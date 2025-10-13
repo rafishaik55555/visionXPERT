@@ -46,7 +46,7 @@ export class InvoicePage {
     this.totalPaidAmount = this.page.locator('(//div[@id="invoice-table"]/following-sibling::div//span[text()="Total"]/parent::div/following-sibling::div//span)[10]');
     this.productCodeTextField = this.page.locator('(//div[@class="ag-center-cols-container"]//span[contains(@id, "cell-procedureProductCodes")]//input)[1]');
     this.insuranceDxDropdown = this.page.locator('(//div[@col-id="insuranceDx"]//input)[2]');
-    this.usualCustFeeInput = this.page.locator('(//div[@col-id="usualAndCustomaryFee"]//input)[2]');
+    this.usualCustFeeInput = this.page.locator('//div[@class="ag-center-cols-container"]//div[contains(@col-id, "usualAndCustomaryFee")]//input');
     this.insuranceResponsibilityButton = this.page.locator('(//div[@col-id="insuranceResponsibility"]//input)[2]');
     this.insAdjustmentLabel = this.page.locator('(//div[@col-id="insuranceAdjustments"]//span)[2]');
     this.expandCollapseInvoiceButton = this.page.locator('//div[@col-id="toogleAccordion" and @role="gridcell"]');
@@ -356,7 +356,7 @@ export class InvoicePage {
   async setProductCodeAndProcedureByIndex(productCode: string, procedure: string, itemNumber: string) {
     const productCodeElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[1]//input)['${itemNumber}']`).first();
     const procedureElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[2]//input)['${itemNumber}']`).first();
-    await productCodeElem.waitFor({ state: 'attached' });
+    // await productCodeElem.waitFor({ state: 'attached' });
     await productCodeElem.pressSequentially(productCode, { delay: 100 });
     await productCodeElem.press('ArrowDown');
     await productCodeElem.press('Enter');
@@ -671,4 +671,12 @@ export class InvoicePage {
     const text = await this.totalInvoicePatientBalance.innerText();
     return text?.trim() ?? '';
   }
+
+  async inputUsualCustFee(productPrice: string) {
+    const element = this.usualCustFeeInput;
+    await element.click();
+    await element.fill(productPrice);
+    await element.press('Enter');
+  }
+
 }
