@@ -27,6 +27,7 @@ test.describe('Claims > Verify a claim is submitted successfully when the claim 
     const insuranceId = randomDataGenerator.generateRandomNumber();
     let procedure = '';
     let provider = '';
+    let productPrice = 0;
 
     await test.step('Login to application', async () => {
       await loginPage.navigate();
@@ -36,6 +37,7 @@ test.describe('Claims > Verify a claim is submitted successfully when the claim 
       const product = serviceProducts.Service1;
       procedure = product.ProductName;
       provider = product.Provider;
+      productPrice = product.ProductPrice;
     });
 
     await test.step('Go to Settings and Enable Drop to Paper option', async () => {
@@ -49,8 +51,8 @@ test.describe('Claims > Verify a claim is submitted successfully when the claim 
 
     await test.step('Create new patient', async () => {
       await leftPanelPage.click_patient_button();
-      await headerPage.click_searchPatient_link();
-      await headerPage.set_searchPatient_textBox('test');
+      // await headerPage.click_searchPatient_link();
+      // await headerPage.set_searchPatient_textBox('test');
       await patientSearchPage.click_newPatient_button();
       await patientUiHelper.createPatientFromObject(patient);
     });
@@ -63,12 +65,12 @@ test.describe('Claims > Verify a claim is submitted successfully when the claim 
       await patientViewPage.click_patientName_link(patient.firstName + ' ' + patient.lastName);
       await patientModalPage.click_insurance_button();
       await patientModalPage.click_add_insurance_button();
-      await patientModalPage.select_carrier_dropDown('ENV TESTPAYER');
+      await patientModalPage.select_carrier_dropDown('ENVTESTPAYER2');
       await patientModalPage.select_classification_dropDown('Primary');
       await patientModalPage.input_insuranceId_field(insuranceId);
       await patientModalPage.select_insurancePartyContact_dropDown('Self');
       await patientModalPage.click_save_button();
-      await patientModalPage.click_close_button();
+      await patientModalPage.click_cancel_button();
     });
 
     await test.step('Create new invoice with professional service', async () => {
@@ -77,9 +79,10 @@ test.describe('Claims > Verify a claim is submitted successfully when the claim 
       await invoicePage.clickAddProfessionalService();
       await page.waitForTimeout(2000);
       await invoicePage.setProductCodeAndProcedureByIndex(procedure, provider, '1');
+      await invoicePage.inputUsualCustFee(productPrice.toString());
       await invoicePage.setInsuranceDx('ENV TESTPAYER88 (Primary)');
       await page.waitForTimeout(2000);
-      await invoicePage.setInsuranceResponsibility('200');
+      await invoicePage.setInsuranceResponsibility('100');
 
       await invoicePage.clickDiagnosisCodesModifiersLink();
       await diagnosisCodesModifiersModalPage.click_diagnosisCodeA_button();
