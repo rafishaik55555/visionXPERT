@@ -1,0 +1,99 @@
+name: Invoice Tests
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branch to run tests from'
+        required: false
+        default: 'master'
+        type: string
+      environment:
+        description: 'Environment to run tests against'
+        required: true
+        default: 'QA'
+        type: choice
+        options:
+          - QA
+          - DEV
+          - PP1
+          - PP2
+          - UAT
+      test_file:
+        description: 'Specific test file to run (leave empty for all invoice tests)'
+        required: false
+        type: string
+  push:
+    branches: [master, main]
+    paths:
+      - 'src/tests/testsuites/invoice/**'
+      - 'playwright.invoice.config.js'
+      - 'package*.json'
+
+jobs:
+  invoice-tests:
+    name: Invoice Tests - ${{ github.event.inputs.environment || 'QA' }}
+    runs-on: [self-hosted, Linux, X64, azupr-reg1]
+    environment:
+      name: ${{ github.event.inputs.environment || 'QA' }}
+    env:
+      CI: true
+      APP_ENV: ${{ github.event.inputs.environment || 'QA' }}
+    timeout-minutes: 60
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.branch || github.ref }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Cache Playwright browsers
+        id: cache-browsers
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+          key: browsers-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            browsers-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Invoice Tests
+        run: |
+          if [ -n "${{ github.event.inputs.test_file }}" ]; then
+            npx playwright test ${{ github.event.inputs.test_file }} --config=playwright.invoice.config.js
+          else
+            npm run test:invoice
+          fi
+
+      - name: Upload test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: invoice-test-results-${{ github.run_number }}-${{ github.event.inputs.environment || 'QA' }}
+          path: |
+            playwright-report/**
+            test-results/**
+            blob-report/**
+            allure-results/**
+            xml-reports/**
+          if-no-files-found: ignore
+          retention-days: 7

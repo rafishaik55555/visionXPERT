@@ -9,10 +9,23 @@ concurrency:
 
 on:
   workflow_dispatch: {}
+  push:
+    branches: [master, main, ci-cd-set-up]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - '**/*.ts'
+      - '**/*.tsx'
+      - 'package*.json'
+      - 'playwright*.config.*'
+  pull_request:
+    branches: [master, main, ci-cd-set-up]
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, colo]
+    env:
+      CI: true
     timeout-minutes: 60
     steps:
       - name: Checkout code
