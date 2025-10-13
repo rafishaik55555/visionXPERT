@@ -36,11 +36,6 @@ on:
       - 'src/tests/testsuites/claims/**'
       - 'playwright.claims.config.js'
       - 'package*.json'
-  pull_request:
-    branches: [master, main]
-    paths:
-      - 'src/tests/testsuites/claims/**'
-      - 'playwright.claims.config.js'
 
 jobs:
   claims-tests:

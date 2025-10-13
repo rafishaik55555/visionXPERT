@@ -36,11 +36,6 @@ on:
       - 'src/tests/testsuites/invoice/**'
       - 'playwright.invoice.config.js'
       - 'package*.json'
-  pull_request:
-    branches: [master, main]
-    paths:
-      - 'src/tests/testsuites/invoice/**'
-      - 'playwright.invoice.config.js'
 
 jobs:
   invoice-tests:

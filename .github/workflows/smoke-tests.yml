@@ -36,11 +36,6 @@ on:
       - 'src/tests/testsuites/smoke/**'
       - 'playwright.smoke.config.js'
       - 'package*.json'
-  pull_request:
-    branches: [master, main]
-    paths:
-      - 'src/tests/testsuites/smoke/**'
-      - 'playwright.smoke.config.js'
 
 jobs:
   smoke-tests:

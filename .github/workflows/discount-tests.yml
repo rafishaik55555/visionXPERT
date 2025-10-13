@@ -36,11 +36,6 @@ on:
       - 'src/tests/testsuites/discount/**'
       - 'playwright.discount.config.js'
       - 'package*.json'
-  pull_request:
-    branches: [master, main]
-    paths:
-      - 'src/tests/testsuites/discount/**'
-      - 'playwright.discount.config.js'
 
 jobs:
   discount-tests:

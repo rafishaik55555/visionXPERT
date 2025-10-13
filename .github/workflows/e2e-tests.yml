@@ -36,11 +36,6 @@ on:
       - 'src/tests/testsuites/e2e/**'
       - 'playwright.e2e.config.js'
       - 'package*.json'
-  pull_request:
-    branches: [master, main]
-    paths:
-      - 'src/tests/testsuites/e2e/**'
-      - 'playwright.e2e.config.js'
 
 jobs:
   e2e-tests:
