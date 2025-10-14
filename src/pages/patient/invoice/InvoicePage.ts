@@ -34,6 +34,7 @@ export class InvoicePage {
     this.addWriteOffButton = this.page.locator('button:has-text("Write Off")');
     this.addReturnButton = this.page.locator('button:has-text("Return")');
     this.addTransferResponsibilityButton = this.page.locator('button:has-text("Transfer Responsibility")');
+    this.clickRandomText = this.page.locator('//span[text()="Select additional items to add to the invoice"]');
 
     // ===== Invoice Table =====
     this.invoiceTable = this.page.locator('');
@@ -115,6 +116,7 @@ export class InvoicePage {
   private addWriteOffButton: Locator;
   private addReturnButton: Locator;
   private addTransferResponsibilityButton: Locator;
+  private clickRandomText: Locator;
 
   // ===== Invoice Table =====
   private invoiceTable: Locator;
@@ -278,6 +280,10 @@ export class InvoicePage {
     await this.postButton.click();
     const postedBadge = this.page.locator('//div[@id="invoicePage"]//span[text()="Posted"]');
     await postedBadge.waitFor({ state: 'visible' });
+  }
+
+  async clickRandomTextToActivatePostButton() { 
+    await this.clickRandomText.click();
   }
 
   async clickPayment() {
