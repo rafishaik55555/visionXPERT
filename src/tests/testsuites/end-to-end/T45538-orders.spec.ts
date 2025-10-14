@@ -1,7 +1,7 @@
 import { test, expect } from '@test-setup/BaseTest';
 import { eyeglassesOrderTestData } from 'src/tests/resources/test-data/rx-order/eyeglassesOrderTestData';
 
-test.describe('Verify user can successfully import products, create eyeglasses orders, and submit orders', { tag: '@smoke' }, () => {
+test.describe('Verify user can successfully import products, create eyeglasses orders, and submit orders', { tag: '@e2e' }, () => {
   test('[T46538]', async (
     {
       loginPage,

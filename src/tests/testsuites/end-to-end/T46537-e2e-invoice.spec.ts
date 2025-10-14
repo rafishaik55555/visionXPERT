@@ -45,7 +45,7 @@ test.describe('GEM-T46537 Invoice > Verify user can create new patient, appointm
   });
 });
 
-test.describe('GEM-T46538 Invoice > Verify user can search for booked appointment', { tag: '@smoke' }, () => {
+test.describe('GEM-T46538 Invoice > Verify user can search for booked appointment', { tag: '@e2e' }, () => {
   test('[T46538] Search and validate booked appointment', async ({
     loginPage,
     leftPanelPage,

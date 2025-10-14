@@ -2,7 +2,7 @@ import { test, expect } from '@test-setup/BaseTest';
 import { loadProduct } from '@config/utils/productLoader';
 import type { ServiceProductList } from '@config/types';
 
-test.describe('GEM-T55290 Transfers > Transfer PARTIAL amount from Patient to Insurance', { tag: '@smoke' }, () => {
+test.describe('GEM-T55290 Transfers > Transfer PARTIAL amount from Patient to Insurance', { tag: '@e2e' }, () => {
   test('[T55456]', async (
     {
       loginPage,
