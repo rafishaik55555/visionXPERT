@@ -57,6 +57,7 @@ jobs:
       - name: Create report directories
         run: |
           mkdir -p playwright-report test-results blob-report allure-results xml-reports
+          chmod -R 777 playwright-report test-results blob-report allure-results xml-reports
 
       - name: Build Docker image
         run: |
