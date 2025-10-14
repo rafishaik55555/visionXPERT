@@ -44,7 +44,7 @@ test.describe('E2E> Patients > New Patient > Verify Patient creation is successf
     // Add insurance
     await patientModalPage.click_insurance_button();
     await patientModalPage.click_add_insurance_button();
-    await patientModalPage.select_carrier_dropDown('ENV TESTPAYER');
+    await patientModalPage.select_carrier_dropDown('ENVTESTPAYER2');
     await patientModalPage.select_classification_dropDown('Primary');
     await patientModalPage.input_insuranceId_field('123456789');
     await patientModalPage.select_insurancePartyContact_dropDown('Self');
