@@ -109,6 +109,12 @@ export class PatientModalPage {
     await element.fill(String);
   }
 
+  generate_random_phone(): string {
+    const prefix = Math.floor(100 + Math.random() * 900);
+    const line = Math.floor(1000 + Math.random() * 9000);
+    return `341-${prefix}-${line}`;
+  }
+
   async click_add_insurance_button(): Promise<void> {
     const element = this.insuranceAddButton;
     await element.click();
