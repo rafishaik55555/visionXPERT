@@ -3,9 +3,11 @@ import { type Locator, type Page } from '@playwright/test';
 export class PatientSearchPage {
   private readonly newPatientButton: Locator;
   public readonly patientNameLink: Locator;
+  private readonly newPatientButtonUnderPatientSearchModal: Locator;
 
   constructor(private page: Page) {
-    this.newPatientButton = page.locator('//button[2][text()="New Patient"]');
+    this.newPatientButtonUnderPatientSearchModal = page.locator('(//button//span[text()="New Patient"])[2]');
+    this.newPatientButton = page.locator('//button//span[text()="New Patient"]');
     this.patientNameLink = page.locator('//span[contains(@class,"css-e3adjf")]').first();
   }
 
@@ -21,6 +23,11 @@ export class PatientSearchPage {
 
   async click_patientName_link_contains(fullName: string): Promise<void> {
     const element = this.page.locator(`(//span[text()="${fullName}"])[2]`);
+    await element.click();
+  }
+
+  async click_newPatient_button_underPatientSearchModal(): Promise<void> {
+    const element = this.newPatientButtonUnderPatientSearchModal;
     await element.click();
   }
 }

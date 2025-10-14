@@ -36,6 +36,7 @@ export class PatientModalPage {
   private readonly insurancePartyContactDropDown: Locator;
   private readonly insuranceButton: Locator;
   private readonly classificationDropDown: Locator;
+  private readonly cancelButton: Locator;
 
   // cofirmation page section
   private readonly patientSummaryButton: Locator;
@@ -76,20 +77,21 @@ export class PatientModalPage {
 
     this.carrierDropDown = page.locator('//div[@aria-labelledby="carrierDropDown"]');
     this.insuranceIdTextBox = page.locator('//input[@name="insuredId"]');
-    this.insuranceAddButton = page.locator('//button[text()="Add Insurance" ]').first();
+    this.insuranceAddButton = page.locator('//button//span[text()="Add Insurance"]').first();
     this.sexField = page.locator('(//span[text()="Sex"]/parent::label/parent::div/following-sibling::div/div)[1]');
     this.insurancePartyContactDropDown = page.locator('//span[text()="Insured Party Contact"]/parent::label/parent::div/following-sibling::div//div[@role="combobox"]');
     this.classificationDropDown = page.locator('//span[text()="Classification"]/parent::label/parent::div/following-sibling::div');
     /* footer's modal section */
-    this.saveButton = page.locator('//button[text()="Save"]');
+    this.saveButton = page.locator('//button//span[text()="Save"]');
     this.editButton = page.locator('//div[@class="css-i2t9cf"]/button[text()="Save"]');
     this.closeButton = page.locator('//button[@icon="CloseIcon"]');
+    this.cancelButton = page.locator('//button//span[text()="Cancel"]');
 
     /* left panel's modal section */
     this.insuranceButton = page.locator('//h4[text()="Insurance"]');
 
     // confirmation page section
-    this.patientSummaryButton = page.locator('//button[text()="Go to Patient Summary"]');
+    this.patientSummaryButton = page.locator('//button//span[text()="Go to Patient Summary"]');
   }
 
   async input_firstName_field(String: string): Promise<void> {
@@ -261,6 +263,11 @@ export class PatientModalPage {
 
   async click_insurance_button(): Promise<void> {
     const element = this.insuranceButton;
+    await element.click();
+  }
+
+  async click_cancel_button(): Promise<void> {
+    const element = this.cancelButton;
     await element.click();
   }
 }
