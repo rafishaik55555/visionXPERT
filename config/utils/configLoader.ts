@@ -29,3 +29,8 @@ export function loadConfig<T = any>(module: string): T {
   const raw = fs.readFileSync(filePath, 'utf-8');
   return JSON.parse(raw);
 }
+
+// Load helper configuration (Mailinator, etc.)
+export function getHelperConfig() {
+  return loadConfig('helper');
+}
