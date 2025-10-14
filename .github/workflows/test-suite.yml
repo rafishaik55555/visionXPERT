@@ -54,6 +54,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Create report directories
+        run: |
+          mkdir -p playwright-report test-results blob-report allure-results xml-reports
+
       - name: Build Docker image
         run: |
           docker build -t playwright-suite-${{ matrix.suite }}:${{ github.run_id }} .
@@ -70,6 +74,7 @@ jobs:
             -e DEV_URL="${{ secrets.DEV_URL }}" \
             -e PP1_URL="${{ secrets.PP1_URL }}" \
             -e PP2_URL="${{ secrets.PP2_URL }}" \
+            -e UAT_URL="${{ secrets.UAT_URL }}" \
             -v $(pwd)/playwright-report:/app/playwright-report \
             -v $(pwd)/test-results:/app/test-results \
             -v $(pwd)/blob-report:/app/blob-report \

@@ -141,7 +141,7 @@ export default defineConfig({
         viewport: { width: 1280, height: 800 },
         deviceScaleFactor: 1, // Zoom out by reducing the scale factor
         launchOptions: {
-          args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
+          args: [],
           headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }

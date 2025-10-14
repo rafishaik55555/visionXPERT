@@ -1,12 +1,13 @@
-// import { HELPERCONFIG } from 'environments/env-pp1';
 import { GetInboxRequest, GetMessageRequest, MailinatorClient } from 'mailinator-client';
+import { getHelperConfig } from '../../../config/utils/configLoader';
 
 // Replace with your Mailinator API token and inbox name
 export class Mailinator {
   private mailinatorClient: MailinatorClient;
 
   constructor() {
-    this.mailinatorClient = new MailinatorClient(HELPERCONFIG.Mailinator.Credentials.Token);
+    const helperConfig = getHelperConfig();
+    this.mailinatorClient = new MailinatorClient(helperConfig.Mailinator.Token);
   }
 
   async getInboxRequest(domainName: string): Promise<any> {

@@ -12,7 +12,7 @@ echo "=========================================="
 # Set BASE_URL based on environment
 case "$APP_ENV" in
   UAT)
-    export BASE_URL="https://uat-auth.visionx.solutions"
+    export BASE_URL="${UAT_URL}"
     echo "Using UAT URL: $BASE_URL"
     ;;
   PP1)
