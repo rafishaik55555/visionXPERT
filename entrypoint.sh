@@ -55,6 +55,9 @@ echo "=========================================="
 if [ -n "$TEST_FILE" ]; then
   echo "Running specific test file: $TEST_FILE"
   npx playwright test "$TEST_FILE" --config="$CONFIG_FILE"
+elif [ -n "$SHARD" ]; then
+  echo "Running test suite: $TEST_COMMAND with shard: $SHARD"
+  npm run "$TEST_COMMAND" -- --shard="$SHARD"
 else
   echo "Running test suite: $TEST_COMMAND"
   npm run "$TEST_COMMAND"

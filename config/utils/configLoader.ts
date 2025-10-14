@@ -8,11 +8,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Load environment-specific .env file (e.g., .env.uat)
-const testEnv = process.env.TEST_ENV || 'staging';
+// Use TEST_ENV if set, otherwise fall back to APP_ENV (used in Docker), then default to 'uat'
+const testEnv = process.env.TEST_ENV || process.env.APP_ENV?.toLowerCase() || 'uat';
 dotenv.config({ path: `config/.env.${testEnv}` });
 
 // Read ENV value used to load JSON configs
-const ENV = process.env.ENV || 'staging';
+// Use ENV if set, otherwise fall back to APP_ENV (used in Docker), then default to 'uat'
+const ENV = process.env.ENV || process.env.APP_ENV?.toLowerCase() || 'uat';
 
 // Expose base URL from .env
 export const BASE_URL = process.env.BASE_URL ?? '';

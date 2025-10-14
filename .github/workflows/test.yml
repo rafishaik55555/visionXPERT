@@ -8,7 +8,24 @@ concurrency:
   cancel-in-progress: true
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branch to run tests from'
+        required: false
+        default: 'master'
+        type: string
+      environment:
+        description: 'Environment to run tests against'
+        required: true
+        default: 'QA'
+        type: choice
+        options:
+          - QA
+          - DEV
+          - PP1
+          - PP2
+          - UAT
   push:
     branches: [master, main, ci-cd-set-up]
     paths:
@@ -18,42 +35,61 @@ on:
       - '**/*.tsx'
       - 'package*.json'
       - 'playwright*.config.*'
-  pull_request:
-    branches: [master, main, ci-cd-set-up]
 
 jobs:
   test:
+    name: E2E Tests - ${{ github.event.inputs.environment || 'QA' }}
     runs-on: [self-hosted, Linux, X64, colo]
+    environment:
+      name: ${{ github.event.inputs.environment || 'QA' }}
     env:
       CI: true
+      APP_ENV: ${{ github.event.inputs.environment || 'QA' }}
     timeout-minutes: 60
+    
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
+          ref: ${{ github.event.inputs.branch || github.ref }}
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Build Docker image
+        run: |
+          docker build -t playwright-tests:${{ github.run_id }} .
 
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps
+      - name: Run E2E Tests in Docker
+        run: |
+          docker run --rm \
+            --name playwright-tests-${{ github.run_id }} \
+            -e APP_ENV=${{ github.event.inputs.environment || 'QA' }} \
+            -e CONFIG_FILE="playwright.e2e.config.js" \
+            -e TEST_COMMAND="test:e2e" \
+            -e QA_URL="${{ secrets.QA_URL }}" \
+            -e DEV_URL="${{ secrets.DEV_URL }}" \
+            -e PP1_URL="${{ secrets.PP1_URL }}" \
+            -e PP2_URL="${{ secrets.PP2_URL }}" \
+            -v $(pwd)/playwright-report:/app/playwright-report \
+            -v $(pwd)/test-results:/app/test-results \
+            -v $(pwd)/blob-report:/app/blob-report \
+            -v $(pwd)/allure-results:/app/allure-results \
+            -v $(pwd)/xml-reports:/app/xml-reports \
+            playwright-tests:${{ github.run_id }}
 
-      - name: Run E2E Tests
-        run: npm run test:e2e
+      - name: Cleanup Docker image
+        if: always()
+        run: |
+          docker rmi playwright-tests:${{ github.run_id }} || true
 
-      - name: Upload test artifacts (if present)
+      - name: Upload test artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-artifacts
+          name: test-results-${{ github.run_number }}-${{ github.event.inputs.environment || 'QA' }}
           path: |
             playwright-report/**
             test-results/**
             blob-report/**
             allure-results/**
+            xml-reports/**
           if-no-files-found: ignore
+          retention-days: 7

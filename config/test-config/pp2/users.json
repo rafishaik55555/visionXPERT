@@ -1,0 +1,38 @@
+{
+  "SuperAdmin": {
+    "Organization": "",
+    "OrganizationId": "",
+    "Location": "",
+    "Username": "",
+    "Password": "",
+    "UserFirstName": "",
+    "UserLastName": ""
+  },
+  "OrgManager": {
+    "Organization": "QA Automation Test Org #1",
+    "OrganizationId": "200437",
+    "Location": "LOC1 AutomationTestOrg",
+    "Username": "cnorrisautomation@mailinator.com",
+    "Password": "Welcome2@#!",
+    "FirstName": "",
+    "LastName": ""
+  },
+  "Doctor": {
+    "Organization": "",
+    "OrganizationId": "",
+    "Location": "",
+    "Username": "",
+    "Password": "",
+    "FirstName": "",
+    "LastName": ""
+  },
+  "Technician": {
+    "Organization": "",
+    "OrganizationId": "",
+    "Location": "",
+    "Username": "",
+    "Password": "",
+    "FirstName": "",
+    "LastName": ""
+  }
+}
