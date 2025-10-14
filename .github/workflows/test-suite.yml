@@ -34,7 +34,6 @@ on:
 jobs:
   run:
     name: ${{ matrix.suite }} - shard ${{ matrix.shard }}/4
-    # Runs on corpbuild01 runner with 'colo' label
     runs-on: [self-hosted, Linux, X64, colo]
     environment:
       name: ${{ github.event.inputs.environment }}
@@ -50,28 +49,39 @@ jobs:
     env:
       APP_ENV: ${{ github.event.inputs.environment }}
       CI: true
+    
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-      - name: Cache Playwright browsers
-        id: cache-browsers
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cache/ms-playwright
-          key: browsers-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-          restore-keys: |
-            browsers-${{ runner.os }}-
-      - name: Install dependencies
-        run: npm ci
-      - name: Install Playwright browsers (with system deps)
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
         run: |
-          npx playwright install --with-deps || npx playwright install
-      - name: Run ${{ matrix.suite }} tests
-        run: npm run test:${{ matrix.suite }} -- --shard=${{ matrix.shard }}/4
+          docker build -t playwright-suite-${{ matrix.suite }}:${{ github.run_id }} .
+
+      - name: Run ${{ matrix.suite }} tests (shard ${{ matrix.shard }}/4) in Docker
+        run: |
+          docker run --rm \
+            --name playwright-${{ matrix.suite }}-shard-${{ matrix.shard }}-${{ github.run_id }} \
+            -e APP_ENV=${{ github.event.inputs.environment }} \
+            -e CONFIG_FILE="playwright.${{ matrix.suite }}.config.js" \
+            -e TEST_COMMAND="test:${{ matrix.suite }}" \
+            -e SHARD="${{ matrix.shard }}/4" \
+            -e QA_URL="${{ secrets.QA_URL }}" \
+            -e DEV_URL="${{ secrets.DEV_URL }}" \
+            -e PP1_URL="${{ secrets.PP1_URL }}" \
+            -e PP2_URL="${{ secrets.PP2_URL }}" \
+            -v $(pwd)/playwright-report:/app/playwright-report \
+            -v $(pwd)/test-results:/app/test-results \
+            -v $(pwd)/blob-report:/app/blob-report \
+            -v $(pwd)/allure-results:/app/allure-results \
+            -v $(pwd)/xml-reports:/app/xml-reports \
+            playwright-suite-${{ matrix.suite }}:${{ github.run_id }}
+
+      - name: Cleanup Docker image
+        if: always()
+        run: |
+          docker rmi playwright-suite-${{ matrix.suite }}:${{ github.run_id }} || true
+
       - name: Upload artifacts (${{ matrix.suite }})
         if: always()
         uses: actions/upload-artifact@v4
@@ -82,5 +92,6 @@ jobs:
             test-results/**
             blob-report/**
             allure-results/**
+            xml-reports/**
           if-no-files-found: ignore
           retention-days: 7
