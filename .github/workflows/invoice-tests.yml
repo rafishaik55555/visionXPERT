@@ -58,6 +58,11 @@ jobs:
         run: |
           docker build -t playwright-invoice-tests:${{ github.run_id }} .
 
+      - name: Create report directories
+        run: |
+          mkdir -p playwright-report test-results blob-report allure-results xml-reports
+          chmod -R 777 playwright-report test-results blob-report allure-results xml-reports
+
       - name: Run Invoice Tests in Docker
         run: |
           docker run --rm \
