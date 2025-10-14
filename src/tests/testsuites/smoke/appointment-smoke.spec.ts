@@ -48,7 +48,7 @@ test.describe('Verify user is able to schedule an appointment for a new patient'
   });
 });
 
-test.describe('Verify if user can search booking appointment successfully', { tag: '@smoke' }, () => {
+test.describe('Verify if user can search booking appointment successfully', { tag: '@e2e' }, () => {
   test('[T44901]', async (
     {
       loginPage,

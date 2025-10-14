@@ -2,7 +2,7 @@ import { test, expect } from '@test-setup/BaseTest';
 import { loadProduct } from '@config/utils/productLoader';
 import type { ServiceProductList } from '@config/types';
 
-test.describe('Adjustments > Verify when adjustments are added to a remittance that they are reflected on the invoice', { tag: '@smoke' }, () => {
+test.describe('Adjustments > Verify when adjustments are added to a remittance that they are reflected on the invoice', { tag: '@e2e' }, () => {
   test('[T45316]', async (
     {
       loginPage,

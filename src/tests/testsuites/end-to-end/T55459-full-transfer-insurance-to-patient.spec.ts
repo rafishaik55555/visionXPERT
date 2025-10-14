@@ -2,7 +2,7 @@ import { test, expect } from '@test-setup/BaseTest';
 import { loadProduct } from '@config/utils/productLoader';
 import type { ServiceProductList } from '@config/types';
 
-test.describe('Transfers > Transfer FULL amount from Insurance to Patient', { tag: '@smoke' }, () => {
+test.describe('Transfers > Transfer FULL amount from Insurance to Patient', { tag: '@e2e' }, () => {
   test('[T55459]', async (
     {
       loginPage,
