@@ -17,14 +17,12 @@ test.describe ('Payments > Cash > Verify balances after making a FULL payment wi
       headerPage,
       page
     }) => {
-      const patientFirstName = await randomDataGenerator.generateRandomFirstName();
-      const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
-      const patientDob = await randomDataGenerator.generateRandomBirthday();
+      const patient = randomDataGenerator.createRandomPatient();
 
       let procedure = '';
       let provider = '';
       let procedurePrice: number;
-
+     
       await test.step('Login to application', async () => {
         await loginPage.navigate();
         await loginPage.login();
@@ -38,18 +36,18 @@ test.describe ('Payments > Cash > Verify balances after making a FULL payment wi
       });
 
       await test.step('Create new patient', async () => {
-        await leftPanelPage.click_patient_button();
-        await headerPage.click_searchPatient_link();
-        await headerPage.set_searchPatient_textBox('test');
-        await patientSearchPage.click_newPatient_button();
-        await patientUiHelper.createPatient(patientFirstName, patientLastName, patientDob);
-      });
+      await leftPanelPage.click_patient_button();
+      await patientSearchPage.click_newPatient_button();
+      await patientUiHelper.createPatientFromObject(patient);
+    });
 
       await test.step('Create new invoice with professional service', async () => {
         await patientViewPage.click_invoice_button();
         await page.waitForTimeout(2000);
         await invoicePage.clickAddProfessionalService();
         await invoicePage.setProductCodeAndProcedureByIndex(procedure, provider, '1');
+        await invoicePage.inputUsualCustFee(procedurePrice.toString());
+        await invoicePage.clickRandomTextToActivatePostButton()
       });
 
       await test.step('Post Invoice', async () => {
