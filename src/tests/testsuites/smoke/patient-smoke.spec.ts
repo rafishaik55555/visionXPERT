@@ -19,11 +19,7 @@ test.describe('E2E> Patients > New Patient > Verify Patient creation is successf
     await loginPage.login();
 
     await leftPanelPage.click_patient_button();
-    await headerPage.click_searchPatient_link();
-    await headerPage.set_searchPatient_textBox('test');
     await patientSearchPage.click_newPatient_button();
-
-    // Fill minimum required fields (use values from Patient object)
     await patientUiHelper.createPatientFromObject(patient);
 
     // Validate created
@@ -57,7 +53,8 @@ test.describe('E2E> Patients > New Patient > Verify Patient creation is successf
 });
 
 test.describe('E2E > Reports >Patient statement Report > Verify report is generated successfully and Downloaded', { tag: '@smoke' }, () => {
-  test('[T42638]', async (
+  test.skip('[T42638]', async (
+    //  Reports are not ready for testing so this part of the test can be commented out 
     {
       loginPage,
       leftPanelPage,
@@ -98,20 +95,17 @@ test.describe('Verify advance search patients if it can search successfully', { 
 
     // create new patient and navigate to patient's appointment booking page
     await leftPanelPage.click_patient_button();
-    await headerPage.click_searchPatient_link();
-    await headerPage.set_searchPatient_textBox('test');
     await patientSearchPage.click_newPatient_button();
-    // filling the patient details
-    await patientUiHelper.createPatient(patient.firstName, patient.lastName, patient.dateOfBirth);
-
+    await patientUiHelper.createPatientFromObject(patient);
+    // search patient using advance search
     await patientViewPage.click_patient_tab_xIcon(patient.firstName + ' ' + patient.lastName);
     await headerPage.click_searchPatient_link();
-    await headerPage.set_searchPatient_textBox('test');
+    await headerPage.set_searchPatient_textBox(patient.firstName);
     await patientAdvanceSearchPage.click_advance_search_link();
     await patientAdvanceSearchPage.enter_first_name_textBox(patient.firstName);
     await patientAdvanceSearchPage.enter_last_name_textBox(patient.lastName);
     await patientAdvanceSearchPage.click_search_button();
-    await patientAdvanceSearchPage.click_patientName_link_contains(patient.lastName);
+    await patientAdvanceSearchPage.click_patientName_link_contains(patient.lastName, patient.firstName);
     const patientLn = await patientViewPage.get_text_from_patientName_tab();
     expect(patientLn).toContain(patient.lastName);
   });

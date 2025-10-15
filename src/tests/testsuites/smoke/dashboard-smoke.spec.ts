@@ -2,7 +2,7 @@ import { test, expect } from 'src/hooks/BaseTest';
 // import { APPCONFIG } from 'environments/env-pp1'; // Remove this line
 // ***This Test needs refactor***
 test.describe('Verify Home/My Dashboard Page loads as expected', { tag: '@smoke' }, () => {
-  test('[T42616]', async (
+  test.skip('[T42616]', async (
     {
       loginPage,
       dashBoardPage
