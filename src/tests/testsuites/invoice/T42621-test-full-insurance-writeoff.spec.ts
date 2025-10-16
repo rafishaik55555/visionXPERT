@@ -42,8 +42,6 @@ test.describe(
 
       await test.step('Create new patient and add a rx order', async () => {
         await leftPanelPage.click_patient_button();
-        await headerPage.click_searchPatient_link();
-        await headerPage.set_searchPatient_textBox('test');
         await patientSearchPage.click_newPatient_button();
         await patientUiHelper.createPatientFromObject(patient);
 

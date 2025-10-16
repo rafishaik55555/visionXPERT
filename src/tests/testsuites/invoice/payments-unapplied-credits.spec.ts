@@ -144,10 +144,8 @@ test.describe('Payments > Unapplied Credits > Verify balances after making a FUL
 
       await test.step('Create new patient', async () => {
         await leftPanelPage.click_patient_button();
-        await headerPage.click_searchPatient_link();
-        await headerPage.set_searchPatient_textBox('test');
         await patientSearchPage.click_newPatient_button();
-        await patientUiHelper.createPatient(patientFirstName, patientLastName, patientDob);
+        await patientUiHelper.createPatientFromObject(patient);
       });
 
       await test.step('Add and validate pre-payment deposit', async () => {

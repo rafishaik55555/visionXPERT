@@ -19,9 +19,7 @@ test.describe ('Invoice > Verify user is able to post an Invoice containing an R
       prescriptionOrderModal,
       eyeglassesOrder
     }) => {
-      const patientFirstName = await randomDataGenerator.generateRandomFirstName();
-      const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
-      const patientDob = await randomDataGenerator.generateRandomBirthday();
+      const patient = randomDataGenerator.createRandomPatient();
 
       const {
         prescriptionType,
@@ -52,10 +50,8 @@ test.describe ('Invoice > Verify user is able to post an Invoice containing an R
 
       await test.step('Create new patient', async () => {
         await leftPanelPage.click_patient_button();
-        await headerPage.click_searchPatient_link();
-        await headerPage.set_searchPatient_textBox('test');
         await patientSearchPage.click_newPatient_button();
-        await patientUiHelper.createPatient(patientFirstName, patientLastName, patientDob);
+        await patientUiHelper.createPatientFromObject(patient);
       });
 
       await test.step('Create new Order', async () => {

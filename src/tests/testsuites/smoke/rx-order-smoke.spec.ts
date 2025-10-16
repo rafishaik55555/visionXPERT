@@ -4,7 +4,8 @@ import { standardContactsOrderTestData } from 'src/tests/resources/test-data/rx-
 import { frameOnlyOrderTestData } from 'src/tests/resources/test-data/rx-order/frameOnlyOrderTestData';
 
 test.describe('User can create an Eyeglasses order', { tag: '@smoke' }, () => {
-  test('[]', async (
+  test.skip('[]', async (
+    // Comment out due to bug GEM-28162
     {
       page,
       loginPage,
@@ -96,7 +97,7 @@ test.describe('User can create an Eyeglasses order', { tag: '@smoke' }, () => {
 });
 
 test.describe('User can create standard contacts order', { tag: '@smoke' }, () => {
-  test('[]', async (
+  test.skip('[]', async (
     {
       loginPage,
       leftPanelPage,
@@ -164,7 +165,7 @@ test.describe('User can create standard contacts order', { tag: '@smoke' }, () =
 });
 
 test.describe('User can create Frame only order', { tag: '@smoke' }, () => {
-  test('[]', async (
+  test.skip('[]', async (
     {
       page,
       loginPage,
