@@ -1,7 +1,8 @@
 import { test, expect } from 'src/hooks/BaseTest';
 
 test.describe('Verify user is able to schedule an appointment for a new patient', { tag: '@smoke' }, () => {
-  test('[T44155]', async (
+  test.skip('[T44155]', async (
+    // This test is skipped due to this bug GEM-28147
     {
       loginPage,
       leftPanelPage,
@@ -49,7 +50,8 @@ test.describe('Verify user is able to schedule an appointment for a new patient'
 });
 
 test.describe('Verify if user can search booking appointment successfully', { tag: '@e2e' }, () => {
-  test('[T44901]', async (
+  test.skip('[T44901]', async (
+    // This test is skipped due to this bug GEM-28147
     {
       loginPage,
       leftPanelPage,

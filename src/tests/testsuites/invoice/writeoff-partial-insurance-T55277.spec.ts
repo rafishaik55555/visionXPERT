@@ -19,9 +19,6 @@ test.describe('Write Off > Verify balances after a PARTIAL Insurance Writeoff fr
       eyeglassesOrder
     }) => {
       const patient = randomDataGenerator.createRandomPatient();
-      const patientFirstName = patient.firstName;
-      const patientLastName = patient.lastName;
-      const patientDob = patient.dateOfBirth;
       const {
         prescriptionType,
         prescription,
@@ -56,10 +53,8 @@ test.describe('Write Off > Verify balances after a PARTIAL Insurance Writeoff fr
 
       await test.step('Create new patient', async () => {
         await leftPanelPage.click_patient_button();
-        await headerPage.click_searchPatient_link();
-        await headerPage.set_searchPatient_textBox('test');
         await patientSearchPage.click_newPatient_button();
-        await patientUiHelper.createPatient(patientFirstName, patientLastName, patientDob);
+        await patientUiHelper.createPatientFromObject(patient);
       });
 
       await test.step('Create new Eyeglasses Order', async () => {

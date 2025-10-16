@@ -17,9 +17,7 @@ test.describe(
       headerPage,
       page
     }) => {
-      const patientFirstName = await randomDataGenerator.generateRandomFirstName();
-      const patientLastName = await randomDataGenerator.generateRandomLastNameWithUUID();
-      const patientDob = await randomDataGenerator.generateRandomBirthday();
+      const patient = randomDataGenerator.createRandomPatient();
 
       let procedure = '';
       let provider = '';
@@ -36,10 +34,8 @@ test.describe(
 
       await test.step('Create new patient', async () => {
         await leftPanelPage.click_patient_button();
-        await headerPage.click_searchPatient_link();
-        await headerPage.set_searchPatient_textBox('test');
         await patientSearchPage.click_newPatient_button();
-        await patientUiHelper.createPatient(patientFirstName, patientLastName, patientDob);
+        await patientUiHelper.createPatientFromObject(patient);
       });
 
       await test.step('Create new invoice with professional service', async () => {
