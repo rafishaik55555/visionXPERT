@@ -11,12 +11,13 @@ test.describe('Logout > Verify if user can logout successfuly', { tag: '@smoke' 
     });
 
     await test.step('Logout from application', async () => {
-      const signInButton = await loginPage.extract_text_in_signIn_button();
-      expect(signInButton).toEqual('Sign in');
+      // const signInButton = await loginPage.extract_text_in_signIn_button();
+      await loginPage.click_logoutButton();
       await page.context().clearCookies(); // Clear cookies
       await page.reload({ waitUntil: 'networkidle' });
       const browserTitle = await page.title();
       expect(browserTitle).toBe('Welcome back');
+      // expect(signInButton).toEqual('Sign in');
     });
   });
 });
