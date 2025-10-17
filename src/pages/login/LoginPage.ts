@@ -74,4 +74,9 @@ export class LoginPage {
     const element = this.submitButton;
     await element.click();
   }
+
+  async click_logoutButton(): Promise<void> {
+    const element = this.page.locator('//span[normalize-space(.)="Log Out"]/ancestor::*[span[contains(@class,"MuiTouchRipple-root")]][1]');
+    await element.click();
+  }
 }
