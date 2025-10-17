@@ -48,7 +48,7 @@ test.describe ('Payments > Check > Verify balances after making a Partial paymen
         await invoicePage.clickAddProfessionalService();
         await invoicePage.setProductCodeAndProcedureByIndex(procedure, provider, '1');
         await invoicePage.inputUsualCustFee(procedurePrice.toString());
-        await invoicePage.clickRandomTextToActivatePostButton()
+        await invoicePage.clickRandomTextToActivatePostButton();
       });
 
       await test.step('Post Invoice', async () => {

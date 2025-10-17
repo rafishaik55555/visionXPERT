@@ -23,7 +23,7 @@ export class VisualTestingHelper {
 
   async compareFullPage(testName: string, options?: Partial<VisualTestOptions>): Promise<void> {
     const mergedOptions = { ...this.defaultOptions, ...options };
-    
+
     // Disable animations for consistent screenshots
     if (mergedOptions.animations === 'disabled') {
       await this.disableAnimations();
@@ -43,8 +43,8 @@ export class VisualTestingHelper {
   }
 
   async compareElement(
-    element: Locator, 
-    testName: string, 
+    element: Locator,
+    testName: string,
     options?: Partial<VisualTestOptions>
   ): Promise<void> {
     const mergedOptions = { ...this.defaultOptions, ...options };
@@ -64,7 +64,7 @@ export class VisualTestingHelper {
   async compareModal(modalSelector: string, testName: string): Promise<void> {
     const modal = this.page.locator(modalSelector);
     await modal.waitFor({ state: 'visible' });
-    
+
     // Mask dynamic content in modals
     const masks = [
       this.page.locator('[data-testid="timestamp"]'),
@@ -78,7 +78,7 @@ export class VisualTestingHelper {
   async compareTable(tableSelector: string, testName: string): Promise<void> {
     const table = this.page.locator(tableSelector);
     await table.waitFor({ state: 'visible' });
-    
+
     // Wait for table to load data
     await this.page.waitForFunction(
       (selector) => {
@@ -109,17 +109,17 @@ export class VisualTestingHelper {
   private async waitForPageStability(): Promise<void> {
     // Wait for network to be idle
     await this.page.waitForLoadState('networkidle');
-    
+
     // Wait for any pending animations
     await this.page.waitForTimeout(500);
-    
+
     // Check if page is still changing
     const isStable = await this.page.evaluate(() => {
-      return new Promise(resolve => {
+      return new Promise((resolve) => {
         let changes = 0;
         const observer = new MutationObserver(() => changes++);
         observer.observe(document.body, { childList: true, subtree: true });
-        
+
         setTimeout(() => {
           observer.disconnect();
           resolve(changes < 5); // Consider stable if fewer than 5 changes
@@ -136,7 +136,7 @@ export class VisualTestingHelper {
     // Wait for element to stop moving
     let previousBox = await element.boundingBox();
     await this.page.waitForTimeout(100);
-    
+
     for (let i = 0; i < 10; i++) {
       const currentBox = await element.boundingBox();
       if (this.boundingBoxesEqual(previousBox, currentBox)) {
@@ -152,9 +152,9 @@ export class VisualTestingHelper {
     box2: { x: number; y: number; width: number; height: number } | null
   ): boolean {
     if (!box1 || !box2) return box1 === box2;
-    return box1.x === box2.x && 
-           box1.y === box2.y && 
-           box1.width === box2.width && 
-           box1.height === box2.height;
+    return box1.x === box2.x
+      && box1.y === box2.y
+      && box1.width === box2.width
+      && box1.height === box2.height;
   }
 }

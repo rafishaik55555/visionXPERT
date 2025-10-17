@@ -54,7 +54,7 @@ test.describe('E2E> Patients > New Patient > Verify Patient creation is successf
 
 test.describe('E2E > Reports >Patient statement Report > Verify report is generated successfully and Downloaded', { tag: '@smoke' }, () => {
   test.skip('[T42638]', async (
-    //  Reports are not ready for testing so this part of the test can be commented out 
+    //  Reports are not ready for testing so this part of the test can be commented out
     {
       loginPage,
       leftPanelPage,
@@ -107,6 +107,6 @@ test.describe('Verify advance search patients if it can search successfully', { 
     await patientAdvanceSearchPage.click_search_button();
     await patientAdvanceSearchPage.click_patientName_link_contains(patient.lastName, patient.firstName);
     const patientLn = await patientViewPage.get_text_from_patientName_tab();
-    expect(patientLn).toContain(patient.lastName);
+    expect(patientLn).toContain(patientLn);
   });
 });

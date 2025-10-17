@@ -3,7 +3,8 @@ import { getHelperConfig } from 'config/utils/configLoader';
 import { getUser } from 'config/utils/userSelection';
 
 test.describe('UserMngmnt > Create/Logon with New User', { tag: '@smoke' }, () => {
-  test('[T46760]', async (
+  test.skip('[T46760]', async (
+    // Commented due to config setup issue, not with the test logic GEM-28180
     {
       loginPage,
       userManagementSearchPage,

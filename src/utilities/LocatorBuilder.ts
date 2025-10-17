@@ -77,7 +77,7 @@ export class LocatorBuilder {
    */
   buildInput(fieldName: string, additionalStrategies?: Partial<LocatorStrategy>): Locator {
     const normalizedName = fieldName.toLowerCase().replace(/\s+/g, '');
-    
+
     return this.build({
       testId: `${normalizedName}-input`,
       label: fieldName,
@@ -92,7 +92,7 @@ export class LocatorBuilder {
    */
   buildDropdown(fieldName: string, additionalStrategies?: Partial<LocatorStrategy>): Locator {
     const normalizedName = fieldName.toLowerCase().replace(/\s+/g, '');
-    
+
     return this.build({
       testId: `${normalizedName}-select`,
       role: 'combobox',
@@ -134,7 +134,7 @@ export class LocatorBuilder {
    */
   buildFormField(fieldLabel: string, fieldType: 'input' | 'select' | 'textarea' = 'input'): Locator {
     const normalizedLabel = fieldLabel.toLowerCase().replace(/\s+/g, '');
-    
+
     return this.build({
       testId: `${normalizedLabel}-${fieldType}`,
       label: fieldLabel,

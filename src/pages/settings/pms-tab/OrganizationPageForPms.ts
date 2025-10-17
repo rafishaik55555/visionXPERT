@@ -12,17 +12,17 @@ export class OrganizationPageForPms {
 
   async enableDropToPaper(): Promise<void> {
     const isDisabledSelected = await this.disabledDropToPaper.getAttribute('aria-selected');
-    
+
     if (isDisabledSelected === 'true') {
-    await this.enabledDropToPaper.click();
-    } 
+      await this.enabledDropToPaper.click();
+    }
   }
 
   async disableDropToPaper(): Promise<void> {
     const isEnabledSelected = await this.enabledDropToPaper.getAttribute('aria-selected');
-    
+
     if (isEnabledSelected === 'true') {
-    await this.disabledDropToPaper.click();
+      await this.disabledDropToPaper.click();
     }
   }
 }
