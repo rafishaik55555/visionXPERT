@@ -36,10 +36,10 @@ test.describe ('Payments > Cash > Verify balances after making a PARTIAL payment
       });
 
       await test.step('Create new patient', async () => {
-      await leftPanelPage.click_patient_button();
-      await patientSearchPage.click_newPatient_button();
-      await patientUiHelper.createPatientFromObject(patient);
-    });
+        await leftPanelPage.click_patient_button();
+        await patientSearchPage.click_newPatient_button();
+        await patientUiHelper.createPatientFromObject(patient);
+      });
 
       await test.step('Create new invoice with professional service', async () => {
         await patientViewPage.click_invoice_button();
@@ -47,7 +47,7 @@ test.describe ('Payments > Cash > Verify balances after making a PARTIAL payment
         await invoicePage.clickAddProfessionalService();
         await invoicePage.setProductCodeAndProcedureByIndex(procedure, provider, '1');
         await invoicePage.inputUsualCustFee(procedurePrice.toString());
-        await invoicePage.clickRandomTextToActivatePostButton()
+        await invoicePage.clickRandomTextToActivatePostButton();
       });
 
       await test.step('Post Invoice', async () => {

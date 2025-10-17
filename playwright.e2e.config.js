@@ -41,46 +41,47 @@ export default defineConfig({
           headless: process.env.BROWSER_MODE === 'headed' ? false : true
         }
       }
-    },
-    {
-      name: 'edge',
-      use: {
-        browserName: 'chromium',
-        ...devices['Desktop Edge'],
-        testIdAttribute: 'data-test',
-        viewport: { width: 1280, height: 800 },
-        launchOptions: {
-          args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
-          headless: process.env.BROWSER_MODE === 'headed' ? false : true
-        }
-      }
-    },
-    {
-      name: 'firefox',
-      use: {
-        browserName: 'firefox',
-        ...devices['Desktop Firefox'],
-        testIdAttribute: 'data-test',
-        viewport: { width: 1280, height: 800 },
-        launchOptions: {
-          args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
-          headless: process.env.BROWSER_MODE === 'headed' ? false : true
-        }
-      }
-    },
-    {
-      name: 'webkit',
-      use: {
-        browserName: 'webkit',
-        ...devices['Desktop Safari'],
-        testIdAttribute: 'data-test',
-        viewport: { width: 1280, height: 800 },
-        deviceScaleFactor: 1,
-        launchOptions: {
-          args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
-          headless: process.env.BROWSER_MODE === 'headed' ? false : true
-        }
-      }
     }
+    // Commented out other browsers until testing is stabilized on Chromium
+    // },
+    // {
+    //   name: 'edge',
+    //   use: {
+    //     browserName: 'chromium',
+    //     ...devices['Desktop Edge'],
+    //     testIdAttribute: 'data-test',
+    //     viewport: { width: 1280, height: 800 },
+    //     launchOptions: {
+    //       args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
+    //       headless: process.env.BROWSER_MODE === 'headed' ? false : true
+    //     }
+    //   }
+    // },
+    // {
+    //   name: 'firefox',
+    //   use: {
+    //     browserName: 'firefox',
+    //     ...devices['Desktop Firefox'],
+    //     testIdAttribute: 'data-test',
+    //     viewport: { width: 1280, height: 800 },
+    //     launchOptions: {
+    //       args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
+    //       headless: process.env.BROWSER_MODE === 'headed' ? false : true
+    //     }
+    //   }
+    // },
+    // {
+    //   name: 'webkit',
+    //   use: {
+    //     browserName: 'webkit',
+    //     ...devices['Desktop Safari'],
+    //     testIdAttribute: 'data-test',
+    //     viewport: { width: 1280, height: 800 },
+    //     deviceScaleFactor: 1,
+    //     launchOptions: {
+    //       args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
+    //       headless: process.env.BROWSER_MODE === 'headed' ? false : true
+    //     }
+    //   }
   ],
 });

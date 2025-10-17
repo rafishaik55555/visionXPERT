@@ -24,18 +24,18 @@ export class SmartRetryHandler {
     maxAttempts: number = 3
   ): Promise<T> {
     let lastError: Error;
-    
+
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       try {
         // Reset page state before retry
         if (attempt > 1) {
           await this.recoverPageState(page, testInfo);
         }
-        
+
         return await operation();
       } catch (error) {
         lastError = error as Error;
-        
+
         const context: RetryContext = {
           attempt,
           maxAttempts,
@@ -51,20 +51,20 @@ export class SmartRetryHandler {
 
         // Apply recovery strategy based on error type
         await this.applyRecoveryStrategy(context, page, testInfo);
-        
+
         // Wait before retry with exponential backoff
         const delayMs = Math.min(1000 * Math.pow(2, attempt - 1), 10000);
         await page.waitForTimeout(delayMs);
       }
     }
-    
+
     throw lastError!;
   }
 
   private static isRetryableError(error: Error): boolean {
-    return this.retryableErrors.some(retryableError => 
-      error.constructor.name.includes(retryableError) ||
-      error.message.includes(retryableError)
+    return this.retryableErrors.some(retryableError =>
+      error.constructor.name.includes(retryableError)
+      || error.message.includes(retryableError)
     );
   }
 
@@ -107,10 +107,10 @@ export class SmartRetryHandler {
       // Take screenshot before recovery
       const screenshot = await page.screenshot();
       testInfo.attach('pre-recovery-screenshot', { body: screenshot, contentType: 'image/png' });
-      
+
       // Check if page is responsive
       const isResponsive = await page.evaluate(() => {
-        return new Promise(resolve => {
+        return new Promise((resolve) => {
           const timeout = setTimeout(() => resolve(false), 1000);
           requestAnimationFrame(() => {
             clearTimeout(timeout);

@@ -282,7 +282,7 @@ export class InvoicePage {
     await postedBadge.waitFor({ state: 'visible' });
   }
 
-  async clickRandomTextToActivatePostButton() { 
+  async clickRandomTextToActivatePostButton() {
     await this.clickRandomText.click();
   }
 
@@ -702,5 +702,5 @@ export class InvoicePage {
     await this.page.locator('selector-for-partial-refund-checkbox').click();
     await this.page.locator('selector-for-partial-refund-amount-or-qty-input').fill('1');
     await this.page.locator('selector-for-confirm-refund').click();
-}
+  }
 }

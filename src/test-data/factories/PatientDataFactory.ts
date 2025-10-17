@@ -69,7 +69,7 @@ export class PatientDataFactory {
             sex: 'Male'
           }
         };
-      
+
       case 'minor':
         return {
           ...basePatient,
@@ -78,7 +78,7 @@ export class PatientDataFactory {
             dateOfBirth: faker.date.birthdate({ min: 1, max: 17, mode: 'age' }).toISOString().split('T')[0]
           }
         };
-      
+
       default:
         return basePatient;
     }

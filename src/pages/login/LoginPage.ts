@@ -18,7 +18,7 @@ export class LoginPage {
     this.passwordTextBox = page.locator('#password');
     this.loginButton = page.locator('button[type="submit"]');
     this.errorMessage = page.locator('//span[contains(@class,"css-diwxsd")]');
-    this.signInButton = page.locator('button:has-text("Sign In")');
+    this.signInButton = page.locator('//button[@type="submit"]');
     this.forgotPasswordLink = page.locator('//span[@data-kc-msg="doForgotPassword"][text()="Forgot Password"]');
     this.submitButton = page.locator('//button[@type="submit"][text()="Submit"]');
   }

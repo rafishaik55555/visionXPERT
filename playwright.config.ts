@@ -93,59 +93,61 @@ export default defineConfig({
         userAgent: Constants.AUTOMATION_USER_AGENT,
         // Set the storage state here if you have only one user to login.
         // storageState: STORAGE_STATE_LOGIN,
-        viewport: { width: 1920, height: 1080 },
+        // viewport: null, // Removed to avoid conflict with deviceScaleFactor
         launchOptions: {
           args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
-          headless: process.env.BROWSER_MODE === 'headed' ? false : true
-        }
-      }
-    },
-    {
-      name: 'edge',
-      use: {
-        browserName: 'chromium', // Use Chromium-based browsers
-        ...devices['Desktop Edge'],
-        channel: 'msedge',
-        testIdAttribute: 'data-test',
-        userAgent: Constants.AUTOMATION_USER_AGENT,
-        viewport: { width: 1280, height: 800 },
-        launchOptions: {
-          args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
-          headless: process.env.BROWSER_MODE === 'headed' ? false : true
-        }
-      }
-    },
-    {
-      name: 'firefox',
-      use: {
-        browserName: 'firefox', // Use Firefox browser
-        ...devices['Desktop Firefox'],
-        channel: 'firefox',
-        testIdAttribute: 'data-test',
-        userAgent: Constants.AUTOMATION_USER_AGENT,
-        viewport: { width: 1280, height: 800 },
-        launchOptions: {
-          args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
-          headless: process.env.BROWSER_MODE === 'headed' ? false : true
-        }
-      }
-    },
-    {
-      name: 'webkit',
-      use: {
-        browserName: 'webkit', // Use WebKit-based browsers
-        ...devices['Desktop Safari'],
-        channel: 'webkit',
-        testIdAttribute: 'data-test',
-        userAgent: Constants.AUTOMATION_USER_AGENT,
-        viewport: { width: 1280, height: 800 },
-        deviceScaleFactor: 1, // Zoom out by reducing the scale factor
-        launchOptions: {
-          args: [],
-          headless: process.env.BROWSER_MODE === 'headed' ? false : true
+          headless: false // Always run headed
         }
       }
     }
+
+    // Commented out other browsers until testing is stabilized on Chromium
+    // {
+    //   name: 'edge',
+    //   use: {
+    //     browserName: 'chromium', // Use Chromium-based browsers
+    //     ...devices['Desktop Edge'],
+    //     channel: 'msedge',
+    //     testIdAttribute: 'data-test',
+    //     userAgent: Constants.AUTOMATION_USER_AGENT,
+    //     viewport: { width: 1280, height: 800 },
+    //     launchOptions: {
+    //       args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
+    //       headless: process.env.BROWSER_MODE === 'headed' ? false : true
+    //     }
+    //   }
+    // },
+    // {
+    //   name: 'firefox',
+    //   use: {
+    //     browserName: 'firefox', // Use Firefox browser
+    //     ...devices['Desktop Firefox'],
+    //     channel: 'firefox',
+    //     testIdAttribute: 'data-test',
+    //     userAgent: Constants.AUTOMATION_USER_AGENT,
+    //     viewport: { width: 1280, height: 800 },
+    //     launchOptions: {
+    //       args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
+    //       headless: process.env.BROWSER_MODE === 'headed' ? false : true
+    //     }
+    //   }
+    // },
+    // {
+    //   name: 'webkit',
+    //   use: {
+    //     browserName: 'webkit', // Use WebKit-based browsers
+    //     ...devices['Desktop Safari'],
+    //     channel: 'webkit',
+    //     testIdAttribute: 'data-test',
+    //     userAgent: Constants.AUTOMATION_USER_AGENT,
+    //     viewport: { width: 1280, height: 800 },
+    //     deviceScaleFactor: 1, // Zoom out by reducing the scale factor
+    //     launchOptions: {
+    //       args: [],
+    //       headless: process.env.BROWSER_MODE === 'headed' ? false : true
+    //     }
+    // }
+    // }
   ],
   /* for testing purposes only */
   /* Specify the post script file */

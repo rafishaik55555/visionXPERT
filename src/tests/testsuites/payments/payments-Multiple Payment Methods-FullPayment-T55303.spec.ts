@@ -36,7 +36,7 @@ test.describe ('Payments >  Multiple Payment Methods > Verify balances after mak
         procedure = product.ProductName;
         provider = product.Provider;
         procedurePrice = product.ProductPrice;
-        prePaymentAmountDeposit = procedurePrice; 
+        prePaymentAmountDeposit = procedurePrice;
       });
 
       await test.step('Create new patient', async () => {
@@ -47,7 +47,7 @@ test.describe ('Payments >  Multiple Payment Methods > Verify balances after mak
         await patientUiHelper.createPatient(patient.firstName, patient.lastName, patient.dateOfBirth);
       });
 
-       await test.step('Add and validate pre-payment deposit', async () => {
+      await test.step('Add and validate pre-payment deposit', async () => {
         const previousPrePaymentBalance = await patientViewPage.get_amount_from_unapplied_payment();
         await patientViewPage.click_prePayment_button();
         await prePaymentModalPage.input_amount_textBox(prePaymentAmountDeposit);

@@ -47,8 +47,8 @@ test.describe ('Payments > CreditCard > Verify balances after making a Partial p
         await page.waitForTimeout(2000);
         await invoicePage.clickAddProfessionalService();
         await invoicePage.setProductCodeAndProcedureByIndex(procedure, provider, '1');
-         await invoicePage.inputUsualCustFee(procedurePrice.toString());
-        await invoicePage.clickRandomTextToActivatePostButton()
+        await invoicePage.inputUsualCustFee(procedurePrice.toString());
+        await invoicePage.clickRandomTextToActivatePostButton();
       });
 
       await test.step('Post Invoice', async () => {
