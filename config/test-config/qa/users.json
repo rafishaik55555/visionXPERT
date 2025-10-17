@@ -9,13 +9,13 @@
     "UserLastName": ""
   },
   "OrgManager": {
-    "Organization": "QA Automation Test Org #1",
-    "OrganizationId": "200437",
-    "Location": "LOC1 AutomationTestOrg",
-    "Username": "cnorrisautomation@mailinator.com",
-    "Password": "Welcome2@#!",
-    "FirstName": "",
-    "LastName": ""
+    "Organization": "VisionX Automation",
+    "OrganizationId": "200759",
+    "Location": "VisionX Automation Location 1",
+    "Username": "automationstg@mailinator.com",
+    "Password": "Welcome1@#$",
+    "FirstName": "Manager",
+    "LastName": "Automation"
   },
   "Doctor": {
     "Organization": "",
