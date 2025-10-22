@@ -27,6 +27,8 @@ export class ClaimsSummaryPage {
   private notExpandedclaimHistoryLabel: Locator;
   private diagnosisPointerADropdownField: Locator;
   private electronicallyDropToPaperOptionButton: Locator;
+  private FederalTaxIDNumberInput: Locator;
+
 
   constructor(page: Page) {
     this.page = page;
@@ -57,6 +59,7 @@ export class ClaimsSummaryPage {
     this.saveButton = page.locator('//button[text()="Save" and not(@disabled)]');
     this.notExpandedclaimHistoryLabel = page.locator('//div[@role="button" and @aria-expanded="false"]//h3[text()="Claim History"]');
     this.diagnosisPointerADropdownField = page.locator('//input[@placeholder="Select" and @id="A"]');
+    this.FederalTaxIDNumberInput= page.locator('//input[@aria-label="Federal Tax ID Number"]');
   }
 
   async searchPatient(patientFirstName: string, patientLastName: string): Promise<void> {
@@ -95,6 +98,11 @@ export class ClaimsSummaryPage {
 
   async clickOtherPlanRadioButton(): Promise<void> {
     await this.otherPlanRadioButton.click();
+  }
+  async FederalTaxIDNumber(TaxIDNumber: string): Promise<void> {
+    await this.FederalTaxIDNumberInput.waitFor({ state: 'attached' });
+    await this.FederalTaxIDNumberInput.fill(TaxIDNumber);
+    await this.FederalTaxIDNumberInput.press('Tab');
   }
 
   async setSigned(signedText: string): Promise<void> {

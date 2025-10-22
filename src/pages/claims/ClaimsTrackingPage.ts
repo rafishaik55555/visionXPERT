@@ -62,7 +62,7 @@ export class ClaimsTrackingPage {
     this.printButton = page.locator('#ClaimsERATrackingPrintButton');
     this.sendToButton = page.locator('#ClaimsERATrackingSendToButton');
     this.submitButton = page.locator('#ClaimsERATrackingExportButton');
-    this.moreOptionsClaimButton = page.locator('(//button[@icon="MoreHorizontalIcon" and @variant="bare"])[1]');
+    this.moreOptionsClaimButton = page.locator('//button[@icon="MoreHorizontalIcon" and @variant="bare"]');
     this.claimStatusDropdownButton = page.locator('//li/span[text()="Claim Status"]');
     this.eobAvailableButton = page.locator('//li/span[text()="EOB Available"]');
     this.postEOBButton = page.locator('//li/span[text()="Post EOB"]');
