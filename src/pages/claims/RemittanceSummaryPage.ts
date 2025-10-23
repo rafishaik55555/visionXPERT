@@ -157,4 +157,25 @@ export class RemittanceSummaryPage {
     await expect(remainingField).toBeVisible();
     expect(remainingValue).toBeCloseTo(expectedRemaining, 2);
   }
+
+  // Getter methods for accessing private properties
+  get insPaymentInputField(): Locator {
+    return this.insPaymentInput;
+  }
+
+  get labChargebackInputField(): Locator {
+    return this.labChargebackInput;
+  }
+
+  get insAdjustmentInputField(): Locator {
+    return this.insAdjustmentInput;
+  }
+
+  get xferToPatientInputField(): Locator {
+    return this.xferToPatientInput;
+  }
+
+  get leaveInInsBalInputField(): Locator {
+    return this.leaveInInsBalInput;
+  }
 }

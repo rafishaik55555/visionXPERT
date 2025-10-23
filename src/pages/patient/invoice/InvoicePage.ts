@@ -360,8 +360,8 @@ export class InvoicePage {
   }
 
   async setProductCodeAndProcedureByIndex(productCode: string, procedure: string, itemNumber: string) {
-    const productCodeElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[1]//input)['${itemNumber}']`).first();
-    const procedureElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[2]//input)['${itemNumber}']`).first();
+    const productCodeElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[1]//input)[${itemNumber}]`).first();
+    const procedureElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[2]//input)[${itemNumber}]`).first();
     // await productCodeElem.waitFor({ state: 'attached' });
     await productCodeElem.pressSequentially(productCode, { delay: 100 });
     await productCodeElem.press('ArrowDown');
