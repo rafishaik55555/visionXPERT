@@ -93,7 +93,7 @@ export default defineConfig({
         userAgent: Constants.AUTOMATION_USER_AGENT,
         // Set the storage state here if you have only one user to login.
         // storageState: STORAGE_STATE_LOGIN,
-        viewport: { width: 1366, height: 768 },
+        // viewport: null, // Removed to avoid conflict with deviceScaleFactor
         launchOptions: {
           args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
           headless: false // Always run headed
