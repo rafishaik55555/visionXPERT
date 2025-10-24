@@ -581,6 +581,38 @@ export class InvoicePage {
     await this.insuranceResponsibilityButton.press('Tab');
   }
 
+  // More resilient variant used by tests where the grid index can vary across environments
+  async setInsuranceResponsibilityFlexible(insuranceResponsibility: string): Promise<void> {
+    const candidates = [
+      this.page.locator('(//div[@col-id="insuranceResponsibility"]//input)[2]'),
+      this.page.locator('(//div[@col-id="insuranceResponsibility"]//input)[1]'),
+      this.page.locator('//div[@col-id="insuranceResponsibility"]//input').first()
+    ];
+
+    for (const loc of candidates) {
+      try {
+        await loc.waitFor({ state: 'attached', timeout: 3000 });
+        await loc.fill(insuranceResponsibility);
+        await loc.press('Tab');
+        return;
+      } catch {
+        // try next candidate
+      }
+    }
+
+    // Fallback: click into the cell to reveal editor, then retry first input
+    try {
+      const cell = this.page.locator('//div[@col-id="insuranceResponsibility"]').first();
+      await cell.scrollIntoViewIfNeeded();
+      await cell.click({ timeout: 2000 });
+    } catch {}
+
+    const anyInput = this.page.locator('//div[@col-id="insuranceResponsibility"]//input').first();
+    await anyInput.waitFor({ state: 'attached' });
+    await anyInput.fill(insuranceResponsibility);
+    await anyInput.press('Tab');
+  }
+
   async clickDiagnosisCodesModifiersLink(): Promise<void> {
     await this.diagnosisCodesModifiersLink.click();
   }
