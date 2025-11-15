@@ -23,6 +23,14 @@ export class OrganizationPageForPms {
 
     if (isEnabledSelected === 'true') {
       await this.disabledDropToPaper.click();
+      // wait for the disabled state to be reflected in the UI (avoid test-level timeouts)
+      const start = Date.now();
+      const timeout = 5000;
+      while (Date.now() - start < timeout) {
+        const selected = await this.disabledDropToPaper.getAttribute('aria-selected');
+        if (selected === 'true') return;
+        await new Promise(res => setTimeout(res, 200));
+      }
     }
   }
 }

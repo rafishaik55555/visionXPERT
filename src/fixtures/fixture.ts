@@ -21,6 +21,7 @@ import { FrameOnlyOrder } from '@pages/order/FrameOnly';
 import { StandardContactsOrder } from '@pages/order/StandardContacts';
 import { AppointmentModalPage } from '@pages/patient/appointment/AppointmentModalPage';
 import { AppointmentSearchPage } from '@pages/patient/appointment/appointment-search-page/AppointmentSearchPage';
+import { AppointmentDetailsPage } from '@pages/patient/appointment/AppointmentDetailsPage';
 import { SettingsPage } from '@pages/settings/SettingsPage';
 import { OrganizationSearchPage } from '@pages/settings/setup-tab/OrganizationSearchPage';
 import { UserManagementSearchPage } from '@pages/settings/setup-tab/UserManagementSearchPage';
@@ -34,6 +35,7 @@ import { InvoicePage } from '@pages/patient/invoice/InvoicePage';
 import { InvoicePaymentModalPage } from '@pages/patient/invoice/payment/InvoicePaymentModalPage';
 import { InvoiceReturnModalPage } from '@pages/patient/invoice/return-and-refund/InvoiceReturnModalPage';
 import { PatientUiHelper } from 'src/tests/shared-steps/PatientUiHelper';
+import { SchedulerUiHelper } from 'src/tests/shared-steps/SchedulerUiHelper';
 import { JsonReader } from 'src/utilities/reader-utils/JsonReader';
 import { SetupTabPage } from '@pages/settings/ordering-tab/SetupTabPage';
 import { CatalogsTabPage } from '@pages/settings/ordering-tab/CatalogsTabPage';
@@ -45,6 +47,9 @@ import { ClaimsSummaryPage } from '@pages/claims/ClaimsSummaryPage';
 import { RemittanceSummaryPage } from '@pages/claims/RemittanceSummaryPage';
 import { TransferBalanceModalPage } from '@pages/patient/invoice/transfer-responsability/TransferBalanceModalPage';
 import { OrganizationPageForPms } from '@pages/settings/pms-tab/OrganizationPageForPms';
+import { SchedulerPage } from '@pages/scheduler/SchedulerPage';
+import * as fs from 'fs';
+import * as path from 'path';
 
 const pageFixtures = base.extend<PageType>({
 
@@ -113,6 +118,14 @@ const pageFixtures = base.extend<PageType>({
 
   appointmentSearchPage: async ({ page }, use) => {
     await use(new AppointmentSearchPage(page));
+  },
+
+  appointmentDetailsPage: async ({ page }, use) => {
+    await use(new AppointmentDetailsPage(page));
+  },
+
+  schedulerPage: async ({ page }, use) => {
+    await use(new SchedulerPage(page));
   },
 
   settingsPage: async ({ page }, use) => {
@@ -217,14 +230,26 @@ export const testDataFixtures = base.extend<HelperType>({
   patientUiHelper: async ({ page }, use) => {
     const patientUiHelper = new PatientUiHelper(page);
     await use(patientUiHelper);
+  },
+  schedulerUiHelper: async ({ page }, use) => {
+    const schedulerUiHelper = new SchedulerUiHelper(page);
+    await use(schedulerUiHelper);
   }
 });
 
 export const configFixtures = base.extend<HelperType>({
   config: async ({}, use) => {
-    // Get JSON path from environment variable or use default
-    const jsonPath = process.env.JSON_PATH || 'undefined';
-    await use({ jsonPath });
+    // Get JSON path from environment variable or use default; if env path doesn't exist, fallback to default
+    const envPath = process.env.JSON_PATH;
+    const defaultRel = 'test-data/appointment.json';
+    let chosen = defaultRel;
+    if (envPath) {
+      const candidate = path.resolve(process.cwd(), 'tests', 'resources', 'uiMap', envPath);
+      if (fs.existsSync(candidate)) {
+        chosen = envPath;
+      }
+    }
+    await use({ jsonPath: chosen });
   },
 
   jsonReader: async ({ config }, use) => {

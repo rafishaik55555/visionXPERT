@@ -2,6 +2,7 @@ import { Mailinator } from 'src/utilities/email-utils/Mailinator';
 import { RandomDataGenerator } from 'src/helpers/random-data-generator/RandomDataGenerator';
 import { PatientApiHelper } from 'src/helpers/api/PatientApiHelper';
 import { PatientUiHelper } from 'src/tests/shared-steps/PatientUiHelper';
+import { SchedulerUiHelper } from 'src/tests/shared-steps/SchedulerUiHelper';
 import { JsonReader } from '@utilities/reader-utils/JsonReader';
 
 export interface TestDataType {
@@ -9,6 +10,7 @@ export interface TestDataType {
   patientApiHelper: PatientApiHelper;
   mailinator: Mailinator;
   patientUiHelper: PatientUiHelper;
+  schedulerUiHelper: SchedulerUiHelper;
   jsonReader: JsonReader;
 }
 

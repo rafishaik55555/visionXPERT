@@ -1,0 +1,36 @@
+{
+  "appointment": {
+    "date": "12/07/2025",
+    "startTime": "10:45 AM",
+    "endTime": "11:00 AM",
+    "doctor": "Automation Harlow",
+    "appointmentType": "New Patient Exam",
+    "room": "Room # 1",
+    "schedulingMethod": "Online booking",
+    "patientFname": "Vishal",
+    "patientMname": "Kumar",
+    "patientLname": "Pandey",
+    "dateofbirth": "01/01/1990",
+    "_comments": {
+      "READ_FROM_JSON": [
+        "date (preferred)",
+        "room",
+        "schedulingMethod",
+        "doctor",
+        "appointmentType",
+        "patient info"
+      ],
+      "WRITTEN_TO_JSON": [
+        "date (if changed due to unavailability)",
+        "startTime",
+        "endTime",
+        "_availabilityNote (if date changed)"
+      ],
+      "BEHAVIOR": "Test tries preferred date from JSON. If doctor not available, finds next available date, updates JSON with note, and uses new date for all views (List, Calendar, Timeline, Weekly)."
+    },
+    "_availabilityNote": "Doctor \"Automation Harlow\" was not available on 12/02/2025. Next available date: 12/07/2025"
+  },
+  "startTime": "10:45 AM",
+  "endTime": "11:00 AM",
+  "_note": "Top-level startTime and endTime are maintained for backward compatibility"
+}

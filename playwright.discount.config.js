@@ -32,10 +32,9 @@ export default defineConfig({
     {
       name: 'chrome',
       use: {
-        browserName: 'chromium',
-        ...devices['Desktop Chrome'],
-        testIdAttribute: 'data-test',
-        viewport: { width: 1920, height: 1080 },
+  browserName: 'chromium',
+  testIdAttribute: 'data-test',
+  viewport: null,
         launchOptions: {
           args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
           headless: process.env.BROWSER_MODE === 'headed' ? false : true

@@ -33,7 +33,7 @@ export class PatientDataFactory {
         firstName: faker.person.firstName(),
         lastName: faker.person.lastName(),
         dateOfBirth: faker.date.birthdate({ min: 18, max: 80, mode: 'age' }).toISOString().split('T')[0],
-        sex: faker.helpers.arrayElement(['Male', 'Female', 'Other'])
+        sex: faker.helpers.arrayElement(['Male', 'Female']) // Use only standard values for UI compatibility
       },
       address: {
         street: faker.location.streetAddress(),
@@ -43,7 +43,7 @@ export class PatientDataFactory {
         type: 'Primary'
       },
       contact: {
-        phone: faker.phone.number({ style: 'national' }).replace(/\D/g, ''), // Remove non-digits
+        phone: `341-${faker.helpers.rangeToNumber({ min: 100, max: 999 })}-${faker.helpers.rangeToNumber({ min: 1000, max: 9999 })}`, // Format: 341-555-1234 (matches existing working format)
         email: faker.internet.email(),
         type: 'Home'
       },

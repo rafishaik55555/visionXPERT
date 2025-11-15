@@ -15,6 +15,7 @@ import { StandardContactsOrder } from '@pages/order/StandardContacts';
 import { FrameOnlyOrder } from '@pages/order/FrameOnly';
 import { AppointmentModalPage } from '@pages/patient/appointment/AppointmentModalPage';
 import { AppointmentSearchPage } from '@pages/patient/appointment/appointment-search-page/AppointmentSearchPage';
+import { AppointmentDetailsPage } from '@pages/patient/appointment/AppointmentDetailsPage';
 import { SettingsPage } from '@pages/settings/SettingsPage';
 import { OrganizationSearchPage } from '@pages/settings/setup-tab/OrganizationSearchPage';
 import { UserManagementSearchPage } from '@pages/settings/setup-tab/UserManagementSearchPage';
@@ -36,6 +37,7 @@ import { ClaimsSummaryPage } from '@pages/claims/ClaimsSummaryPage';
 import { RemittanceSummaryPage } from '@pages/claims/RemittanceSummaryPage';
 import { TransferBalanceModalPage } from '@pages/patient/invoice/transfer-responsability/TransferBalanceModalPage';
 import { OrganizationPageForPms } from '@pages/settings/pms-tab/OrganizationPageForPms';
+import { SchedulerPage } from '@pages/scheduler/SchedulerPage';
 
 export interface PageFixtures {
   // patient POM
@@ -52,6 +54,8 @@ export interface PageFixtures {
   appointmentModalPage: AppointmentModalPage;
   appointmentSearchPage: AppointmentSearchPage;
   filterByPatientPage: FilterByPatientPage;
+  appointmentDetailsPage: AppointmentDetailsPage;
+  schedulerPage: SchedulerPage;
 
   // prep-payment POM
   prePaymentModalPage: PrePaymentModalPage;

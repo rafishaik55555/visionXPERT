@@ -1,4 +1,5 @@
 import { Locator, Page, expect } from '@playwright/test';
+import { getOrCreateGridInput } from '../../../utilities/GridInputHelper';
 export class InvoicePage {
   private testdata: any;
 
@@ -174,7 +175,6 @@ export class InvoicePage {
   }
 
   async getPatientResponsibilityAmount(): Promise<number> {
-    // const amountText = await this.patientResponsibilityAmount.innerText();
     const maxRetries = 30;
     const delayMs = 500;
     for (let i = 0; i < maxRetries; i++) {
@@ -217,7 +217,6 @@ export class InvoicePage {
   }
 
   async getTotalPatientBalanceAmount(): Promise<number> {
-    // const amountText = await this.totalPatientBalanceAmount.innerText();
     const maxRetries = 30;
     const delayMs = 500;
     for (let i = 0; i < maxRetries; i++) {
@@ -247,10 +246,50 @@ export class InvoicePage {
   }
 
   async clickAddProfessionalService() {
-    const element = this.addProfessionalServiceButton;
-    await element.waitFor({ state: 'attached' });
-    await element.waitFor({ state: 'visible' });
-    await element.click();
+    // Try multiple candidates for environments where the markup differs slightly
+    const candidates: Locator[] = [
+      this.addProfessionalServiceButton,
+      this.page.locator('//button//span[normalize-space(.)="Professional Service"]'),
+      this.page.getByRole('button', { name: /Professional Service/i })
+    ];
+
+    let clicked = false;
+    for (const loc of candidates) {
+      try {
+        if ((await loc.count()) === 0) continue;
+        await loc.first().waitFor({ state: 'visible', timeout: 3000 });
+        await loc.first().scrollIntoViewIfNeeded().catch(() => {});
+        await loc.first().click();
+        clicked = true;
+        break;
+      } catch {
+        // try next candidate
+      }
+    }
+
+    if (!clicked) {
+      // Nudge scroll and retry quickly
+      try { await this.page.mouse.wheel(0, 800); } catch {}
+      for (const loc of candidates) {
+        try {
+          if ((await loc.count()) === 0) continue;
+          await loc.first().waitFor({ state: 'visible', timeout: 2000 });
+          await loc.first().scrollIntoViewIfNeeded().catch(() => {});
+          await loc.first().click();
+          clicked = true;
+          break;
+        } catch {
+          // continue
+        }
+      }
+    }
+
+    if (!clicked) {
+      const ts = new Date().toISOString().replace(/[:.]/g, '-');
+      const path = `test-results/professional-service-button-not-found-${ts}.png`;
+      try { await this.page.screenshot({ path, fullPage: true }); } catch {}
+      throw new Error(`Professional Service button not found or not clickable. Screenshot saved to ${path}`);
+    }
   }
 
   async clickAddMiscButton() {
@@ -321,7 +360,26 @@ export class InvoicePage {
   }
 
   async verifyInvoiceHeaderVisible() {
-    await this.invoiceHeader.waitFor({ state: 'visible' });
+    // Some environments render the header differently; check for the invoice number header which is more reliable
+    // Default to a longer timeout to handle slower machines/environments
+    // Delegate to the reusable stability wait for consistency across tests
+    return this.waitForInvoiceToBeStable(30000);
+  }
+
+  /**
+   * Wait until the invoice page appears stable.
+   * This waits for the invoice header, ensures loading text is gone, and waits a short additional
+   * quiet period so tests running on slow machines are less likely to race with UI rendering.
+   */
+  async waitForInvoiceToBeStable(timeoutMs = 45000): Promise<void> {
+    // Wait for header and main content
+    await this.invoiceNumber.waitFor({ state: 'visible', timeout: timeoutMs });
+    await this.patientName.waitFor({ state: 'visible', timeout: timeoutMs }).catch(() => {});
+    // Ensure any loading indicator is detached
+    await this.loadingTextElem.waitFor({ state: 'detached', timeout: timeoutMs }).catch(() => {});
+    // Small additional delay to allow background rendering/network to settle
+    const quietMs = 1000;
+    await new Promise(res => setTimeout(res, quietMs));
   }
 
   async setProductCodebyIndex(productCode: string, itemNumber: number) {
@@ -334,7 +392,7 @@ export class InvoicePage {
     await element.pressSequentially(productCode, { delay: 100 });
 
     // Wait for dropdown to be visible before pressing ArrowDown
-    await this.page.waitForSelector('.dropdown-selector-or-option-class', { timeout: 5000 }).catch(() => {});
+    await this.page.locator('.dropdown-selector-or-option-class').first().waitFor({ timeout: 5000 }).catch(() => {});
 
     const salesTaxPromise = this.page.waitForResponse(resp =>
       resp.url().includes('/SalesTax/CalculateSalesTax') && resp.status() === 200,
@@ -362,26 +420,57 @@ export class InvoicePage {
   async setProductCodeAndProcedureByIndex(productCode: string, procedure: string, itemNumber: string) {
     const productCodeElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[1]//input)[${itemNumber}]`).first();
     const procedureElem = this.page.locator(`(//div[@class="ag-center-cols-container"]//span[contains(@id,"cell-procedureProductCodes")]/span/div[2]//input)[${itemNumber}]`).first();
-    // await productCodeElem.waitFor({ state: 'attached' });
-    await productCodeElem.pressSequentially(productCode, { delay: 100 });
-    await productCodeElem.press('ArrowDown');
-    await productCodeElem.press('Enter');
-    await procedureElem.waitFor({ state: 'attached' });
-    await procedureElem.pressSequentially(procedure, { delay: 100 });
-    await procedureElem.press('ArrowDown');
-    await procedureElem.press('Enter');
+
+    try {
+      // Ensure the product input is attached and visible
+      await productCodeElem.waitFor({ state: 'attached', timeout: 10000 });
+      await productCodeElem.waitFor({ state: 'visible', timeout: 5000 });
+
+      // Click into the input and use fill to avoid timing issues with key-by-key presses
+      await productCodeElem.click({ clickCount: 1 });
+      await productCodeElem.fill(productCode);
+
+      // Wait for the autocomplete/dropdown options to appear, then select the first matching option
+      const dropdownOption = this.page.locator('div.MuiAutocomplete-popper li').filter({ hasText: productCode }).first();
+      // If specific option isn't found by text, fallback to any visible option
+      await Promise.race([
+        dropdownOption.waitFor({ state: 'visible', timeout: 5000 }),
+        this.page.locator('div.MuiAutocomplete-popper li').first().waitFor({ state: 'visible', timeout: 5000 })
+      ]).catch(() => {});
+
+      // Use keyboard navigation as a robust fallback to pick the option
+      await productCodeElem.press('ArrowDown');
+      await productCodeElem.press('Enter');
+
+      // Now fill/select procedure similarly
+      await procedureElem.waitFor({ state: 'attached', timeout: 10000 });
+      await procedureElem.waitFor({ state: 'visible', timeout: 5000 });
+      await procedureElem.click({ clickCount: 1 });
+      await procedureElem.fill(procedure);
+      await procedureElem.press('ArrowDown');
+      await procedureElem.press('Enter');
+    } catch (err) {
+      // Capture a screenshot for debugging and rethrow so the calling test can fail cleanly
+      const ts = new Date().toISOString().replace(/[:.]/g, '-');
+      const path = `test-results/product-input-error-${ts}.png`;
+      try {
+        await this.page.screenshot({ path, fullPage: true });
+      } catch {}
+      throw err;
+    }
   }
 
+  // Product input helper moved to src/utilities/GridInputHelper.ts
+
   async setMiscCodeAndProvider(productCode: string, provider: string, price?: number) {
-    // Click the Misc button
+  // Click the Misc button and wait for the product/provider inputs to appear
     await this.addMiscButton.click();
-    await this.page.waitForTimeout(1000);
 
     const productInput = this.page.locator('(//div[contains(@class, "Mui-error")]//button[@title="Open"]').last();
     const providerInput = this.page.locator('//button[@title="Close"]//*[name()="svg"]').last();
 
     // Fill product code
-    await productInput.waitFor({ state: 'visible' });
+    await productInput.waitFor({ state: 'visible', timeout: 5000 });
     await productInput.click();
     await productInput.fill(productCode);
     await this.page.keyboard.press('Enter');
@@ -493,23 +582,12 @@ export class InvoicePage {
     const ptBal = parseFloat(ptBalText.replace(/[^\d.-]/g, ''));
 
     const isBalanceCorrect = Math.abs(ptBal - expectedBalance) < 0.01;
-    console.log(`Verification: Usual/Cust Fee ($${usualCustFee}) - Discount ($${discount}) + Tax ($${tax}) = $${expectedBalance}`);
-    console.log(`Actual Patient Balance: $${ptBal}`);
-    console.log(`Balance verification: ${isBalanceCorrect ? 'PASSED' : 'FAILED'}`);
+    // Use test framework assertions for verification; avoid console logging in page objects
     return isBalanceCorrect;
   }
 
   private getTestDataValue(key: string, defaultValue: string): string {
     return (this.testdata && this.testdata[key]) ? this.testdata[key] : defaultValue;
-  }
-
-  private getNumericTestDataValue(key: string, defaultValue: number): number {
-    const value = this.testdata && this.testdata[key];
-    if (value === undefined || value === null || value === '') {
-      return defaultValue;
-    }
-    const num = Number(value);
-    return isNaN(num) ? defaultValue : num;
   }
 
   getInsuranceWriteOffInputByServiceName(serviceName: string): Locator {
@@ -563,58 +641,122 @@ export class InvoicePage {
   }
 
   async setInsuranceDx(insuranceOption: string): Promise<void> {
-    await this.insuranceDxDropdown.waitFor({ state: 'attached' });
-    await this.insuranceDxDropdown.pressSequentially(insuranceOption, { delay: 100 });
-    await this.insuranceDxDropdown.press('ArrowDown');
-    await this.insuranceDxDropdown.press('Enter');
+    // Use grid helper to obtain the insurance Dx editor (2nd input typically belongs to Dx)
+    const input = await getOrCreateGridInput(
+      this.page,
+      '//div[@col-id="insuranceDx"]//input',
+      1, // zero-based index; existing locator used [2]
+      async () => {},
+      3000,
+      500
+    );
+    await input.pressSequentially(insuranceOption, { delay: 100 });
+    await input.press('ArrowDown');
+    await input.press('Enter');
   }
 
-  async setUsualCustFee(usualCustFee: string): Promise<void> {
-    await this.usualCustFeeInput.waitFor({ state: 'attached' });
-    await this.usualCustFeeInput.fill(usualCustFee);
-    await this.usualCustFeeInput.press('Tab');
+  async setUsualCustFee(usualCustFee: string, itemNumber = 1): Promise<void> {
+    // Obtain the target row's Usual & Customary Fee editor via helper
+    const input = await getOrCreateGridInput(
+      this.page,
+      '//div[@class="ag-center-cols-container"]//div[contains(@col-id, "usualAndCustomaryFee")]//input',
+      itemNumber - 1,
+      async () => {},
+      3000,
+      500
+    );
+    await input.fill(usualCustFee);
+    await input.press('Tab');
   }
 
-  async setInsuranceResponsibility(insuranceResponsibility: string): Promise<void> {
-    await this.insuranceResponsibilityButton.waitFor({ state: 'attached' });
-    await this.insuranceResponsibilityButton.fill(insuranceResponsibility);
-    await this.insuranceResponsibilityButton.press('Tab');
+  async setInsuranceResponsibility(insuranceResponsibility: string, itemNumber = 1): Promise<void> {
+    // Use the helper to get the editor for the requested row
+    const input = await getOrCreateGridInput(
+      this.page,
+      '//div[@col-id="insuranceResponsibility"]//input',
+      itemNumber - 1,
+      async () => {},
+      3000,
+      500
+    );
+    await input.fill(insuranceResponsibility);
+    await input.press('Tab');
   }
 
   // More resilient variant used by tests where the grid index can vary across environments
   async setInsuranceResponsibilityFlexible(insuranceResponsibility: string): Promise<void> {
-    const candidates = [
-      this.page.locator('(//div[@col-id="insuranceResponsibility"]//input)[2]'),
-      this.page.locator('(//div[@col-id="insuranceResponsibility"]//input)[1]'),
-      this.page.locator('//div[@col-id="insuranceResponsibility"]//input').first()
-    ];
-
-    for (const loc of candidates) {
+    // Try the first two input indices via the helper to handle DOM variations
+    for (const idx of [0, 1]) {
       try {
-        await loc.waitFor({ state: 'attached', timeout: 3000 });
-        await loc.fill(insuranceResponsibility);
-        await loc.press('Tab');
+        const input = await getOrCreateGridInput(
+          this.page,
+          '//div[@col-id="insuranceResponsibility"]//input',
+          idx,
+          async () => {},
+          3000,
+          500
+        );
+        await input.fill(insuranceResponsibility);
+        await input.press('Tab');
         return;
       } catch {
-        // try next candidate
+        // try next index
       }
     }
 
-    // Fallback: click into the cell to reveal editor, then retry first input
+    // As a last resort, click the cell to reveal editor then try index 0 once more
     try {
       const cell = this.page.locator('//div[@col-id="insuranceResponsibility"]').first();
       await cell.scrollIntoViewIfNeeded();
       await cell.click({ timeout: 2000 });
     } catch {}
 
-    const anyInput = this.page.locator('//div[@col-id="insuranceResponsibility"]//input').first();
-    await anyInput.waitFor({ state: 'attached' });
-    await anyInput.fill(insuranceResponsibility);
-    await anyInput.press('Tab');
+    const input = await getOrCreateGridInput(
+      this.page,
+      '//div[@col-id="insuranceResponsibility"]//input',
+      0,
+      async () => {},
+      3000,
+      500
+    );
+    await input.fill(insuranceResponsibility);
+    await input.press('Tab');
   }
 
   async clickDiagnosisCodesModifiersLink(): Promise<void> {
     await this.diagnosisCodesModifiersLink.click();
+  }
+
+  /**
+   * Some organizations auto-open CMS-1500 details when opening an invoice.
+   * Tests should be deterministic — dismiss that dialog if present.
+   */
+  async dismissCms1500IfPresent(timeoutMs = 2000): Promise<void> {
+    const dialog = this.page.locator('div[role="dialog"]').filter({ hasText: 'CMS-1500' }).first();
+    try {
+      await dialog.waitFor({ state: 'visible', timeout: timeoutMs });
+      // Try common close buttons inside the dialog
+      const closeBtn = dialog.locator('button:has-text("Close")').first();
+      if (await closeBtn.isVisible().catch(() => false)) {
+        await closeBtn.click();
+        return;
+      }
+      const ariaClose = dialog.locator('button[aria-label="Close"]').first();
+      if (await ariaClose.isVisible().catch(() => false)) {
+        await ariaClose.click();
+        return;
+      }
+      // Fallback: click any button that looks like a dismiss/ok
+      const okBtn = dialog.locator('button:has-text("OK")').first();
+      if (await okBtn.isVisible().catch(() => false)) {
+        await okBtn.click();
+        return;
+      }
+      // As last resort, click the page to remove focus (best-effort)
+      await this.page.click('body');
+    } catch {
+      // If the dialog isn't present, that's fine — proceed
+    }
   }
 
   async getInvoiceNumber(): Promise<string> {
@@ -710,11 +852,104 @@ export class InvoicePage {
     return text?.trim() ?? '';
   }
 
-  async inputUsualCustFee(productPrice: string) {
-    const element = this.usualCustFeeInput;
-    await element.click();
-    await element.fill(productPrice);
-    await element.press('Enter');
+  async inputUsualCustFee(productPrice: string, itemNumber = 1) {
+    const input = await getOrCreateGridInput(
+      this.page,
+      '//div[@class="ag-center-cols-container"]//div[contains(@col-id, "usualAndCustomaryFee")]//input',
+      itemNumber - 1,
+      async () => {},
+      3000,
+      500
+    );
+    await input.click();
+    await input.fill(productPrice);
+    await input.press('Enter');
+  }
+
+  /**
+   * Clicks Post and waits for either a Posted badge or an ERROR-POST dialog.
+   * If ERROR-POST appears a screenshot is taken into the provided directory.
+   * This centralizes the conditional handling so tests stay deterministic and readable.
+   */
+  async postInvoiceHandleError(saveDir = 'test-results', timeoutMs = 30000): Promise<{ outcome: 'posted' | 'error'; screenshotPath?: string }> {
+    const element = this.postButton;
+    await element.waitFor({ state: 'attached' });
+    await element.waitFor({ state: 'visible' });
+    // try to click, but tolerate if disabled
+    try {
+      await element.click();
+    } catch {
+      // ignore click failures and proceed to wait for outcomes
+    }
+
+    const postedBadge = this.page.locator('#invoicePage').getByText('Posted');
+    const errorDialog = this.page.locator('text="ERROR- POST"');
+
+    const waitForOutcome = async (tMs: number) => {
+      const postedPromise = postedBadge.waitFor({ state: 'visible', timeout: tMs }).then(() => 'posted').catch(() => null);
+      const errorPromise = errorDialog.waitFor({ state: 'visible', timeout: tMs }).then(() => 'error').catch(() => null);
+      // Also listen for the network response to the postInvoice endpoint; treat 4xx/5xx as an error
+      const responsePromise = this.page.waitForResponse(resp => resp.url().includes('/postInvoice'), { timeout: tMs })
+        .then(async (resp) => {
+          try {
+            if (resp.status() >= 400) return 'error';
+            return null;
+          } catch {
+            return null;
+          }
+        }).catch(() => null);
+
+      return await Promise.race([postedPromise, errorPromise, responsePromise]);
+    };
+
+    let result = await waitForOutcome(timeoutMs);
+
+    // If nothing happened, try nudging the UI (click some random text to activate the post button) and retry once
+    if (!result) {
+      try {
+        await this.clickRandomTextToActivatePostButton();
+        // try clicking post again
+        try {
+          await element.click();
+        } catch {}
+        result = await waitForOutcome(timeoutMs);
+      } catch {
+        // ignore nudge failures
+      }
+    }
+    const isPosted = result === 'posted';
+
+    // Treat any non-posted result (including timeouts / no network response) as an error
+    if (!isPosted) {
+      const ts = new Date().toISOString().replace(/[:.]/g, '-');
+      const screenshotPath = `${saveDir}/post-error-${ts}.png`;
+      await this.page.screenshot({ path: screenshotPath, fullPage: true });
+      return { outcome: 'error', screenshotPath };
+    }
+
+    return { outcome: 'posted' };
+  }
+
+  /**
+   * High-level helper to add a professional service row, set product/procedure and usual/custom fee.
+   * Throws an error (and captures a screenshot) when the input cannot be made ready.
+   */
+  async addProfessionalServiceWithProductAndFee(productName: string, provider: string, productPrice: string, itemNumber = 1): Promise<void> {
+    // Best-effort add; helper will add again if needed
+    await this.clickAddProfessionalService().catch(() => {});
+    // Obtain the input via a single add-and-wait flow provided by the shared helper
+    try {
+      const selector = 'div.ag-center-cols-container span[id*="cell-procedureProductCodes"] input';
+      await getOrCreateGridInput(this.page, selector, itemNumber - 1, () => this.clickAddProfessionalService(), 3000, 500);
+    } catch (err) {
+      const ts = new Date().toISOString().replace(/[:.]/g, '-');
+      const path = `test-results/product-input-missing-${ts}.png`;
+      try { await this.page.screenshot({ path, fullPage: true }); } catch {}
+      throw err;
+    }
+
+    await this.setProductCodeAndProcedureByIndex(productName, provider, String(itemNumber));
+    await this.inputUsualCustFee(productPrice);
   }
 
   async processPartialReturn(): Promise<void> {

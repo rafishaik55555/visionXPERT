@@ -7,7 +7,17 @@ node_modules/
 *allure-results
 *allure-report
 trace.zip
+# Playwright traces and temp artifacts
+/tmp-trace/
 # Environments
 # Ignore specific report files
 chartreport.html
 report.html
+ 
+# Ignore ad-hoc debug screenshots saved at repo root
+/*.png
+# But keep documentation assets under docs/
+!docs/**/*.png
+
+# Ignore generated excel test data folder
+/src/test-data/excel/

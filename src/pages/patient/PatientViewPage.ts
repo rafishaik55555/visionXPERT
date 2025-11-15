@@ -87,10 +87,58 @@ export class PatientViewPage {
   }
 
   async click_invoice_button(): Promise<void> {
-    const element = this.invoiceButton;
-    await element.waitFor({ state: 'attached' });
-    await element.waitFor({ state: 'visible' });
-    await element.click();
+    // Try several robust selectors for the Invoice trigger, since tenants render it differently
+    const candidates: Locator[] = [
+      this.invoiceButton, // //div[text()='Invoice'] (existing selector)
+      this.page.locator('//button//span[normalize-space()="Invoice"]'),
+      this.page.locator('//div[@role="button" and normalize-space()="Invoice"]'),
+      this.page.getByRole('button', { name: 'Invoice' }),
+      this.page.getByText('Invoice', { exact: true })
+    ];
+
+    let clicked = false;
+    for (const loc of candidates) {
+      try {
+        if ((await loc.count()) === 0) continue;
+        // Prefer a short visible wait to avoid long stalls on bad candidates
+        await loc.first().waitFor({ state: 'visible', timeout: 3000 });
+        await loc.first().scrollIntoViewIfNeeded().catch(() => {});
+        await loc.first().click();
+        clicked = true;
+        break;
+      } catch {
+        // Try next candidate
+      }
+    }
+
+    if (!clicked) {
+      // As a last resort, try to scroll the page and retry once more
+      try {
+        await this.page.mouse.wheel(0, 1000);
+        await this.page.waitForTimeout(300);
+      } catch {}
+
+      for (const loc of candidates) {
+        try {
+          if ((await loc.count()) === 0) continue;
+          await loc.first().waitFor({ state: 'visible', timeout: 2000 });
+          await loc.first().scrollIntoViewIfNeeded().catch(() => {});
+          await loc.first().click();
+          clicked = true;
+          break;
+        } catch {
+          // keep trying
+        }
+      }
+    }
+
+    if (!clicked) {
+      // Capture a diagnostic screenshot and throw a clear error
+      const ts = new Date().toISOString().replace(/[:.]/g, '-');
+      const path = `test-results/invoice-button-not-found-${ts}.png`;
+      try { await this.page.screenshot({ path, fullPage: true }); } catch {}
+      throw new Error(`Invoice button not found or not clickable. Screenshot saved to ${path}`);
+    }
   }
 
   async click_create_new_appointment_button(): Promise<void> {
@@ -209,6 +257,32 @@ export class PatientViewPage {
   async click_invoices_button(): Promise<void> {
     await this.invoicesButton.waitFor({ state: 'visible' });
     await this.invoicesButton.click();
+  }
+
+  /**
+   * Scroll the invoice container (if present) to its bottom so elements
+   * near the end of the invoice become visible for interaction.
+   */
+  async scrollInvoiceToBottom(): Promise<void> {
+    try {
+      await this.page.evaluate(() => {
+        const invoiceContainer = document.querySelector('#invoicePage, [id*="invoice"], .invoice');
+        if (invoiceContainer) {
+          const el = invoiceContainer as HTMLElement;
+          if (el.scrollHeight && el.clientHeight && el.scrollHeight > el.clientHeight) {
+            el.scrollTop = el.scrollHeight;
+          }
+          el.scrollIntoView({ behavior: 'auto', block: 'end' });
+          return;
+        }
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'auto' });
+      });
+      await this.page.waitForTimeout(500);
+    } catch (e) {
+      // Log and swallow - tests should continue even if scrolling fails
+      // eslint-disable-next-line no-console
+      console.log('PatientViewPage.scrollInvoiceToBottom failed:', (e as Error).message);
+    }
   }
 
   async clickDesiredInvoiceLink(invoiceNumber: string): Promise<void> {

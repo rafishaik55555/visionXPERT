@@ -1,0 +1,216 @@
+
+Running 1 test using 1 worker
+
+[1A[2K[1/1] [chrome] ΓÇ║ src\tests\testsuites\scheduler\scheduler-appointment.spec.ts:17:3 ΓÇ║ Scheduler > Appointment creation data-driven ΓÇ║ [T55486] Scheduler appointment data-driven @scheduler
+[1A[2K[chrome] ΓÇ║ src\tests\testsuites\scheduler\scheduler-appointment.spec.ts:17:3 ΓÇ║ Scheduler > Appointment creation data-driven ΓÇ║ [T55486] Scheduler appointment data-driven @scheduler
+[2025-11-13 01:26:48] 'Reading JSON from:', C:\Users\farid\Documents\visionX\code2USE\scheduler\visionx-ui-test-automation\visionx-ui-test-automation\tests\resources\uiMap\test-data\appointment.json
+
+[1A[2K[2025-11-13 01:26:48] [object Object]
+
+[1A[2K[JSON] {
+  date: [32m'12/19/2025'[39m,
+  doctor: [32m'Automation Harlow'[39m,
+  type: [32m'New Patient Exam'[39m,
+  method: [32m'Online booking'[39m
+}
+
+[1A[2K[PATIENT] { firstName: [32m'Vishal'[39m, lastName: [32m'Pandey'[39m, dob: [32m'01/01/1990'[39m }
+
+[1A[2K[DEBUG][DateSet] simple_set_date desired= 12/19/2025
+
+[1A[2K[DEBUG][DateSet] Parsed date: { month: [33m12[39m, day: [33m19[39m, year: [33m2025[39m }
+
+[1A[2K[DEBUG][DateSet] Target month/year: December 2025
+
+[1A[2K[DEBUG][DateSet] Current calendar header: November 2025
+
+[1A[2K[DEBUG][DateSet] Current calendar header: December 2025
+
+[1A[2K[SUCCESS][DateSet] Date selected: 12/19/2025
+
+[1A[2K[DEBUG] Selecting first available start time
+
+[1A[2K[CAPTURED] Start Time: 9:00 AM
+
+[1A[2K[DEBUG] Selecting first available end time
+
+[1A[2K[CAPTURED] End Time: 10:45 AM
+
+[1A[2K[DEBUG] Next button is enabled, clicking it
+
+[1A[2K[SUCCESS] Navigated to Patient Lookup screen
+
+[1A[2K[DEBUG] Entering first name: Vishal
+
+[1A[2K[SUCCESS] First name entered
+
+[1A[2K[DEBUG] Entering last name: Pandey
+
+[1A[2K[SUCCESS] Last name entered
+
+[1A[2K[DEBUG] Entering DOB: 01/01/1990
+
+[1A[2K[SUCCESS] DOB entered
+
+[1A[2K[DEBUG] Pressing TAB twice to reach search button
+
+[1A[2K[DEBUG] Pressing ENTER to click search icon
+
+[1A[2K[SUCCESS] Search executed
+
+[1A[2K[DEBUG] Selecting patient radio button from search results
+
+[1A[2K[SUCCESS] Patient selected
+
+[1A[2K[DEBUG] Clicking Next button to navigate to next screen
+
+[1A[2K[SUCCESS] Navigated to next screen
+
+[1A[2K[DEBUG] Validating patient first name and last name
+
+[1A[2K[VALIDATION] First Name - Expected: "Vishal", Actual: "vishal"
+
+[1A[2K[SUCCESS] First Name validation passed
+
+[1A[2K[VALIDATION] Last Name - Expected: "Pandey", Actual: "pandey"
+
+[1A[2K[SUCCESS] Last Name validation passed
+
+[1A[2K[SUCCESS] All patient details validated successfully
+
+[1A[2K[DEBUG] Clicking Next button to proceed
+
+[1A[2K[SUCCESS] Navigated to Review Appointment Details screen
+
+[1A[2K[DEBUG] Validating Review Appointment Details header
+
+[1A[2K[SUCCESS] Review Appointment Details header is visible
+
+[1A[2K[DEBUG] Validating patient name
+
+[1A[2K[VALIDATION] Name - Expected: "Vishal Pandey", Actual: "vishal pandey"
+
+[1A[2K[SUCCESS] Patient name validation passed
+
+[1A[2K[DEBUG] Validating appointment date
+
+[1A[2K[VALIDATION] Date - Expected: "12/19/2025", Actual: "12/19/25"
+
+[1A[2K[SUCCESS] Date validation passed
+
+[1A[2K[DEBUG] Validating and capturing final start time
+
+[1A[2K[VALIDATION] Start Time - Captured from input: "9:00 AM", Final on Review: "9:15 AM"
+
+[1A[2K[SUCCESS] Start Time captured from review screen
+
+[1A[2K[DEBUG] Validating and capturing final end time
+
+[1A[2K[VALIDATION] End Time - Captured from input: "10:45 AM", Final on Review: "10:45 AM"
+
+[1A[2K[SUCCESS] End Time captured from review screen
+
+[1A[2K[SAVED] Updated appointment.json with final times: { startTime: [32m'9:15 AM'[39m, endTime: [32m'10:45 AM'[39m }
+
+[1A[2K[PRESERVED] Appointment date remains: 12/19/2025
+
+[1A[2K[DEBUG] Validating room
+
+[1A[2K[VALIDATION] Room - Expected: "Room # 1", Actual: "Room #1"
+
+[1A[2K[SUCCESS] Room validation passed
+
+[1A[2K[DEBUG] Clicking Schedule Appointment button
+
+[1A[2K[SUCCESS] Schedule Appointment button clicked
+
+[1A[2K[DEBUG] Validating Appointment Scheduled confirmation message
+
+[1A[2K[SUCCESS] Appointment Scheduled confirmation is visible
+
+[1A[2K[DEBUG] Clicking Close button
+
+[1A[2K[SUCCESS] Close button clicked
+
+[1A[2K[DEBUG] Switching to List
+
+[1A[2K[SUCCESS] List opened
+
+[1A[2K
+============================================================
+
+[1A[2K[List View] SETTING DATE FROM appointment.json
+
+[1A[2K============================================================
+
+[1A[2K[List View] Date from JSON: "12/19/2025"
+
+[1A[2K[List View] Parsed: Month=12, Day=19, Year=2025
+
+[1A[2K[List View] Calling pickDate() to navigate calendar to this date from JSON...
+
+
+[1A[2K[pickDate] Γ₧ñ Target from appointment.json: 12/19/2025 (Dec 19, 2025)
+
+[1A[2K[pickDate] Opening calendar...
+
+[1A[2K[pickDate] Calendar opened, showing: "November 2025"
+
+[1A[2K[pickDate] Currently showing Month 11/2025, need Month 12/2025 ΓåÆ 1 month(s) forward
+
+[1A[2K[pickDate] Clicking "Next month" button 1 time(s)...
+
+
+[1A[2K[List View] Γ£ù FAILED to set date: locator.waitFor: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('button[aria-label="Next month"]').first() to be visible
+    15 ├ù locator resolved to hidden <button tabindex="0" type="button" title="Next month" aria-label="Next month" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeStart MuiIconButton-sizeMedium MuiPickersArrowSwitcher-button css-1fklenr">ΓÇª</button>
+
+    at pickDate (C:\Users\farid\Documents\visionX\code2USE\scheduler\visionx-ui-test-automation\visionx-ui-test-automation\src\tests\testsuites\scheduler\multi-view-validation-steps.ts:64:24)
+    at setDateInView (C:\Users\farid\Documents\visionX\code2USE\scheduler\visionx-ui-test-automation\visionx-ui-test-automation\src\tests\testsuites\scheduler\multi-view-validation-steps.ts:161:5)
+    at C:\Users\farid\Documents\visionX\code2USE\scheduler\visionx-ui-test-automation\visionx-ui-test-automation\src\tests\testsuites\scheduler\scheduler-appointment.spec.ts:362:7
+    at C:\Users\farid\Documents\visionX\code2USE\scheduler\visionx-ui-test-automation\visionx-ui-test-automation\src\tests\testsuites\scheduler\scheduler-appointment.spec.ts:360:5 {
+  name: 'TimeoutError',
+  [Symbol(step)]: {
+    location: {
+      file: 'C:\\Users\\farid\\Documents\\visionX\\code2USE\\scheduler\\visionx-ui-test-automation\\visionx-ui-test-automation\\src\\tests\\testsuites\\scheduler\\multi-view-validation-steps.ts',
+      line: 64,
+      column: 24,
+      function: 'pickDate'
+    },
+    category: 'pw:api',
+    title: `Wait for selector locator('button[aria-label="Next month"]').first()`,
+    apiName: 'locator.waitFor',
+    params: {
+      selector: 'button[aria-label="Next month"] >> nth=0',
+      strict: true,
+      omitReturnValue: true,
+      state: 'visible',
+      timeout: 5000
+    },
+    group: undefined,
+    stepId: 'pw:api@222',
+    boxedStack: undefined,
+    steps: [],
+    attachmentIndices: [],
+    info: TestStepInfoImpl {
+      annotations: [],
+      _testInfo: [TestInfoImpl],
+      _stepId: 'pw:api@222',
+      _title: `Wait for selector locator('button[aria-label="Next month"]').first()`,
+      _parentStep: [TestStepInfoImpl],
+      skip: [Function (anonymous)]
+    },
+    complete: [Function: complete],
+    endWallTime: 1763015295135,
+    error: {
+      message: 'TimeoutError: locator.waitFor: Timeout 5000ms exceeded.\n' +
+        'Call log:\n' +
+        `\x1B[2m  - waiting for locator('button[aria-label="Next month"]').first() to be visible\x1B[22m\n` +
+        '\x1B[2m    15 ├ù locator resolved to hidden <button tabindex="0" type="button" title="Next month" aria-label="Next month" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeStart MuiIconButton-sizeMedium MuiPickersArrowSwitcher-button css-1fklenr">ΓÇª</button>\x1B[22m\n',
+      stack: 'TimeoutError: locator.waitFor: Timeout 5000ms exceeded.\n' +
+        'Call log:\n' +
+        `\x1B[2m  - waiting for locator('button[aria-label="Next month"]').first() to be visible\x1B[22m\n` +
+        '\x1B[2m    15 ├ù locator resolved to hidden <button tabindex="0" type="button" title="Next month" aria-label="Next month" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeStart MuiIconButton-sizeMedium MuiPickersArrowSwitcher-button css-1fklenr">ΓÇª</button>\x1B[22m\n' +
+        '\n' +
+        '    at pickDate (C:\\Users\\farid\\Documents\\visionX\\code2USE\\scheduler\\visionx-ui-test-automation\\visionx-ui-test-automation\\src\\tests\\testsuites\\scheduler\\multi-view-validation-steps.ts:64:24)\n' +

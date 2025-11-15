@@ -1,5 +1,5 @@
-import { GetInboxRequest, GetMessageRequest, MailinatorClient } from 'mailinator-client';
 import { getHelperConfig } from '../../../config/utils/configLoader';
+import { GetInboxRequest, GetMessageRequest, MailinatorClient } from 'mailinator-client';
 
 // Replace with your Mailinator API token and inbox name
 export class Mailinator {

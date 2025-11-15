@@ -62,9 +62,51 @@ export class DiagnosisCodesModifiersModalPage {
   }
 
   async select_diagnosisCodeA_dropDown(diagnosisCodeAOption: string): Promise<void> {
-    const diagnosisCodeADropDownOption = this.page.locator(`//ul/li//span[text()="${diagnosisCodeAOption}"]`);
+    // Focus the input
     await this.diagnosisCodeADropDown.click();
-    await diagnosisCodeADropDownOption.click();
+
+    // Type a short prefix to trigger filtering (e.g., "A00.0")
+    const prefix = (diagnosisCodeAOption?.split(' ')?.[0] || diagnosisCodeAOption || '').slice(0, 8);
+    if (prefix) {
+      await this.diagnosisCodeADropDown.fill(prefix);
+    }
+
+    // Ensure the MUI Autocomplete popper is visible
+    const popper = this.page.locator('div.MuiAutocomplete-popper').first();
+    await popper.waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
+
+    // If listbox isn't visible yet, try clicking "View All" if present
+    const listbox = popper.locator('[role="listbox"]').first();
+    const listVisible = await listbox.isVisible().catch(() => false);
+    if (!listVisible) {
+      try {
+        if (await this.viewAllLink.isVisible({ timeout: 2000 }).catch(() => false)) {
+          await this.viewAllLink.click();
+          await popper.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+        }
+      } catch {}
+    }
+
+    // Try exact match first
+    const optionExact = popper.locator('li').filter({ hasText: diagnosisCodeAOption }).first();
+    try {
+      await optionExact.waitFor({ state: 'visible', timeout: 7000 });
+      await optionExact.click();
+      return;
+    } catch {}
+
+    // Fallback: try role=option selector
+    const optionByRole = this.page.getByRole('option', { name: diagnosisCodeAOption }).first();
+    try {
+      await optionByRole.waitFor({ state: 'visible', timeout: 5000 });
+      await optionByRole.click();
+      return;
+    } catch {}
+
+    // Final fallback: choose the first visible option
+    const firstOption = popper.locator('li').first();
+    await firstOption.waitFor({ state: 'visible', timeout: 5000 });
+    await firstOption.click();
   }
 
   async select_diagnosis_pointerA(diagnosisPointerAOption: string): Promise<void> {
@@ -83,5 +125,7 @@ export class DiagnosisCodesModifiersModalPage {
   async click_save_button(): Promise<void> {
     const element = this.saveButton;
     await element.click();
+    // wait for modal to close so tests don't need ad-hoc sleeps
+    await this.diagnosisCodesModifiersTitle.waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
   }
 }

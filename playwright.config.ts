@@ -1,5 +1,5 @@
 import { Constants } from './src/utilities/constants';
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
 // import { TESTMNGTCONFIG } from 'environments/env-pp1';
 import { config as dotenvConfig } from 'dotenv';
 import os from 'os';
@@ -87,13 +87,13 @@ export default defineConfig({
       name: 'chrome',
       use: {
         browserName: 'chromium', // Use Chromium-based browsers
-        ...devices['Desktop Chrome'],
-        channel: 'chrome',
+  channel: 'chrome',
         testIdAttribute: 'data-test',
         userAgent: Constants.AUTOMATION_USER_AGENT,
         // Set the storage state here if you have only one user to login.
         // storageState: STORAGE_STATE_LOGIN,
-        // viewport: null, // Removed to avoid conflict with deviceScaleFactor
+        // Always start maximized: disable fixed viewport so --start-maximized takes effect
+        viewport: null,
         launchOptions: {
           args: ['--disable-web-security', '--start-maximized', '--no-sandbox'],
           headless: false // Always run headed

@@ -1,7 +1,7 @@
 import { test, expect } from '@test-setup/BaseTest';
 import { loadProduct } from '@config/utils/productLoader';
 import type { ServiceProductList } from '@config/types';
- 
+
 test.describe('Claims > Claim Form > Verify CMS-1500 details match the claim form', { tag: '@claims' }, () => {
   test('[T102]', async (
     {
@@ -29,18 +29,18 @@ test.describe('Claims > Claim Form > Verify CMS-1500 details match the claim for
     let productPrice = 0;
     let invoiceNumber = '';
     let inNumber = '';
- 
+
     await test.step('Login to application', async () => {
       await loginPage.navigate();
       await loginPage.login();
- 
+
       const serviceProducts: ServiceProductList = loadProduct('professional-services');
       const product = serviceProducts.Service1;
       procedure = product.ProductName;
       provider = product.Provider;
       productPrice = product.ProductPrice;
     });
- 
+
     await test.step('Go to Settings and Enable Drop to Paper option', async () => {
       await leftPanelPage.click_settings_button();
       await settingsPage.click_PMS_menu();
@@ -49,7 +49,7 @@ test.describe('Claims > Claim Form > Verify CMS-1500 details match the claim for
       await organizationPageForPms.disableDropToPaper();
       await page.waitForTimeout(2000);
     });
- 
+
     await test.step('Create new patient', async () => {
       await leftPanelPage.click_patient_button();
       // await headerPage.click_searchPatient_link();
@@ -57,7 +57,7 @@ test.describe('Claims > Claim Form > Verify CMS-1500 details match the claim for
       await patientSearchPage.click_newPatient_button();
       await patientUiHelper.createPatientFromObject(patient);
     });
- 
+
     await test.step('Add insurance to patient', async () => {
       await patientViewPage.click_patient_tab_xIcon(patient.firstName + ' ' + patient.lastName);
       await headerPage.click_searchPatient_link();
@@ -73,7 +73,7 @@ test.describe('Claims > Claim Form > Verify CMS-1500 details match the claim for
       await patientModalPage.click_save_button();
       await patientModalPage.click_cancel_button();
     });
- 
+
     await test.step('Create new invoice with professional service', async () => {
       await patientViewPage.click_invoice_button();
       await page.waitForTimeout(2000);
@@ -91,9 +91,9 @@ test.describe('Claims > Claim Form > Verify CMS-1500 details match the claim for
       await diagnosisCodesModifiersModalPage.click_save_button();
       await page.waitForTimeout(2000);
     });
- 
+
     await test.step('Post Invoice', async () => {
       await invoicePage.clickPost();
     });
-    });
-    });
+  });
+});

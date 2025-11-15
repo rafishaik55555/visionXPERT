@@ -132,10 +132,9 @@ test.describe('Remit > Verify balances when a user transfers balance to another 
       const locator = page.locator('//span[text()="ManuallySubmitted"]');
       const count = await locator.count();
       expect(count).toBeGreaterThan(0);
-       await leftPanelPage.click_patient_button();
+      await leftPanelPage.click_patient_button();
     });
     await test.step('Open the Claim using Invoice Number to post EOB', async () => {
-      
       await leftPanelPage.click_claims_button();
       await page.waitForTimeout(2000);
       await claimsTrackingPage.clickFiltersButton();
@@ -148,8 +147,7 @@ test.describe('Remit > Verify balances when a user transfers balance to another 
       await claimsTrackingPage.clickMoreOptionsClaimButton();
       await claimsTrackingPage.clickPostEOBButton();
       await page.waitForTimeout(2000);
-      
-      });
+    });
 
     await test.step('Verify Remittance tab is displayed and remit details page is opened', async () => {
       await remittanceSummaryPage.clickRemittanceTab();
@@ -162,27 +160,27 @@ test.describe('Remit > Verify balances when a user transfers balance to another 
     await test.step('Expand Claim Status code dropdown and edit Insurance payment', async () => {
       await remittanceSummaryPage.clickDisplayClaimStatusCodeButton();
       await page.waitForTimeout(1000);
-      
+
       // Edit Insurance payment by reducing by $100
       const originalInsPayment = await remittanceSummaryPage.insPaymentInputField.inputValue();
       const originalAmount = parseFloat(originalInsPayment.replace(/[^\d.-]/g, '')) || 0;
       const newAmount = Math.max(0, originalAmount - 100);
-      
+
       await remittanceSummaryPage.setInsPayment(newAmount.toString());
       await page.waitForTimeout(1000);
-      
+
       // Verify the balance is distributed across other fields
       // The sum of all fields should equal the original insurance balance
       const labChargeback = await remittanceSummaryPage.labChargebackInputField.inputValue();
       const insAdjustment = await remittanceSummaryPage.insAdjustmentInputField.inputValue();
       const transferToPatient = await remittanceSummaryPage.xferToPatientInputField.inputValue();
       const leaveInInsBal = await remittanceSummaryPage.leaveInInsBalInputField.inputValue();
-      
+
       const labAmount = parseFloat(labChargeback.replace(/[^\d.-]/g, '')) || 0;
       const adjAmount = parseFloat(insAdjustment.replace(/[^\d.-]/g, '')) || 0;
       const transferAmount = parseFloat(transferToPatient.replace(/[^\d.-]/g, '')) || 0;
       const leaveAmount = parseFloat(leaveInInsBal.replace(/[^\d.-]/g, '')) || 0;
-      
+
       const totalDistributed = newAmount + labAmount + adjAmount + transferAmount + leaveAmount;
       console.log(`Total distributed amount: $${totalDistributed}`);
     });
@@ -191,7 +189,7 @@ test.describe('Remit > Verify balances when a user transfers balance to another 
       // Set $100 in transfer to other insurance field
       await remittanceSummaryPage.setXferToPatientDropdown('100');
       await page.waitForTimeout(1000);
-      
+
       // Select another insurance from dropdown (this would need to be implemented based on available options)
       // For now, we'll assume the dropdown is populated and we can select an option
       const otherInsuranceDropdown = page.locator('//select[contains(@name, "transferToInsurance")]');
@@ -204,19 +202,19 @@ test.describe('Remit > Verify balances when a user transfers balance to another 
     await test.step('Enter reference number and amount, then Post ERA/EOB', async () => {
       const referenceNumber = randomDataGenerator.generateRandomNumber().toString();
       await remittanceSummaryPage.setReferenceNumber(referenceNumber);
-      
+
       // Set amount equal to "To be applied" amount
       const toBeAppliedElement = page.locator('//span[contains(text(), "To be applied")]/following-sibling::span');
       const toBeAppliedText = await toBeAppliedElement.textContent();
       const toBeAppliedAmount = toBeAppliedText?.replace(/[^\d.-]/g, '') || '0';
-      
+
       await remittanceSummaryPage.setAmount(toBeAppliedAmount);
       await page.waitForTimeout(1000);
-      
+
       // Click Post ERA/EOB button
       await remittanceSummaryPage.clickPostERAEOBButton();
       await page.waitForTimeout(2000);
-      
+
       // Confirm the posting
       await remittanceSummaryPage.clickConfirmationERAEOBYesButton();
       await page.waitForTimeout(3000);
@@ -226,13 +224,13 @@ test.describe('Remit > Verify balances when a user transfers balance to another 
       // Navigate back to claims tracking to verify remittance status
       await leftPanelPage.click_claims_button();
       await page.waitForTimeout(2000);
-      
+
       // Search for the claim again
       await claimsTrackingPage.clickFiltersButton();
       await claimsTrackingPage.setInvoiceNumber(inNumber);
       await claimsTrackingPage.clickApplyButton();
       await page.waitForTimeout(2000);
-      
+
       // Check if remittance is posted
       const remittanceStatus = page.locator('//div[@col-id="remittanceStatus"]//span[text()="Posted"]');
       await expect(remittanceStatus).toBeVisible();
@@ -242,24 +240,24 @@ test.describe('Remit > Verify balances when a user transfers balance to another 
       // Navigate to patient summary
       await leftPanelPage.click_patient_button();
       await page.waitForTimeout(2000);
-      
+
       // Search for the patient
       await headerPage.click_searchPatient_link();
       await headerPage.set_searchPatient_textBox(patient.firstName);
       await patientSearchPage.click_patientName_link_contains(patient.lastName + ', ' + patient.firstName);
-      
+
       // Click on patient name to open patient view
       await patientViewPage.click_patientName_link(patient.firstName + ' ' + patient.lastName);
       await page.waitForTimeout(2000);
-      
+
       // Navigate to invoice tab
       await patientViewPage.click_invoice_button();
       await page.waitForTimeout(2000);
-      
+
       // Verify the remittance transaction details are visible
       const remittanceTransaction = page.locator('//div[contains(text(), "Remittance") or contains(text(), "EOB")]');
       await expect(remittanceTransaction).toBeVisible();
-      
+
       // Verify the transaction amount matches what was posted
       const transactionAmount = page.locator('//span[contains(text(), "$100") or contains(text(), "100.00")]');
       await expect(transactionAmount).toBeVisible();

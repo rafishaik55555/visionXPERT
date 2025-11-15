@@ -14,17 +14,17 @@ export class LeftPanelPage {
   private readonly logoutButton: Locator;
 
   constructor(private page: Page) {
-    this.homeButton = page.locator('//li/div[.//span[text()="Home"]]');
-    this.patientsButton = page.locator('//li/div[.//span[text()="Patients"]]');
-    this.schedulerButton = page.locator('//li/div[.//span[text()="Scheduler"]]');
-    this.ehrButton = page.locator('//li/div[.//span[text()="EHR"]]');
-    this.productsButton = page.locator('//li/div[.//span[text()="Products"]]');
-    this.claimsButton = page.locator('//li/div[.//span[text()="Claims"]]');
-    this.recallButton = page.locator('//li/div[.//span[text()="Recall"]]');
-    this.reportsButton = page.locator('//li/div[.//span[text()="Reports"]]');
-    this.bookingButton = page.locator('//li/div[.//span[text()="Booking"]]');
-    this.settingsButton = page.locator('//li/div[.//span[text()="Settings"]]');
-    this.logoutButton = page.locator('//li/div[.//span[text()="Log Out"]]');
+    this.homeButton = page.locator('li', { hasText: /\bHome\b/i }).locator('[role="button"]').first();
+    this.patientsButton = page.locator('li', { hasText: /\bPatients\b/i }).locator('[role="button"]').first();
+    this.schedulerButton = page.locator('li', { hasText: /\bScheduler\b/i }).locator('[role="button"]').first();
+    this.ehrButton = page.locator('li', { hasText: /\bEHR\b/i }).locator('[role="button"]').first();
+    this.productsButton = page.locator('li', { hasText: /\bProducts\b/i }).locator('[role="button"]').first();
+    this.claimsButton = page.locator('li', { hasText: /\bClaims\b/i }).locator('[role="button"]').first();
+    this.recallButton = page.locator('li', { hasText: /\bRecall\b/i }).locator('[role="button"]').first();
+    this.reportsButton = page.locator('li', { hasText: /\bReports\b/i }).locator('[role="button"]').first();
+    this.bookingButton = page.locator('li', { hasText: /\bBooking\b/i }).locator('[role="button"]').first();
+    this.settingsButton = page.locator('li', { hasText: /\bSettings\b/i }).locator('[role="button"]').first();
+    this.logoutButton = page.locator('li', { hasText: /\bLog Out\b/i }).locator('[role="button"]').first();
   }
 
   async click_home_button(): Promise<void> {
@@ -41,7 +41,19 @@ export class LeftPanelPage {
 
   async click_scheduler_button(): Promise<void> {
     const element = this.schedulerButton;
-    await element.click();
+    await element.waitFor({ state: 'visible' });
+    try {
+      await element.click({ timeout: 15000 });
+    } catch {
+      // Fallback to JS click when the element is covered/intercepted
+      await element.evaluate((el) => (el as HTMLElement).click());
+    }
+  }
+
+  async open_scheduler(): Promise<void> {
+    await this.click_scheduler_button();
+    const headerScope = this.page.locator('header.luxheader-section').first();
+    await headerScope.waitFor({ state: 'visible', timeout: 20000 });
   }
 
   async click_ehr_button(): Promise<void> {

@@ -156,7 +156,7 @@ test.describe('Remit > Verify balances when a user transfers balance to another 
       // - Provider information matches what was selected
       // - Claim amounts match what was calculated
       // - All mandatory fields are properly populated
-      
+
       await page.waitForTimeout(2000);
       // Expected Result: Match should happen between the data chosen while creating invoice and the data in the PDF
     });
